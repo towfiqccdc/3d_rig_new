@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-047",
+  "equipment": "vfd",
+  "title": "VFD room (drives)",
+  "focus": "Use Cutaway to inspect the cabinet rows and aisle.",
+  "description": "The variable frequency drive (VFD) cabinets that control the AC motors on the drawworks, top drive and rotary table, with MCC and PLC cabinets, a transformer, and braking resistors on the roof. Two through-wall air conditioners keep the drive electronics cool. The room stands beside the power house. Power arrives from the generators through gland plates in the wall that faces the power house and leaves to the rig floor and to the BOP control room through gland plates in the end wall that faces the rig, in covered cable trays that lie on the ground. The Tank cutaway button shows the cabinet rows inside.",
+  "hazards": [
+    "Electric shock",
+    "arc flash",
+    "energy stored in the drive capacitors",
+    "fire",
+    "overheating",
+    "blocked exits"
+  ],
+  "controls": [
+    "Arc-flash rated PPE and labels",
+    "lock-out and wait for the capacitors to discharge",
+    "door interlocks",
+    "air conditioning with a high-temperature alarm",
+    "fire detection",
+    "clear exits",
+    "trained electricians only"
+  ]
+}

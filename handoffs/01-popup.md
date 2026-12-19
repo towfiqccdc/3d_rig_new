@@ -1,0 +1,2 @@
+Audited app.js in research/popup.md. Remove wkclick and its dependent UI logic. Preserve pointer lock tracking, canvas and movement recovery, keyboard, toolbar and touch exits. Native event timing remains unverified. Next verify these findings against the source.
+Correction after review. Fact 2 now covers the 2500 ms Escape guard at 2619. Preserve keepWalk assignments and reset when locked on lock change, resume and entry. Next recheck fact 2.

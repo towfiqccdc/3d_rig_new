@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-018",
+  "equipment": "dcdriller",
+  "title": "Driller (seated)",
+  "focus": "Inspect the seated pose, hand position and view toward the rotary table.",
+  "description": "The driller faces the rig floor from the control chair. Compare the hand position with the actual joystick layout.",
+  "hazards": [
+    "Fatigue",
+    "Heat in the cabin",
+    "Noise",
+    "Long periods in one posture"
+  ],
+  "controls": [
+    "Rest breaks and shift rotation",
+    "Air conditioning kept working",
+    "Hearing protection outside",
+    "Move and stretch at the break"
+  ]
+}

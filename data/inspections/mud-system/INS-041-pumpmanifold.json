@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-041",
+  "equipment": "pumpmanifold",
+  "title": "Pump manifold (discharge)",
+  "focus": "Follow the two discharge branches to the common header and gauges.",
+  "description": "Collects the discharge of both pumps through a check valve and a plug valve per pump into one common header. The header carries a pressure transducer and dial gauge, a relief valve and a bleed-off valve that both drain to the mud tank, and the line that runs to the standpipe at the rig. The check valves stop mud from flowing back into a stopped pump, and the plug valves isolate each pump for maintenance.",
+  "hazards": [
+    "High-pressure release when opening a valve",
+    "pipe whip",
+    "injection injury",
+    "wrong valve line-up against a closed system"
+  ],
+  "controls": [
+    "Valve line-up checklist",
+    "bleed pressure through the bleed-off valve before work",
+    "relief valve set and tested",
+    "lock-out and tag-out",
+    "pressure test after maintenance",
+    "exclusion zone while pumping"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "viewId": "INS-080",
+  "equipment": "crane",
+  "title": "Mobile crane (truck-mounted)",
+  "focus": "Compare the crane position and marked area with the lift plan.",
+  "description": "A truck-mounted telescopic boom crane parked southwest of the rig, west of the pipe catwalk. It is used to rig up and rig down, to move pipe and equipment and to lift loads such as cement unit parts and pipe. Four hydraulic outriggers on pads level and stabilise it. The superstructure turns on a bearing with the operator cab on the side, the counterweight at the back and the boom raised on a luffing cylinder; the hook block hangs from the boom head on the hoist rope.",
+  "hazards": [
+    "Overturning on soft ground or with outriggers not fully extended",
+    "overload",
+    "dropped load",
+    "people under the load or the boom",
+    "crushing between the counterweight and fixed objects",
+    "contact with nearby equipment or an overhead line",
+    "high wind",
+    "outrigger pad sinking in sand"
+  ],
+  "controls": [
+    "Certified operator and rigger",
+    "written lift plan and load chart",
+    "outriggers fully extended on cribbing and the crane levelled",
+    "inspect the rope",
+    "hook latch and limit switches each day",
+    "banksman and tag lines",
+    "exclusion zone under the load and around the swing radius",
+    "stop lifting above the wind limit",
+    "never travel with a load",
+    "keep clear of the silo ladders during a lift"
+  ]
+}

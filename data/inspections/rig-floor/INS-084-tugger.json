@@ -1,0 +1,15 @@
+{
+  "viewId": "INS-084",
+  "equipment": "tugger",
+  "title": "Pneumatic winch (air tugger)",
+  "focus": "Trace the rope from drum to lead block and hook. Locate the braced pedestal, standing controls, brake, guard and air inlet.",
+  "description": "Frame-mounted utility hoist beside the front-right mast foot with an air motor, guarded rope drum, brake, throttle, lead block and parked hook.",
+  "hazards": [
+    "Suspended loads",
+    "rope pinch points and stored air pressure"
+  ],
+  "controls": [
+    "Check the approved lift plan",
+    "equipment rating and inspection record. This model represents a material hoist only"
+  ]
+}

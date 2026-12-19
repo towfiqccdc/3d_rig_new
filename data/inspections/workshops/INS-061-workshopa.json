@@ -1,0 +1,25 @@
+{
+  "viewId": "INS-061",
+  "equipment": "workshopa",
+  "title": "Workshop 1 (store and work container)",
+  "focus": "Locate machine positions and the route past the bench.",
+  "description": "A cream corrugated container workshop on timber sleepers, with a personnel door at one end, a large roller shutter door under a brown canopy, a roof air conditioner, wall-mounted split units at the back, a fire extinguisher and a waste bin at the door.",
+  "hazards": [
+    "Electric shock",
+    "fire",
+    "hand tools and moving parts",
+    "manual handling",
+    "slips at the step",
+    "heat in the container",
+    "carbon monoxide if engines run inside"
+  ],
+  "controls": [
+    "Extinguisher at the door",
+    "earthing and RCD on the supply",
+    "guards on machines",
+    "ventilation and air conditioning",
+    "housekeeping",
+    "door kept clear",
+    "hot-work permit for welding"
+  ]
+}

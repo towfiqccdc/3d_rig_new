@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-009",
+  "equipment": "block",
+  "title": "Traveling block and hook",
+  "focus": "Follow the moving sheaves and identify the hook connection.",
+  "description": "Sheave cluster that runs up and down the mast on the drilling line and carries the top drive below it.",
+  "hazards": [
+    "Crush and pinch points",
+    "dropped objects",
+    "line breakage",
+    "over-hoisting into the crown"
+  ],
+  "controls": [
+    "Crown-saver limit switch",
+    "stay out of the red zone below the block",
+    "drill-line slip-and-cut program",
+    "lockout before maintenance"
+  ]
+}

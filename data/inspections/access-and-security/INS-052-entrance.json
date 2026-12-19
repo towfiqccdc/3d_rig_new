@@ -1,0 +1,22 @@
+{
+  "viewId": "INS-052",
+  "equipment": "entrance",
+  "title": "Duty room / security cabin",
+  "focus": "Check the line of sight between the duty window and the gate.",
+  "description": "The white duty room (guard cabin) stands on the right side of the well site gate, with a window, a roof air conditioner and a yellow base stripe, next to the muster point. Two orange and white windsocks and a tall corner flood-light pole stand on the pad edge. Every person and vehicle stops at the gate to be checked, inducted and logged before entering the pad.",
+  "hazards": [
+    "Vehicle and pedestrian conflict",
+    "barrier arm strike",
+    "unauthorised entry",
+    "poor lighting at night",
+    "heat for the guard"
+  ],
+  "controls": [
+    "Stop and report at the barrier",
+    "induction and PPE check",
+    "visitor and vehicle log",
+    "barrier kept in working order",
+    "lighting",
+    "guard trained in emergency procedures"
+  ]
+}

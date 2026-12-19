@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-019",
+  "equipment": "doghouse",
+  "title": "Doghouses (white, outside the floor)",
+  "focus": "Check access from the floor to the tool and emergency stations.",
+  "description": "Two crew and tool shelters, one on each side, bolted to the edge of the rig floor and long enough to close the gap to the yellow guard rail. Each is entered through the door on the floor side and holds the safety harness rack, lockout station, breathing apparatus and extinguishers, eyewash, tool shelves and a small table.",
+  "hazards": [
+    "Heat stress",
+    "congestion at the door",
+    "slips at the threshold",
+    "tripping over stored tools"
+  ],
+  "controls": [
+    "Keep doors and walkway clear",
+    "cooling and drinking water",
+    "housekeeping",
+    "no storage on the walkway"
+  ]
+}

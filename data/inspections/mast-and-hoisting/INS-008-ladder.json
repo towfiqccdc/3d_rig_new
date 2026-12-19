@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-008",
+  "equipment": "ladder",
+  "title": "Left mast ladder (derrickman)",
+  "focus": "Compare the climb route, transitions and protection system with the site ladder register.",
+  "description": "The caged ladder runs from the rig floor to the crown. In the walkthrough, you can climb to the monkey board and step onto its side landing.",
+  "hazards": [
+    "Fall from height",
+    "dropped objects on climbers",
+    "slips",
+    "hand injuries"
+  ],
+  "controls": [
+    "Cage and fall-arrest system",
+    "three points of contact",
+    "tools carried in a bag",
+    "inspect rungs and cage",
+    "clear the area below"
+  ]
+}

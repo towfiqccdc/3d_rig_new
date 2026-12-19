@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-067",
+  "equipment": "dheye",
+  "title": "Emergency eyewash station",
+  "focus": "Identify the eyewash in the shelter and check access.",
+  "description": "A wall-mounted eyewash unit with a sign, for flushing the eyes after a chemical or mud splash.",
+  "hazards": [
+    "Stale or dirty flushing water",
+    "blocked access",
+    "delay in rinsing",
+    "contaminated eyes"
+  ],
+  "controls": [
+    "Change the flushing liquid every week and clean the unit every two months and record it",
+    "use clean pure water",
+    "keep the path clear and the sign visible",
+    "rinse for 15 minutes then get medical help",
+    "train the crew where it is"
+  ]
+}

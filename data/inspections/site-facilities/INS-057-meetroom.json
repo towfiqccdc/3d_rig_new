@@ -1,0 +1,23 @@
+{
+  "viewId": "INS-057",
+  "equipment": "meetroom",
+  "title": "Meeting and induction room",
+  "focus": "Find the induction screen. The topic headings alone do not complete induction.",
+  "description": "A long portable container (16 m x 5.4 m) at the back of the pad beside the entrance fence, set up as the site meeting and induction room: wall screen, long table with chairs, notice boards, fire extinguisher and a marked exit. Step on the glowing circle in front of the screen and press F to open the induction screen.",
+  "hazards": [
+    "Slip or trip at the entrance step",
+    "electrical load from air-conditioning and screens",
+    "fire",
+    "overcrowding",
+    "blocked exit",
+    "people arriving without induction"
+  ],
+  "controls": [
+    "Induction before site access",
+    "maximum occupancy posted at the door",
+    "door and aisle kept clear",
+    "extinguisher and exit sign checked",
+    "housekeeping and cable management",
+    "PPE rules on the board outside"
+  ]
+}

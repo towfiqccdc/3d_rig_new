@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-050",
+  "equipment": "standpipe",
+  "title": "Standpipe and kelly hose",
+  "focus": "Follow the fixed pipe to the moving hose near the top drive.",
+  "description": "High-pressure pipe carrying drilling mud from the pumps up the mast, then a flexible kelly hose to the top drive gooseneck.",
+  "hazards": [
+    "High-pressure leak (injection injury)",
+    "whipping hose",
+    "burst",
+    "hose chafing as the top drive moves"
+  ],
+  "controls": [
+    "Pressure testing",
+    "safety clamps and hose restraints",
+    "pump relief valve",
+    "exclusion zone while pumping at pressure"
+  ]
+}

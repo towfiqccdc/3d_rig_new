@@ -1,0 +1,7 @@
+// ---- emergency escape slide (yellow), two workshop containers, chemical storage with flat blue roof and 4 security posts ----
+const V3w=(x,y,z)=>new THREE.Vector3(x,y,z);
+window.__loadGLB=window.__loadGLB||(f=>new Promise((ok,no)=>{const go=()=>new THREE.GLTFLoader().load(f,ok,undefined,no);if(THREE.GLTFLoader)return go();const sc=document.createElement('script');sc.src='asset/GLTFLoader.js';sc.onload=go;sc.onerror=()=>no(new Error('asset/GLTFLoader.js missing'));document.head.appendChild(sc)}));
+// load a GLB from asset/, put it in a group (ground-centred, scaled to `h` m tall or `w` m wide); materials are toned for this scene's lighting
+function loadAsset(file,parent,o){const w=G(o.id||null,o.x||0,o.y||0,o.z||0,parent);w.rotation.y=o.ry||0;w.userData.nocol=true;
+const PC=(window.__glbC=window.__glbC||{});PC[file]=PC[file]||window.__loadGLB('asset/'+file);PC[file].then(g=>{const m=g.scene.clone(true);m.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true;const ms=Array.isArray(q.material)?q.material:[q.material];ms.forEach(x=>{if(x.metalness>.3)x.metalness=.3;if(x.map&&x.color&&x.color.r<.3)x.color.set(1,1,1);if(o.tint&&o.tint[x.name]!=null){x.map=null;x.color.set(o.tint[x.name]);x.metalness=.35;x.roughness=.45;x.needsUpdate=true}})}});
+const b=new THREE.Box3().setFromObject(m),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),s=o.h?o.h/sz.y:o.w/sz.x;m.scale.setScalar(s);m.position.set(-c.x*s,-b.min.y*s,-c.z*s);w.add(m)}).catch(e=>console.warn(file+' not loaded',e));return w}

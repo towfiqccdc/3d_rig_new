@@ -1,0 +1,1 @@
+Stage 1 researched the left ladder in research/left-mast-ladder.md. Rig documents establish the crown route. Generic fixed ladder references cover brackets, joints and side-step clearance. Exact mast mounting geometry remains unknown. Next, independently review items 1–3 and the limits on scene interpretation. Left side only, no right entry extension.

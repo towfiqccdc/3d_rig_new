@@ -1,0 +1,27 @@
+{
+  "viewId": "INS-005",
+  "equipment": "cwline",
+  "title": "Derrick counterweight climb-assist line",
+  "focus": "Identify the counterweight travel path and its anchor. Verify fall protection separately.",
+  "description": "Helps the derrickman climb the ladder to the monkey board. His harness is clipped to a steel cable that runs over a pulley at the top of the ladder to a counterweight. The counterweight rides on a separate taut guy cable that runs from the top of the ladder down to a plain concrete anchor on the ground, about 60 degrees (45 to 75 degrees is the usual range). As he climbs, the counterweight comes down the guy cable and carries most of his body weight; if he slips, a brake limits the fall. It is set to the climber, one person at a time, and is not a landing line, so it needs no soft ground. Rule on this site: stand in the yellow circle in front of the ladder; the harness is clipped to the line and the circle turns green; only then can he climb.",
+  "hazards": [
+    "Climbing without being clipped to the line",
+    "wrong counterweight for the body weight",
+    "damaged cable",
+    "pulley or brake",
+    "loose guy anchor",
+    "swing or fall off the ladder",
+    "tools dropped from height",
+    "people under the climber or the counterweight",
+    "two people on the line"
+  ],
+  "controls": [
+    "Clip the full-body harness to the line before the first rung and unclip at the top",
+    "check cable, pulley, brake, counterweight, guy cable and anchor before every use and record it",
+    "counterweight matched to the body weight with tools",
+    "one climber at a time and keep three points of contact",
+    "keep the guy cable and the counterweight path clear",
+    "rescue plan ready",
+    "after any fall take the system out of service until a competent person has inspected it"
+  ]
+}

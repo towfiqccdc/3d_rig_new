@@ -1,0 +1,23 @@
+{
+  "viewId": "INS-060",
+  "equipment": "escapeslide",
+  "title": "Emergency escape slide",
+  "focus": "Trace the path from the deck to the slide landing.",
+  "description": "A chain closes the entrance on the left of the rig floor. In walk mode, approach the chain and press F to release it. The guide slides down the yellow chute to the landing cushion. Walking resumes at the bottom. The slide is one-way.",
+  "hazards": [
+    "Fall from the landing",
+    "blocked chute or run-out",
+    "injury on landing",
+    "misuse",
+    "damage or corrosion unseen",
+    "unclear route from the run-out"
+  ],
+  "controls": [
+    "Gate kept chained but not locked",
+    "chute and run-out kept clear and lit",
+    "regular inspection and load test",
+    "signs at the top and the run-out",
+    "drills so every crew member has used it",
+    "route from the run-out to the muster point kept clear"
+  ]
+}

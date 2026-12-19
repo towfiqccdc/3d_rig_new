@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-025",
+  "equipment": "tank1",
+  "title": "Tank 1 - Shaker tank",
+  "focus": "Locate the sand trap below the screen discharge.",
+  "description": "The stair at the shaker end ends on a landing that crosses over the flare and vent lines on the ground, with steps down on the far side, so nobody has to climb over the pipes. First tank in the line, on the right stack next to the pit. Compartment 1 is the sand trap under the shakers: no agitator and a sloped bottom with a dump valve, so heavy solids that passed the screens settle and are dumped through the dump line into the pit. Compartment 2 is the degasser suction. Compartment 3 receives the degassed mud and is the desander suction. Weirs between the compartments let the mud overflow from one to the next. A grated walkway extension on the pit side runs along all three tanks of the right stack, with handrails and kick plates, and cross bridges and an aisle walkway between the two stacks link the left stack (tanks 4 and 5). The crew can walk the whole mud system; the shaker, desander, desilter and centrifuge chutes run to the mud pit underneath the walkway.",
+  "hazards": [
+    "Falls from the roof (2.6 m)",
+    "confined space entry for cleaning",
+    "H2S and hydrocarbon vapour in the headspace",
+    "slips on grating",
+    "overflow"
+  ],
+  "controls": [
+    "Handrails on all open edges",
+    "two exits per stack (stairs at both ends)",
+    "confined space permit with gas test and standby person",
+    "level alarms",
+    "keep the grating clear"
+  ]
+}

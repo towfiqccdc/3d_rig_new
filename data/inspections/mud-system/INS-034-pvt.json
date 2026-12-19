@@ -1,0 +1,13 @@
+{
+  "viewId": "INS-034",
+  "equipment": "pvt",
+  "title": "Pit volume totalizer (PVT)",
+  "focus": "Compare each compartment level with its displayed volume and the total for all five tanks.",
+  "description": "The orange-topped sensors monitor each compartment. The display uses the modeled fill depths and rectangular mud volumes. These are steady simulated readings. The total includes reserve and storage tanks.",
+  "hazards": [
+    "Unexpected volume changes may indicate a gain or loss. Transfers can also change individual readings"
+  ],
+  "controls": [
+    "Compare the readings with the planned transfers and follow the approved rig procedure for unexpected changes"
+  ]
+}

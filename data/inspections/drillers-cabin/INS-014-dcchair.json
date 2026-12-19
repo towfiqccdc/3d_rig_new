@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-014",
+  "equipment": "dcchair",
+  "title": "Driller's chair and joysticks",
+  "focus": "Find the armrest controls and compare their location with the installed chair.",
+  "description": "Adjustable chair on a five-star base facing the rig floor window. The two armrest joysticks run the drawworks and the top drive. The chair faces the floor controls.",
+  "hazards": [
+    "Fatigue and loss of attention",
+    "Knocking a joystick by accident",
+    "Chair rolling away when you stand up",
+    "Slip from the chair base",
+    "Back strain from a bad posture"
+  ],
+  "controls": [
+    "Adjust the seat before you start",
+    "Hands only on the joystick that you mean to use",
+    "Lock the casters or keep the chair against the console",
+    "Rest breaks by the shift plan",
+    "Never leave the controls while the pipe is moving"
+  ]
+}

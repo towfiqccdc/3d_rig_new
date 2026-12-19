@@ -1,0 +1,1 @@
+﻿F1 through F3 APPROVED against local code. Corrected HUD citation to src/ui/walk-hud.js line 6. No equipment changes. Next align the toolbar with shortcuts and suppress the prompt on inspection resume. Test pose restoration and capture retries at runtime.

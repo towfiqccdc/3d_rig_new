@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-012",
+  "equipment": "floor",
+  "title": "Rig floor and substructure",
+  "focus": "Trace both stair routes and the path behind the drawworks. Identify shared hazards on the right side and keep the V-door pipe route clear.",
+  "description": "Raised work deck with a front stair beside the V-door approach and a rear stair beyond the drawworks. The substructure carries the load and raises the floor above the BOP.",
+  "hazards": [
+    "Slips",
+    "trips and falls",
+    "falls from the edge",
+    "pinch points",
+    "noise"
+  ],
+  "controls": [
+    "Handrails and kick plates",
+    "non-slip deck",
+    "housekeeping",
+    "hearing protection",
+    "use the stairs only"
+  ]
+}

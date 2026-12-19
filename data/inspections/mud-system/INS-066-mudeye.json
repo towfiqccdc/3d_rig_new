@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-066",
+  "equipment": "mudeye",
+  "title": "Emergency eyewash station (mud tank)",
+  "focus": "Check the path from the mixing area to the eyewash.",
+  "description": "A portable eyewash unit on a steel stand beside the outer yellow guardrail, directly across the mud tanks from the mixing hopper. It is for flushing the eyes at once after a splash of mud, barite, bentonite or caustic soda.",
+  "hazards": [
+    "Delay in reaching it when the eyes are blinded",
+    "Path or front of the unit blocked by sacks or hoses",
+    "Stale or dirty flushing water",
+    "Empty or expired unit",
+    "Slips on the wet roof while hurrying",
+    "Falling off the open east edge"
+  ],
+  "controls": [
+    "Keep the path and the front clear at all times",
+    "Check and refill the water on schedule",
+    "Weekly check tag",
+    "Flush for at least 15 minutes then go to the medic",
+    "Train the whole mixing crew",
+    "Keep the roof dry",
+    "Stay clear of the open edge"
+  ]
+}

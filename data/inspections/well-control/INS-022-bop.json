@@ -1,0 +1,29 @@
+{
+  "viewId": "INS-022",
+  "equipment": "bop",
+  "title": "BOP stack",
+  "focus": "Identify the ram preventers and the annular above them.",
+  "description": "Blowout preventer stack on the wellhead, directly under the rotary table. From the bottom: wellhead (casing head), drilling spool, lower pipe ram, blind ram, upper pipe ram, annular preventer, then the bell nipple. The rams are the long horizontal red bodies, each with a hydraulic cylinder and a manual lock handwheel at both ends (blue cylinders = pipe rams, yellow = blind ram). The round blue body above them is the annular. Coloured hoses from the BOP control unit open and close each preventer.",
+  "partsDescription": "From the top, this example shows an annular preventer, a blind shear ram, two independently operated pipe ram sets in one body and a drilling spool. Yellow marks the shear level and blue marks the pipe rams for illustration. Open Inspect BOP for internal views. This example does not establish the equipment rating or installed ram configuration.",
+  "hazards": [
+    "Blowout",
+    "H2S or gas release",
+    "a preventer that fails to close",
+    "rams that do not match the pipe size in use",
+    "trapped pressure under a closed ram",
+    "high-pressure fluid",
+    "hydraulic injection from a hose",
+    "dropped objects"
+  ],
+  "controls": [
+    "Scheduled pressure and function tests",
+    "accumulator pre-charge checks",
+    "kick drills",
+    "ram sizes matched to the pipe in the hole",
+    "manual locks tested",
+    "control hoses and fittings inspected",
+    "trained well-control crew",
+    "gas detection",
+    "never work on a preventer that is under pressure"
+  ]
+}

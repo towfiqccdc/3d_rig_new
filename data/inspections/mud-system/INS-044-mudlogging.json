@@ -1,0 +1,23 @@
+{
+  "viewId": "INS-044",
+  "equipment": "mudlogging",
+  "title": "Mud logging unit",
+  "focus": "Look for the acquisition cabin, sample area and gas monitoring equipment.",
+  "description": "A container cabin where the mud logger monitors the well. It holds the data acquisition computers and displays (rate of penetration, weight on bit, pump pressure, pit volumes), the gas detection and gas chromatograph equipment that measure gas in the returning mud, and a bench with a microscope and a sample catcher for examining cuttings. It sits near the shakers so samples can be collected quickly; the roof AC unit and antenna mast are visible.",
+  "hazards": [
+    "Flammable gas near electrical equipment",
+    "H2S exposure when collecting samples at the shakers",
+    "slips on the stairs",
+    "fire",
+    "electrical hazards"
+  ],
+  "controls": [
+    "Electrical equipment rated for the hazardous area",
+    "gas detectors and alarms",
+    "fire extinguishers",
+    "stair handrails",
+    "H2S training and escape sets",
+    "earthing and bonding",
+    "emergency exits kept clear"
+  ]
+}

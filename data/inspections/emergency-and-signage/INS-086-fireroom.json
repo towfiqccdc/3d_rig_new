@@ -1,0 +1,15 @@
+{
+  "viewId": "INS-086",
+  "equipment": "fireroom",
+  "title": "Fire Fighting Room",
+  "focus": "Find the entrance and the blank inventory board facing the yard.",
+  "description": "The red container stands between the pipe racks and the muster area. The room is empty and the board has no entries yet.",
+  "hazards": [
+    "Blocked access to the room",
+    "Assuming equipment is available because the room is marked"
+  ],
+  "controls": [
+    "Keep the entrance and the route to the muster area clear",
+    "Verify the contents against the site inventory before relying on them"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-024",
+  "equipment": "shaker",
+  "title": "Shale shakers (2) and header box",
+  "focus": "Locate both shaker baskets and the header box.",
+  "description": "Primary solids control. The header box distributes the mud to two linear-motion shakers. Vibrating screens let the mud and fine solids fall through into the sand trap, while coarse cuttings travel up the inclined screen and slide down the discharge trough straight into the mud disposal pit. The cut point depends on the screen mesh; confirm the separation rating from the screen data sheet. Screens are changed when they blind or tear.",
+  "hazards": [
+    "Noise above 85 dB",
+    "vibrating and moving parts",
+    "hot oily mud and vapours (benzene, H2S in sour wells)",
+    "slips on cuttings",
+    "hand injuries when changing screens",
+    "electrical hazards"
+  ],
+  "controls": [
+    "Guards and interlocks",
+    "lock-out before screen changes",
+    "hearing protection",
+    "gloves and eye protection",
+    "vapour extraction and gas detection",
+    "housekeeping",
+    "check screens for holes"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-013",
+  "equipment": "cabin",
+  "title": "Driller's cabin",
+  "focus": "Check the sightline from the cabin to the well centre.",
+  "description": "Windowed control cabin on the left of the well when facing in from the V-door. The driller runs the brake, top drive, pumps and well-control panel from here.",
+  "hazards": [
+    "Noise",
+    "fatigue",
+    "missed alarms",
+    "impact from nearby equipment failure"
+  ],
+  "controls": [
+    "Alarm checks each shift",
+    "fatigue management",
+    "clear communication",
+    "emergency shut-down and well-control panel within reach"
+  ]
+}

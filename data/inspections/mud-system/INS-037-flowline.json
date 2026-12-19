@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-037",
+  "equipment": "flowline",
+  "title": "Bell nipple and flowline",
+  "focus": "Follow the slope from the bell nipple to the header box.",
+  "description": "The bell nipple sits on top of the BOP stack under the rotary table and funnels the returning mud into a side outlet. The flowline carries it by gravity, sloping continuously downward, to the header box (possum belly) above the shale shakers. The returning mud carries cuttings, any formation gas and, in sour wells, H2S.",
+  "hazards": [
+    "Gas and H2S released at the header box",
+    "blocked or washed-out flowline",
+    "spills",
+    "flow-out surging when the well kicks"
+  ],
+  "controls": [
+    "Continuous gas and H2S detection with alarms",
+    "flow-out (paddle) sensor on the flowline",
+    "continuous slope with supports",
+    "secured connections",
+    "inspection each tour",
+    "shut-in per the well-control procedure"
+  ]
+}

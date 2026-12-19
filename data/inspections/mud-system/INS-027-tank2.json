@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-027",
+  "equipment": "tank2",
+  "title": "Tank 2 - Cleaning tank",
+  "focus": "Follow the cleaning compartments and compare the agitator positions.",
+  "description": "Compartment 4 receives the desander overflow and is the desilter suction. Compartment 5 receives the desilter overflow and is the centrifuge feed. Compartment 6 receives the centrifuge liquid and holds the cleaned mud, which then passes to tank 3. Each compartment has an agitator to keep solids in suspension. Underflow troughs from the cones and the centrifuge run east over the tank wall to the pit.",
+  "hazards": [
+    "Falls from the roof",
+    "confined space",
+    "entanglement at agitator shafts",
+    "vapour in the headspace",
+    "overflow"
+  ],
+  "controls": [
+    "Handrails",
+    "agitator guards and lock-out",
+    "confined space permit",
+    "level alarms",
+    "gas detection"
+  ]
+}

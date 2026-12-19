@@ -1,0 +1,17 @@
+{
+  "viewId": "INS-083",
+  "equipment": "crew",
+  "title": "Rig crew",
+  "focus": "Inspect the floor and yard crew, their clothing and their positions relative to moving equipment.",
+  "description": "Four crew members are stationed on the deck and in the yard. Compare the PPE shown with the task-specific requirements.",
+  "hazards": [
+    "Heat stress",
+    "dehydration",
+    "sun exposure",
+    "fatigue"
+  ],
+  "controls": [
+    "Hard hat, FR coveralls, gloves, safety glasses, boots",
+    "water, shade and work-rest cycles in desert heat"
+  ]
+}

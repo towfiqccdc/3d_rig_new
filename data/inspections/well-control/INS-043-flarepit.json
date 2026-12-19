@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-043",
+  "equipment": "flarepit",
+  "title": "Flare pit and vent lines",
+  "focus": "Trace the two lines across the site boundary and locate the fenced area.",
+  "description": "The gas buster vent line and a second blowdown line lie on the ground on sleepers beside the mud disposal pit and leave the rig site to a flare pit. Gas from gas-cut mud is burned there, far from the well and the tanks. Steel arch covers protect the lines where vehicles drive over them. The pit has a bunded wall, a fence, a danger sign and burner risers with a pilot.",
+  "hazards": [
+    "Radiant heat",
+    "open flame as an ignition source",
+    "unburnt gas and H2S",
+    "liquid carry-over from the blowdown line",
+    "brush fire",
+    "vehicles crossing the lines"
+  ],
+  "controls": [
+    "Position downwind and far from the well and tanks",
+    "exclusion fence",
+    "cleared firebreak",
+    "pilot and ignition checks",
+    "line supports and crossing covers",
+    "knock out liquids before the pit",
+    "gas detection"
+  ]
+}

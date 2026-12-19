@@ -1,0 +1,5 @@
+// Curvature from the mesh itself (Laplacian smoothing at two scales): + = concave recess, - = convex edge. Used to paint dark recesses and worn steel edges so the detail stays readable from far away.
+function tdCurv(p,ix,nm,n,K1,K2){const st=new Int32Array(n+1);for(let i=0;i<ix.length;i++)st[ix[i]+1]+=2;for(let i=0;i<n;i++)st[i+1]+=st[i];const fl=st.slice(0,n),nb=new Int32Array(st[n]);for(let t=0;t<ix.length;t+=3){const a=ix[t],b=ix[t+1],c=ix[t+2];nb[fl[a]++]=b;nb[fl[a]++]=c;nb[fl[b]++]=a;nb[fl[b]++]=c;nb[fl[c]++]=a;nb[fl[c]++]=b}
+let S=Float32Array.from(p),T=new Float32Array(p.length);const out=[];let k=0;
+[K1,K2].forEach(K=>{for(;k<K;k++){for(let i=0;i<n;i++){const a=st[i],b=st[i+1],m=b-a;if(!m){T[i*3]=S[i*3];T[i*3+1]=S[i*3+1];T[i*3+2]=S[i*3+2];continue}let x=0,y=0,z=0;for(let j=a;j<b;j++){const q=nb[j]*3;x+=S[q];y+=S[q+1];z+=S[q+2]}T[i*3]=x/m;T[i*3+1]=y/m;T[i*3+2]=z/m}const w=S;S=T;T=w}
+const o=new Float32Array(n);for(let i=0;i<n;i++){o[i]=(S[i*3]-p[i*3])*nm[i*3]+(S[i*3+1]-p[i*3+1])*nm[i*3+1]+(S[i*3+2]-p[i*3+2])*nm[i*3+2]}out.push(o)});return out}

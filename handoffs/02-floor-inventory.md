@@ -1,0 +1,1 @@
+Independent review approved groups 1-8 for identification only. Project drill pipe slips are marked as missing geometry. Keep tong suspension, active pull, restraint and utility hoist distinct. Installed options, fittings, quantities and anchor points remain site-specific. Next step is to present the inventory with these limits. No modeling requested.

@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-001",
+  "equipment": "derrick",
+  "title": "Derrick (K-type mast)",
+  "focus": "Trace the open V-door face and compare the bracing with the mast drawing.",
+  "description": "ZJ50 K-type derrick, about 45 m effective height, rated a nominal 3,150 kN hook load in this example. Open at the V-door side; carries the crown block, traveling block, top drive and the racked pipe stands.",
+  "hazards": [
+    "Dropped objects",
+    "work at height",
+    "structural overload",
+    "lightning"
+  ],
+  "controls": [
+    "Fall-arrest harness with 100% tie-off",
+    "tool lanyards",
+    "drop-zone barricades",
+    "regular structural inspection",
+    "lightning stop-work rule"
+  ]
+}

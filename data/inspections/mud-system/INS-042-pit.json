@@ -1,0 +1,25 @@
+{
+  "viewId": "INS-042",
+  "equipment": "pit",
+  "title": "Mud disposal pit (waste from all solids control)",
+  "focus": "Locate the liner, containment edge, access gap and rescue ring.",
+  "description": "A wide, lined, bunded pit on the right side of the tank area. All solids waste drains here by gravity: cuttings from the shale shakers, sand from the sand trap dump line, sand from the desander and solids from the desilter screen, and the centrifuge solids. The liner (HDPE geomembrane) sits on a prepared base inside an earth berm, with a fence, danger signs and a rescue ring. The waste is later removed by vacuum truck or treated and disposed of according to the waste management plan and local regulations. In this model the pit is drawn as a bunded pit above ground level.",
+  "hazards": [
+    "Drowning or engulfment",
+    "hydrocarbon and H2S vapour",
+    "liner damage and seepage to soil and groundwater",
+    "overtopping after rain",
+    "animals falling in",
+    "vehicle collisions at the berm"
+  ],
+  "controls": [
+    "Fence with signs and a controlled gate",
+    "rescue ring and rope",
+    "freeboard checks",
+    "liner and berm inspection",
+    "no entry without a permit",
+    "wildlife protection",
+    "vacuum-truck procedures",
+    "gas detection when working near it"
+  ]
+}

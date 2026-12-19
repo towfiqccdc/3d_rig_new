@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-033",
+  "equipment": "tank5",
+  "title": "Tank 5 - Active and mixing tank (storage)",
+  "focus": "Locate the hopper, active volume and suction outlets.",
+  "description": "Left stack, beside the mud pumps. Compartment 1 of this tank is the mixing compartment with the mixing hopper and mixing pump; compartment 2 is the active compartment from which both mud pumps draw. Pit-level sensors (pit volume totalizer) monitor the volume to detect kicks and losses. Select Cutaway to see the two agitator shafts and impellers, the swivel nozzles and the bottom drains. Rig motion controls the demonstration.",
+  "hazards": [
+    "Dust and chemicals at the hopper",
+    "falls from the roof",
+    "entanglement at agitator shafts",
+    "confined space"
+  ],
+  "controls": [
+    "Handrails",
+    "agitator guards",
+    "confined space permit",
+    "level alarms",
+    "PPE and a clear path to the eyewash opposite the hopper"
+  ]
+}

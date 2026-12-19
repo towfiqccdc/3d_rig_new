@@ -1,0 +1,22 @@
+{
+  "viewId": "INS-058",
+  "equipment": "sdstand",
+  "title": "Static discharge stand",
+  "focus": "Check the station position against the actual entry procedure.",
+  "description": "A stainless earthing stand beside the rig-floor stair, with a black touch ball on top, a yellow warning sign and an earth cable clamped to the earth point. Touching the ball for 3 seconds drains the static electricity from the body; the light turns green when it is done. Anyone who has come down from the rig floor counts as charged again and must discharge before climbing.",
+  "hazards": [
+    "Static spark igniting flammable gas or vapour at the rig floor",
+    "shock from a charged body",
+    "a stand without a good earth connection",
+    "climbing without touching the ball",
+    "touching for less than 3 seconds"
+  ],
+  "controls": [
+    "Everyone discharges for 3 seconds before every climb",
+    "wait for the green light",
+    "check the earth cable and clamp every shift",
+    "anti-static coverall and safety shoes",
+    "no climbing while the light is not green",
+    "test the earth resistance on schedule"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-036",
+  "equipment": "rack",
+  "title": "Pipe racks and catwalk",
+  "focus": "Locate the rack stops and trace the transfer path onto the catwalk.",
+  "description": "The V-door ramp carries pipe up to the rig floor, and the long catwalk with its dark centre slot feeds it. On each side lie drill pipe stacks: two ground stacks nearest the rig on wooden sleepers with straps, and two raised steel racks that stand at the edge of the pad, reached by forklift or crane. The pipe lies in layers; every joint has a steel tool joint and a coloured thread protector on both ends, which stay on until the pipe is picked up.",
+  "hazards": [
+    "Rolling pipe",
+    "crush injuries",
+    "falls from the raised racks",
+    "strains",
+    "dropped loads",
+    "slips on the catwalk",
+    "vehicle and crane movement"
+  ],
+  "controls": [
+    "Chock and strap every stack",
+    "stack no higher than the rack stops",
+    "exclusion zone at the ramp and catwalk",
+    "mechanical handling with tag lines",
+    "thread protectors kept on",
+    "trained signalman for lifts"
+  ]
+}

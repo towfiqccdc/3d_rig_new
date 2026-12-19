@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-078",
+  "equipment": "camp",
+  "title": "Accommodation trailers (3)",
+  "focus": "Identify trailer steps and routes toward the assembly area.",
+  "description": "Three living trailers in a row on the left edge of the pad, each with a corrugated body, windows with louvres, roof air-conditioners, and steel entrance decks with canopies and stairs. A diesel tank and electrical cabinets sit in the gaps between them.",
+  "hazards": [
+    "Fire in sleeping quarters",
+    "electrical faults",
+    "slips and falls on stairs and decks",
+    "heat stress",
+    "vehicle traffic",
+    "poor evacuation access"
+  ],
+  "controls": [
+    "Smoke and fire detection",
+    "extinguishers at every door",
+    "handrails and non-slip treads",
+    "earthing and RCD protection",
+    "clear escape routes to the muster point",
+    "shade and cooling",
+    "speed limits"
+  ]
+}

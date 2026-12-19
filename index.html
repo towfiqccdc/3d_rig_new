@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CCDC · Rig site HSE training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="field.css">
+</head><body>
+<canvas id="c" aria-label="Interactive drilling site"></canvas>
+<header class="p" id="brand">
+<svg width="34" height="37" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 37h28M8 37l7-32h6l7 32M11 6h14M10 28h16M12 18h12M11 28l12-10-8-11M25 28L13 18l8-11M18 28v7"/></svg>
+<div><small>CCDC &nbsp; / &nbsp; HSE TRAINING</small><strong>Land drilling rig</strong></div></header>
+<div id="tools">
+<select id="light" aria-label="Lighting"><option value="0">Desert daylight</option><option value="3">Original daylight</option><option value="1">Sunset</option><option value="2">Night shift</option></select>
+<button id="tg" aria-expanded="false" aria-controls="side">Equipment</button></div>
+<div class="p" id="bar">
+<button id="bOp" aria-pressed="true">Rig motion</button>
+<button id="bZ" aria-pressed="false">HSE zones</button>
+<button id="bM" aria-pressed="false">Mud flow</button>
+<button id="bC" aria-pressed="false">Cutaway</button>
+<button id="bR" title="Reset camera">Reset view</button></div>
+<div id="legends">
+<div class="p" id="key"><b>Training zones</b> &nbsp; 🔴 Exclusion &nbsp; 🟠 Authorised access &nbsp; 🟢 Muster</div>
+<div class="p" id="flowKey" hidden>Flow paths &nbsp; • &nbsp; Brown mud &nbsp; / &nbsp; Tan treated mud &nbsp; / &nbsp; Grey solids &nbsp; / &nbsp; White gas</div></div>
+<div id="views" class="p"><small>CAMERA</small><select id="view" aria-label="Jump to view"></select></div>
+<button id="resumeWalk" hidden>Resume walk &nbsp; I</button>
+<section id="partTools" hidden aria-label="Equipment visibility"><span id="partName"></span><div><button id="centerPart">Focus</button><button id="isolate">Isolate</button><button id="fadeRest">Fade others</button><button id="hidePart">Hide</button><button id="details">Details</button><button id="bopStudy" hidden>Inspect BOP</button><button id="clearPart" aria-label="Clear selection">×</button></div></section>
+<div id="restoreTools" hidden><button id="undoPart">Undo hide</button><button id="returnSite">Show all</button></div><div id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select equipment to inspect</div>
+<aside class="p closed" id="side"><div id="find"><input type="search" id="filter" placeholder="Search 82 items" aria-label="Search equipment"></div>
+<div id="info"></div><div id="list"></div><div id="none" hidden>No matching equipment</div></aside>
+<div id="boot"><b>Loading the rig site…</b><span id="status">Preparing 3D equipment</span></div>
+<script>window.onerror=function(msg){document.getElementById('status').textContent='Startup issue • '+msg}</script>
+<script src="three.min.js"></script><script src="asset/GLTFLoader.js"></script>
+<script src="local.js"></script>
+<script src="machinery.js"></script><script src="field.js"></script>
+<script src="poorboy-model.js"></script>
+<script src="geometry.js"></script>
+<script src="checks.js"></script><script src="app.js"></script><script src="controls.js"></script>
+</body></html>

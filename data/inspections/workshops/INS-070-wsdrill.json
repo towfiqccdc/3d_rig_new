@@ -1,0 +1,31 @@
+{
+  "viewId": "INS-070",
+  "equipment": "wsdrill",
+  "title": "Drill press (workshop)",
+  "focus": "Identify the belt cover, chuck and adjustable table.",
+  "description": "A floor-standing pillar drill with a belt-driven head under a guard, a chuck with a feed lever, an adjustable work table and a heavy base.",
+  "hazards": [
+    "Hair or sleeves caught by the spinning chuck (entanglement)",
+    "loose gloves or jewellery pulled in",
+    "loose workpiece spinning with the bit and cutting the hand",
+    "flying chips and broken bits to the eyes",
+    "sharp swarf cuts",
+    "pinch points at the belt guard when open",
+    "electric shock from a damaged cable",
+    "noise"
+  ],
+  "controls": [
+    "Only trained and authorised operators",
+    "tie back hair and no gloves or loose sleeves or jewellery",
+    "safety glasses or face shield",
+    "clamp the work in a vice or to the table and never hold it by hand",
+    "remove the chuck key before starting",
+    "correct bit and speed",
+    "keep the belt guard closed",
+    "clear swarf with a brush or hook after it stops",
+    "know where the stop button is",
+    "isolate power before changing the bit or belt",
+    "check cable and earthing and RCD",
+    "keep the floor clean and dry"
+  ]
+}

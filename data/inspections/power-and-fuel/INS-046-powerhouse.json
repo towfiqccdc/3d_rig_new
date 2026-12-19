@@ -1,0 +1,33 @@
+{
+  "viewId": "INS-046",
+  "equipment": "powerhouse",
+  "title": "Power house: generators + compressors",
+  "focus": "Use Cutaway to locate the generators, exhausts and compressed-air equipment.",
+  "description": "One steel building behind the rig that holds both diesel generator sets and the air compressor plant. Each generator set stands on a skid with its own fuel base tank: an in-line six-cylinder diesel with turbocharger, an alternator with terminal box, a radiator and fan that blow through a duct to the west wall louvres, a control panel with emergency stop, and a roof exhaust with bellows, silencer, spark arrestor and rain cap. Air enters through louvres in the long walls. The east bay holds two screw compressors, a refrigerated air dryer and a lube-oil drum pallet; the wet and dry air receivers stand outside the south wall. A monorail beam with a chain hoist covers each generator for engine work. Output cables leave through floor trenches and gland plates into covered ground trays that run to the VFD room. Press Tank cutaway to see the equipment inside.",
+  "hazards": [
+    "Ignition source near the well area",
+    "electric shock and arc flash",
+    "diesel and lube-oil fire",
+    "noise above 85 dB",
+    "exhaust gas and carbon monoxide",
+    "hot surfaces and exhaust stacks",
+    "rotating fans and couplings",
+    "stored compressed air",
+    "fuel spills when refuelling",
+    "lifting loads under the hoist"
+  ],
+  "controls": [
+    "Check the building position against the site hazardous-area drawing and its distance from the wellhead",
+    "gas detection at the intake louvres with generator shutdown",
+    "spark arrestors on every exhaust",
+    "emergency stops at the door and on each set",
+    "fire detection and extinguishers",
+    "earthing and bonding of the tanker at the fill points",
+    "lock-out and tag-out",
+    "hearing protection",
+    "carbon monoxide detection",
+    "guarded fans and couplings",
+    "receiver relief valves tested",
+    "hoist inspected and marked with its safe working load"
+  ]
+}

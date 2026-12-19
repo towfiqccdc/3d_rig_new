@@ -1,0 +1,23 @@
+{
+  "viewId": "INS-023",
+  "equipment": "chokekill",
+  "title": "Choke and kill lines (BOP outlets)",
+  "focus": "Trace each spool outlet toward its isolation valves.",
+  "description": "Two side outlets on the drilling spool, below the rams. Each has a manual gate valve next to the spool and a hydraulic (HCR) valve outside it. The choke line (red, to the right) carries the well flow to the choke manifold during well control. The kill line (blue, to the left) lets heavy mud be pumped into the well; it ends at a connection with a valve, a union cap and a pressure gauge for the mud pump or cement unit.",
+  "hazards": [
+    "Line washout or leak under pressure",
+    "valves left in the wrong position",
+    "trapped pressure",
+    "unsecured line whipping",
+    "loose union",
+    "blocked or frozen line"
+  ],
+  "controls": [
+    "Valves lined up and function tested to the schedule",
+    "lines anchored and clamped",
+    "HCR valves tested from the control unit",
+    "valve position checklist",
+    "unions and gauge checked",
+    "keep clear of the lines when they are under pressure"
+  ]
+}

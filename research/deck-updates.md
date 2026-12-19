@@ -1,0 +1,9 @@
+# Deck updates | Scene evidence before edits
+
+Coordinates are in metres. These findings describe the simulation only.
+
+1. In data/site-layout.json line 2 and src/equipment/rig-floor.js lines 2–25 and 44–53, the grey 18 by 19 slab is centred at x=z=0, top y=10.5. Yellow lane strips sit at FH+0.02. Surface detailing should preserve the walking plane, markings and west extension.
+2. The front V-door posts at (x,z) = (-1.8,9.4) and (1.8,9.4) span a 3.6 opening. The separate positive-x stair gap is 6.5 to 7.9. Use the V-door posts as chain anchors. Source is src/equipment/rig-floor.js lines 5–18. Existing rails run at FH+0.55 and FH+1.05.
+3. In src/equipment/escape-slide.js lines 1–15 the existing red chain spans z=4.45 to 5.95 at x=-10.95 with nominal attachment y=FH+0.92. Sixteen links follow a sagging curve. The 1.3-wide chute begins at (-12.7,10.5,5.2) and descends 40 degrees toward negative x.
+4. src/character/input-and-step.js line 89 triggers the slide when grounded, -12.9<x<-11.02, |z-5.2|<0.7 and |y-FH|<0.4. src/character/routes.js lines 2–10 control descent and landing. The trigger alone cannot prevent ascent from below. For reverse walking, check ordinary movement and surface selection in src/character/movement.js from line 18 and collision.js from line 29. Preserve the automated descent and ground passage beneath the chute.
+5. data/site-layout.json lines 138–141 and src/simulations/mud-system.js lines 5–8,47–52,72–73 give W=24 and offsets (-4.5,0,-3). src/equipment/mud/mud-tank.js lines 13–15,50 put the tank 5 west rail at world x=17.95 and leave the east side open beside the hopper. src/equipment/mud/hopper.js lines 1–20 locate the hopper axis at world x=18.83,z=-24.7. src/equipment/mud/eyewash.js lines 1–7 already place mudeye on the opposite east side at world (20.55,2.6,-24.7), facing by rotation -pi/2. The stand is 1.05 high. Check visibility and approach before adding any duplicate.

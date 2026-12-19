@@ -1,0 +1,14 @@
+{
+  "viewId": "INS-085",
+  "equipment": "mudtree",
+  "title": "Standpipe manifold",
+  "focus": "Identify both crosses, four vertical gates, the central crossover and two smaller end valves. Trace the pump inlet to the standpipe.",
+  "description": "Two crosses share a central crossover valve. In this model mud enters from below the rear cross, crosses the header and rises through the forward standpipe. The two small outer valves serve side connections.",
+  "hazards": [
+    "High pressure",
+    "trapped fluid and line of fire exposure"
+  ],
+  "controls": [
+    "Refer to the approved piping diagram and isolation procedure. The gauge and valve positions are illustrative"
+  ]
+}

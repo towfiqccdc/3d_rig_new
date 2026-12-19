@@ -1,0 +1,32 @@
+{
+  "viewId": "INS-071",
+  "equipment": "wsgrinder",
+  "title": "Bench grinder (workshop)",
+  "focus": "Check shield, guard and rest locations against the machine manual.",
+  "description": "A double-wheeled bench grinder on a steel stand, with wheel guards, adjustable tool rests and spark guards.",
+  "hazards": [
+    "Burst grinding wheel (flying fragments)",
+    "sparks and particles to the eyes and face",
+    "hand or clothing drawn onto the wheel",
+    "fire from sparks near flammables",
+    "hot workpiece",
+    "noise",
+    "grinding dust",
+    "electric shock"
+  ],
+  "controls": [
+    "Only trained and authorised operators and only a competent person fits wheels",
+    "inspect the wheel for cracks and chips before use",
+    "wheel rated for the machine speed",
+    "keep the guards on",
+    "tool rest within 3 mm of the wheel",
+    "spark guard within 6 mm",
+    "stand to the side when starting and let it run up to speed",
+    "grind on the wheel face only and never the side",
+    "face shield or goggles and ear protection and dust mask",
+    "no loose clothing",
+    "keep flammables away and an extinguisher at hand",
+    "isolate power before changing a wheel",
+    "keep the stand fixed to the floor"
+  ]
+}

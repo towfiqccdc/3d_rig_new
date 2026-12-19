@@ -1,0 +1,20 @@
+# Compact floor and white mast | visual scope
+
+1. A drilling structure can have non-round legs and horizontal girts. The [BSEE-hosted Wind Loads in Drilling Structures study, PDF p. 31](https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program/374aa.pdf#page=31) describes wide-flange shapes for both in a derrick. This supports a visual section choice only.
+2. [ZJ70DZ supplier annex 1.1 and 1.2](https://storage.kz.prom.st/24639_lastrizj70201210.25.pdf) is recorded in research/mast-to-crown.md items 1-2 as a 9 m lower span with a 13.3 by 11.66 m floor. This is a comparison from the previous approved review. The original PDF was inaccessible on this pass. The requested 18 by 19 m footprint is custom.
+
+## Local evidence and proposed geometry
+
+- src/equipment/rig-floor.js sets 22 by 20.5 at z=-2.25. Keep the catwalk edge z=8. New x limits +/-9, rear -11 and centre -1.5 give 342 square metres excluding projections. Existing supports at x=+/-8 and z=+/-6.8 fit. Keep well and mast seats fixed. Update edge brackets, rails, posts, markings, direction arrows, signage.js, gate.js map and h2s.js ground bounds.
+- data/site-layout.json and stairs.js put 1.4-wide flights at (7.2,8) and (7.1,-12.5). Move the rear start to -11 with opening x=6.4..7.8. Keep front opening 6.5..7.9. Check stair transitions and rear approach. The main drawworks mesh at -8.7 spans z about -10.58..-6.83 per data/meshes.json and drawworks.js scale 3.4. Check ancillary geometry and rear walking space.
+- cabins.js cabin nominal x=-8.85..-5.25 would obstruct a flush left doghouse door. Prefer retaining both doghouse.js units at +/-12.7 with explicit narrow side platforms from |x|=9 to 10.8 at their entrances, reconnecting brackets and returning rails around projections. Keep a route behind the cabin. For escape-slide.js bridge the gap at z=5.2 to the existing landing with matching rails and walk surface, or translate the entire slide with routes.js and input-and-step.js trigger. Check actual door access and slide landing.
+- derrick.js already builds wide-flange chords and square-section braces. White finish and revised proportions are artistic choices. In the lattice loop omit only diagonals and crossing block for i=0 on k=1 and 3, keeping the top horizontal, rear k=2 and open front. Preserve pins, ladder, line anchor and substructure. No source establishes structural suitability of this omission or authorizes field modifications.
+
+## Independent HSE review
+
+1. **APPROVED** for appearance. BSEE-hosted PDF page 31, lines 716–718 describes wide flange legs and girts on a fully braced example. It does not validate changing the bracing.
+2. **APPROVED** as historical comparison only. Items 1 and 2 of the approved mast-to-crown record match both dimensions. Supplier PDF unavailable for fresh verification.
+3. **APPROVED** deck arithmetic and support coordinates. rig-floor.js matches the existing extents. New edges preserve the front and contain the columns. Include floor detectors currently at |x|=9.8 in the relocation check.
+4. **APPROVED** stair locations and mesh calculation. Layout and tread width yield the stated gaps. Mesh bounds times 3.4 plus -8.7 leave only about 0.42 m behind the main mesh before rail allowance. Do not rely on this gap as an escape route. Provide and test a clear approach to the rear stair.
+5. **APPROVED** access concept. Cabin centre -7.05 and width 3.6 confirm the pinch point. Doghouse centre magnitude 12.7 less half width 1.9 gives 10.8. Keep supported, guarded paths to both doors and the slide start at (-12.7,5.2). Check collision and walking surfaces.
+6. **APPROVED** for visual simulation only. derrick.js corner order and member dimensions confirm the face indices and existing sections. The orchestrator's video observations at 35–36 and 73 seconds support white broad legs, slimmer alternating single diagonals with end plates and horizontal girts on sides above the open first bay, yellow access and rails, dark lines, warm sand and blue daylight. Retain rear Xs, front opening and all horizontal girts. No load capacity or field change is approved.

@@ -1,0 +1,25 @@
+{
+  "viewId": "INS-072",
+  "equipment": "workshopb",
+  "title": "Workshop 2 (welding and gas container)",
+  "focus": "Compare the cylinder rack and ventilation with the hot-work layout.",
+  "description": "A grey corrugated container workshop on timber sleepers with a roof exhaust chimney, a personnel door, a rack of gas cylinders beside the door, a waste bin, an electrical box on the end wall, and roof and wall air conditioners.",
+  "hazards": [
+    "Cylinder fire and explosion",
+    "leaks of gas",
+    "welding fumes and arc flash",
+    "shock",
+    "heavy cylinders falling",
+    "noise"
+  ],
+  "controls": [
+    "Cylinders upright",
+    "chained and capped",
+    "flashback arrestors and hoses checked",
+    "flammable and oxygen kept apart",
+    "fume extraction through the chimney",
+    "hot-work permit",
+    "welding PPE",
+    "extinguisher at the door"
+  ]
+}

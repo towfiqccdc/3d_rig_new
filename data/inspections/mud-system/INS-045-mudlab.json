@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-045",
+  "equipment": "mudlab",
+  "title": "Mud lab",
+  "focus": "Compare the represented test equipment with the laboratory inventory.",
+  "description": "A container laboratory where the mud engineer tests the mud properties several times a shift: density with a mud balance, viscosity with a Marsh funnel and a rotational viscometer, fluid loss with a filter press, sand content, pH and chlorides, and solids and oil/water ratio with a retort. The results decide the chemical additions made at the mixing hopper. The roof AC unit and antenna mast are visible.",
+  "hazards": [
+    "Chemical splashes and dust",
+    "hot retort surfaces",
+    "glass breakage",
+    "electrical hazards",
+    "slips",
+    "fire"
+  ],
+  "controls": [
+    "Safety data sheets",
+    "gloves and eye protection",
+    "eyewash and first-aid kit",
+    "fume extraction",
+    "waste chemicals stored and disposed of correctly",
+    "fire extinguishers",
+    "housekeeping"
+  ]
+}

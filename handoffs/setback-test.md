@@ -1,0 +1,1 @@
+Stage 4 passed. Ran node D:/workspace/padView/check.cjs against the repacked scene. All 50 pipe positions had pad contact, neither pad overlapped a mast plate, and all eight flat catwalk legs remained. No intermediate frames remained. The walker crossed beneath the ramp at z = 14 and reached x = 2.77. Three.js warned about secondary UV sets. Visual review remains with the parent.

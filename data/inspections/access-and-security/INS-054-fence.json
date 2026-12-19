@@ -1,0 +1,22 @@
+{
+  "viewId": "INS-054",
+  "equipment": "fence",
+  "title": "Perimeter fence",
+  "focus": "Follow the perimeter to identify vehicle and pedestrian access points.",
+  "description": "A 2.3 m chain-link fence runs around the whole well site. Posts stand every 3 m with a Y arm on top that carries razor-wire coils. The only opening is the main gate. The escape line landing, the muster area, the camp and all the equipment are inside the fence.",
+  "hazards": [
+    "Cuts from the razor wire",
+    "fence damaged or cut and not repaired",
+    "vehicles hitting the fence",
+    "blocking the escape route",
+    "climbing over the fence",
+    "people locked in or out in an emergency"
+  ],
+  "controls": [
+    "Inspect the fence and razor wire on a schedule and repair damage at once",
+    "keep the line clear on both sides",
+    "keep the gate and the muster route open and unobstructed",
+    "no climbing or passing material over the fence",
+    "wear gloves when working near the wire"
+  ]
+}

@@ -1,0 +1,1 @@
+Inspection resume now checks current pointer lock and uses the existing keepWalk guard during recapture. Repeated Escape keydowns cannot trigger leave. Inspect BOP follows Details. Rebuilt app.js and passed node --check. Next test walk pose, delayed or denied capture, retry, held Escape, ordinary Escape and toolbar order in the page.

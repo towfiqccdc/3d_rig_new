@@ -1,0 +1,26 @@
+{
+  "viewId": "INS-063",
+  "equipment": "dhharness",
+  "title": "Safety harness rack (doghouse)",
+  "focus": "Check the numbered storage positions against the harness register.",
+  "description": "Six numbered full-body safety harnesses with double lanyards and shock absorbers, hung on numbered hooks on the doghouse wall under a number plate row.",
+  "hazards": [
+    "Damaged or out-of-date harness that fails in a fall",
+    "wet or dirty webbing",
+    "wrong size",
+    "lanyard or shock absorber not checked",
+    "harness used by someone else",
+    "no rescue plan"
+  ],
+  "controls": [
+    "One numbered hook and one named person per harness",
+    "inspect webbing and stitching and D-rings and buckles before every use",
+    "record the checks",
+    "remove any damaged harness from service",
+    "store clean and dry away from sunlight and chemicals",
+    "competent person inspection every six months",
+    "check lanyard and snap hooks and shock absorber",
+    "adjust to fit the user",
+    "training in use and rescue"
+  ]
+}

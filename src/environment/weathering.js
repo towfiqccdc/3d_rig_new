@@ -1,0 +1,8 @@
+// ---- world-space weathering for every standard material: grime and paint variation, desert dust near the ground, roughness variation ----
+const WXN='float wxh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat wxn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(wxh(i),wxh(i+vec3(1,0,0)),f.x),mix(wxh(i+vec3(0,1,0)),wxh(i+vec3(1,1,0)),f.x),f.y),mix(mix(wxh(i+vec3(0,0,1)),wxh(i+vec3(1,0,1)),f.x),mix(wxh(i+vec3(0,1,1)),wxh(i+vec3(1,1,1)),f.x),f.y),f.z);}\n';
+function wxHook(sh){
+sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 wp_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwp_=instanceMatrix*wp_;\n#endif\nvWP=(modelMatrix*wp_).xyz;');
+sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;\n'+WXN)
+.replace('#include <color_fragment>','#include <color_fragment>\nfloat wl_=.55*wxn(vWP*.7)+.3*wxn(vWP*2.3)+.15*wxn(vWP*9.);\ndiffuseColor.rgb*=.78+.44*wl_;\nfloat st_=wxn(vec3(vWP.x*4.,vWP.y*.12,vWP.z*4.));diffuseColor.rgb*=.84+.3*st_;\nfloat dz_=(1.-smoothstep(0.,1.6,vWP.y))*(.25+.4*wxn(vWP*3.1));\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.55,.40),dz_);')
+.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+(wl_-.5)*.4+dz_*.5,.15,1.);')}
+scene.traverse(o=>{const m=o.isMesh&&o.material;if(!MOB&&m&&m.isMeshStandardMaterial&&!m.userData.nowx&&!m.userData.wxd){m.userData.wxd=1;m.onBeforeCompile=wxHook;m.needsUpdate=true}});

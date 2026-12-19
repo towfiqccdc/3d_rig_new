@@ -1,0 +1,22 @@
+{
+  "viewId": "INS-065",
+  "equipment": "dhsafety",
+  "title": "Fire extinguishers and breathing apparatus (doghouse)",
+  "focus": "Locate the extinguisher cylinders and breathing sets.",
+  "description": "Two dry-powder fire extinguishers and four air breathing apparatus (SCBA) sets on the doghouse wall for quick use on the rig floor.",
+  "hazards": [
+    "Empty or blocked extinguisher",
+    "SCBA cylinder low on air",
+    "mask leaking or user not trained",
+    "equipment moved away from its place",
+    "H2S exposure if the breathing air is not ready"
+  ],
+  "controls": [
+    "Monthly inspection tag and pressure check",
+    "keep the access clear",
+    "check SCBA cylinders full and masks clean every week and record it",
+    "training and fit test for every user",
+    "leave the sets in their marked place",
+    "replace expired parts at once"
+  ]
+}

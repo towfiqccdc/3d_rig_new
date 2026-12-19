@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poor Boy | Mud-gas separation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#132f3e;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr;background:white}
+button,a{font:inherit;color:inherit}button,header a{padding:10px 14px;border:1px solid #cdd8dc;border-radius:8px;background:#fff;cursor:pointer;font-weight:600}
+button:hover{background:#e9f5f4}button[aria-pressed=true],.primary{background:#086c69;color:white;border-color:#086c69}.primary:hover{background:#075652}
+header{display:flex;align-items:center;gap:20px;padding:12px 24px;background:#102c3b;color:#fff}header a{margin-left:auto;background:none;border-color:#78929e;text-decoration:none;font-size:14px}header strong{font-size:20px}
+small{color:#08716c;font-size:11px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}header small{color:#7ce0d1}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,425px);min-height:0}
+#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 40%,#fff,#e6eff2 64%,#cedde3)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+aside{overflow:auto;padding:22px;border-left:1px solid #cfdbdf}h1{margin:4px 0 15px;line-height:1.15;font-size:27px}h2{font-size:19px;margin:15px 0 4px}p{margin:6px 0 13px;color:#425965}
+.row,.grid,#camera,#legend{display:flex;gap:7px;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr}.grid button{padding:10px 6px;font-size:14px}
+#camera{position:absolute;top:14px;right:14px}#camera button{padding:8px 13px;font-size:14px}#camera button,#legend,#tag{box-shadow:0 2px 8px #102b3810}
+#tag{position:absolute;left:16px;top:16px;background:#153444;color:white;border-radius:7px;padding:8px 12px;font-size:13px;pointer-events:none;max-width:50%}
+#legend{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fffffff2;color:#264252;white-space:nowrap;gap:18px;padding:9px 15px;border-radius:9px;font-size:13px;pointer-events:none}
+#legend i{display:inline-block;border-radius:50%;height:10px;width:10px;margin-right:6px}
+#parts button,#steps button{font-size:14px;text-align:left;width:100%;padding:8px 10px;margin-top:5px}#parts button{display:flex;justify-content:space-between}
+#parts button:after{content:"›"}#steps b{font:12px monospace;margin-right:12px}
+#steps button.active{background:#e1f4f0;border-color:#139389;color:#095d5a}
+section{margin-top:18px;border-top:1px solid #d9e1e4;padding-top:14px}input{width:100%;accent-color:#08716c}#playback{margin-top:14px}#playback button{padding:9px 6px;font-size:14px}#time{font-variant-numeric:tabular-nums;font-size:13px}#playback label{display:flex;justify-content:space-between}
+footer{margin-top:18px;font-size:12px;color:#506775;background:#f0f5f5;padding:12px;border-radius:8px}footer a{color:#066a6b}
+[hidden]{display:none!important}
+@media(max-width:760px){body{height:auto}header{padding:9px 12px;gap:4px}header strong{font-size:16px}header small{display:none}header a{padding:6px 9px}main{display:block}#stage{height:51vh;height:51dvh;position:sticky;top:0;z-index:1}aside{padding:14px}h1{font-size:21px;margin-bottom:10px}#tag{font-size:11px;left:6px;top:6px;padding:5px;max-width:42%}#camera{top:6px;right:6px;gap:3px}#camera button{font-size:12px;padding:5px 9px}#legend{font-size:11px;bottom:4px;gap:9px;padding:5px 8px}#legend i{height:8px;width:8px;margin-right:3px}}
+</style>
+</head>
+<body>
+<header><small>Rig HSE &nbsp; / &nbsp; Well control</small><strong>Inspect Poor Boy</strong><a href="index.html" id="back">← Back to rig</a></header>
+<main>
+<div id="stage">
+<canvas id="model" aria-label="Rotatable three-dimensional mud-gas separator"></canvas>
+<div id="tag">Exterior</div>
+<div id="camera"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+<div id="legend"><span>Drag to rotate · Scroll or pinch to zoom</span></div>
+</div>
+<aside>
+<small>Atmospheric separator</small><h1>Poor Boy degasser</h1>
+<div class="grid" id="modes"><button id="outside">Exterior</button><button id="inside">Cutaway</button><button id="explode">Exploded</button><button id="flow">Play separation</button></div>
+<div id="playback" hidden>
+<label for="progress">Flow sequence <span id="time"></span></label>
+<input type="range" min="0" max="16" step=".01" value="0" id="progress">
+<div class="row"><button class="primary" id="pause">Pause</button><button id="replay">Replay</button><button id="speed">1× speed</button></div>
+<div id="steps"></div>
+</div>
+<div id="split" hidden><label for="spread">Separate assemblies</label><input id="spread" type="range" min="0" max="100" value="100"></div>
+<h2 id="name"></h2><p id="explain"></p>
+<section><small>Identify a part</small><div id="parts"></div></section>
+<footer>Illustrative flow and dimensions. The rig uses a liquid-seal return. Confirm equipment and operating limits against the approved rig drawings and procedures.<br><a href="https://www.solidscontrol.co/how-poorboy-degasser-works/" target="_blank" rel="noopener">HL Petroleum · How a Poor Boy works ↗</a></footer>
+</aside>
+</main>
+<script src="three.min.js"></script><script src="poorboy-model.js"></script><script src="poorboy-study.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-074",
+  "equipment": "secpost0",
+  "title": "Security post 1 (corner)",
+  "focus": "Check the view toward the chemical storage corner.",
+  "description": "A small guard booth at a corner of the rig site pad, with a window on two sides, a roof beacon and a barrier arm.",
+  "hazards": [
+    "Lone working",
+    "heat",
+    "vehicles at the barrier",
+    "intruders"
+  ],
+  "controls": [
+    "Radio check every hour",
+    "air conditioning or shade",
+    "lighting",
+    "clear visitor and vehicle log"
+  ]
+}

@@ -1,0 +1,1 @@
+Stage 3. Removed the three intermediate V-door frames and retained both stringers and all flat catwalk legs. Replaced separate sleepers with mirrored timber pads at FH + 0.19, yellow returns around both mast plates and a clear central aisle. Node syntax checks passed. Next verify assembled geometry and rendering after repack.

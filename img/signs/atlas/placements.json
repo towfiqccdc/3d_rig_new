@@ -1,0 +1,65 @@
+{
+  "mud_pump_back_placeholder_1": [
+    "atlas-pressure",
+    "atlas-mechanical",
+    "atlas-no-stay",
+    "atlas-valves"
+  ],
+  "mud_pump_front_placeholder_1": [
+    "mechanical",
+    "electric",
+    "hearing",
+    "goggles"
+  ],
+  "choke_manifold_placeholder_1": [
+    "atlas-pressure",
+    "atlas-mechanical",
+    "atlas-no-stay",
+    "atlas-valves"
+  ],
+  "crane_area_placeholder_1": [
+    null,
+    "no-under-crane",
+    null,
+    null
+  ],
+  "mud_pit_placeholder_1": [
+    null,
+    null,
+    "goggles",
+    "poison"
+  ],
+  "rig_floor_placeholder_1": [
+    "mechanical",
+    "falling-objects",
+    "heat",
+    "slip"
+  ],
+  "rig_floor_placeholder_2": [
+    "helmet",
+    "goggles",
+    "shoes",
+    "gloves"
+  ],
+  "rig_floor_placeholder_3": [
+    "fall",
+    "suspended-load",
+    null,
+    null
+  ],
+  "rig_floor_placeholder_4": [
+    "no-tossing",
+    "suspended-load",
+    "falling-objects"
+  ],
+  "shaker_deck_placeholder_2": [
+    null,
+    null,
+    "goggles"
+  ],
+  "mud_tank_placeholder_1": [
+    "slip",
+    "fall",
+    "poison"
+  ]
+}

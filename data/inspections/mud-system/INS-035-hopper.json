@@ -1,0 +1,22 @@
+{
+  "viewId": "INS-035",
+  "equipment": "hopper",
+  "title": "Mixing hopper and mixing pump",
+  "focus": "Identify the chemical mixing platform, hopper, mixing pump and eyewash at the opposite guardrail.",
+  "description": "A funnel (jet venturi hopper) where powders such as bentonite, barite and chemicals are added. A centrifugal mixing pump forces mud through a venturi nozzle under the hopper; the low pressure sucks the powder in and mixes it into the stream that returns to tank 5. An eyewash station stands against the opposite outer guardrail.",
+  "hazards": [
+    "Dust inhalation (barite, bentonite, caustic soda)",
+    "chemical burns and eye injuries",
+    "manual handling of sacks",
+    "spills"
+  ],
+  "controls": [
+    "Respirator or dust mask",
+    "goggles",
+    "gloves",
+    "eyewash station",
+    "safety data sheets",
+    "mechanical sack handling",
+    "careful housekeeping"
+  ]
+}

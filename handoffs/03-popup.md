@@ -1,0 +1,1 @@
+﻿Removed the centered walk prompt, nested leave button, UI handlers and related styles from source. Preserved pointer lock tracking, keepWalk resets on lock change, resume and entry, Escape guard and independent controls. Rebuilt only app.js via repack.py. Node syntax and stale reference checks passed. Next test the page, including Escape and native mouse capture where possible.

@@ -1,0 +1,3 @@
+// HSE zones
+const Z=G(null);Z.visible=false;const zr=(r0,r1,c,o,x=0,z=0)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,72),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:2}));m.rotation.x=-Math.PI/2;m.position.set(x,.3,z);m.raycast=()=>{};Z.add(m)};
+zr(0,13,rigColors.brightRed,.2);zr(13,14,rigColors.brightRed,.8);zr(14,30,0xf59e0b,.1);zr(29,30,0xf59e0b,.8);zr(0,16,rigColors.brightRed,.18,flareX,flareZ);zr(15,16,rigColors.brightRed,.8,flareX,flareZ);zr(0,6,0x16a34a,.3,-29,48.5);zr(5.5,6,0x16a34a,.9,-29,48.5);zr(0,9.8,rigColors.brightRed,.14,-17.5,21);zr(9.3,9.8,rigColors.brightRed,.8,-17.5,21);

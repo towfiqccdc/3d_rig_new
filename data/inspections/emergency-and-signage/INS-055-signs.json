@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-055",
+  "equipment": "signs",
+  "title": "Standardized safety signs",
+  "focus": "Compare each board position with the approved signage plan.",
+  "description": "Safety signs follow the Atlas samples. Yellow triangle warning signs and blue mandatory signs stand on frames at the mud pumps and the choke manifold, hang on the rig floor guard rails and on the shaker deck rail, and notice boards (area responsibility, confined space) are at the mud tanks. Yellow lines and yellow/black bollards mark the pump and choke manifold areas. Lifting signs stand at the crane.",
+  "hazards": [
+    "Missing",
+    "faded or wrong signs",
+    "signs hidden by equipment",
+    "unmarked hazard areas",
+    "people ignoring the signs",
+    "bollards or lines worn away"
+  ],
+  "controls": [
+    "Keep every sign clean, readable and fixed in place",
+    "check them in the weekly inspection and replace damaged ones",
+    "keep sign pictures in the standard categories (warning, mandatory, prohibition, emergency, lifting, notice)",
+    "repaint floor lines and bollard stripes when worn"
+  ]
+}

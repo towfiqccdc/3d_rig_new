@@ -1,0 +1,24 @@
+{
+  "viewId": "INS-004",
+  "equipment": "escapeline",
+  "title": "Emergency escape line and trolley",
+  "focus": "Check both trolley paths against the installed escape system.",
+  "description": "Derrickman emergency escape system with two lines side by side. A yellow post on the front left of the monkey board holds both lines on black brackets. The loaded orange trolley at the top carries the lanyard and handle down its line; at the same time the empty trolley on the second (return) line is hauled up from the landing, so it waits at the top for the next person and the two lines are used in turn. Keep the return line clear so the empty device can travel. The modeled line curves slightly and runs down about 70 m to an anchor post on the left side of the site, inside the fence, and ends in a spring buffer above a sand landing pit.",
+  "hazards": [
+    "Fall from height when clipping in",
+    "trolley or line failure",
+    "overspeed on the descent",
+    "striking the anchor or buffer",
+    "people or equipment under the line",
+    "wear or corrosion that is not seen"
+  ],
+  "controls": [
+    "Inspect and load-test the line, trolley wheels, bracket, post and anchor on a schedule and keep the records",
+    "harness and lanyard checked before use",
+    "derrickmen trained and drilled",
+    "loaded trolley parked and secured at the post and the empty device returned to the top after every use",
+    "keep the line path and landing clear",
+    "no work under the line",
+    "buffer maintained"
+  ]
+}

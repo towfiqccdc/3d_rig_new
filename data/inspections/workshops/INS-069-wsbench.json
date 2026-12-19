@@ -1,0 +1,27 @@
+{
+  "viewId": "INS-069",
+  "equipment": "wsbench",
+  "title": "Workshop bench (hand tools, vice, pegboard)",
+  "focus": "Locate the vice and compare the available work space.",
+  "description": "A steel workbench with a pegboard for hand tools above it, a bench vice at the right end, an adjustable lamp, a lower shelf with a toolbox and a case, and a cabinet with a blue door at the left end.",
+  "hazards": [
+    "Cuts from sharp tools and edges",
+    "tool falling from the pegboard",
+    "hammer strike to the hand",
+    "fingers crushed in the vice",
+    "trip over the open cabinet door or clutter",
+    "electric shock from the lamp lead",
+    "back strain lifting heavy items",
+    "poor lighting"
+  ],
+  "controls": [
+    "Return every tool to the pegboard",
+    "inspect hand tools before use (no mushroomed heads or loose handles)",
+    "hold small work in the vice or a clamp and never in the hand",
+    "keep the cabinet door closed and the bench clear",
+    "safety glasses and gloves for the task",
+    "check the lamp lead and plug",
+    "heavy items on the lower shelf only",
+    "good lighting"
+  ]
+}

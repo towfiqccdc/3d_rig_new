@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-049",
+  "equipment": "koomey",
+  "title": "BOP control room (Koomey unit)",
+  "focus": "Use Cutaway to inspect the bottle banks, pumps and gauges.",
+  "description": "Houses the accumulator unit that powers the blowout preventers. Accumulator bottles pre-charged with nitrogen hold hydraulic fluid under pressure (typically 3,000 psi); electric and air-driven pumps recharge them. A fluid reservoir and the control manifold, with regulators and gauges, operate the rams and the annular preventer. A hose bundle runs along the ground and up to the BOP stack, and remote panels on the rig floor operate the same functions. The room stands well clear of the well (typically at least about 15 m) so it can be reached in an emergency.",
+  "hazards": [
+    "Stored hydraulic and nitrogen energy",
+    "high-pressure hose failure",
+    "failure to operate when needed",
+    "fire damage to the hoses"
+  ],
+  "controls": [
+    "Regular function tests of every preventer",
+    "pre-charge and capacity checks",
+    "protected (fire-sleeved) hose bundle",
+    "remote panels checked",
+    "clear access to the room",
+    "nothing stored inside"
+  ]
+}

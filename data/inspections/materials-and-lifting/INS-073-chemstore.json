@@ -1,0 +1,25 @@
+{
+  "viewId": "INS-073",
+  "equipment": "chemstore",
+  "title": "Chemical storage area",
+  "focus": "Locate the containment boundary and compare the arrangement with the chemical register.",
+  "description": "A closed storage building with walls on all sides, a flat blue roof, a roller shutter door and a personnel door, a bunded concrete floor, an eyewash station, a spill kit, extinguishers and a drum stand outside. It is a closed building with walls all round.",
+  "hazards": [
+    "Chemical spills and contact burns",
+    "fire",
+    "toxic fumes",
+    "incompatible chemicals stored together",
+    "drums falling",
+    "unauthorised access"
+  ],
+  "controls": [
+    "Safety data sheets at the entrance",
+    "segregation by hazard class",
+    "bund and spill kit",
+    "eyewash tested weekly",
+    "correct labels",
+    "locked gate with a register",
+    "extinguishers",
+    "trained handlers"
+  ]
+}

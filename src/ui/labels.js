@@ -1,0 +1,7 @@
+const LBV=new THREE.Vector3(),LRC=siteRay();let LBINIT=false;
+function lbInit(LB){LBINIT=true;scene.updateMatrixWorld(true);const cand=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.visible&&o.material&&!o.material.transparent&&!o.userData.nocol){let p=o,ok=true;while(p){if(p===LB||p===window.LBFL){ok=false;break}p=p.parent}if(ok)cand.push(o)}});
+LB.children.forEach(s=>{const p0=s.userData.p0;LRC.set(p0,new THREE.Vector3(0,-1,0));LRC.far=7;const h=LRC.intersectObjects(cand,false);s.userData.tip=h.length?new THREE.Vector3(p0.x,h[0].point.y+.05,p0.z):new THREE.Vector3(p0.x,p0.y-2,p0.z);
+const c=new THREE.Color(s.userData.col),m=new THREE.LineBasicMaterial({color:c,depthTest:false,transparent:true}),pts=[[0,0,0,0,1,0],[0,0,0,.14,.3,0],[0,0,0,-.14,.3,0],[0,0,0,0,.3,.14],[0,0,0,0,.3,-.14]],a=[];pts.forEach(q=>a.push(...q));
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));const ar=new THREE.LineSegments(g,m);ar.renderOrder=19;ar.raycast=()=>{};ar.position.copy(s.userData.tip);LB.add(ar);s.userData.arrow=ar})}
+function lbFit(){const LB=window.LBG;if(!LB||!LB.visible)return;if(!LBINIT)lbInit(LB);const H=renderer.domElement.clientHeight||innerHeight,k=2*Math.tan(camera.fov*Math.PI/360)/H;
+LB.children.forEach(s=>{const t=s.userData.tip;if(!t)return;const d=t.distanceTo(camera.position),wh=Math.min(.8,18*d*k),L=Math.min(1.6,40*d*k);s.scale.set(wh*s.userData.ar,wh,1);s.position.set(t.x,t.y+L+wh/2,t.z);const a=s.userData.arrow;a.scale.setScalar(L)})}

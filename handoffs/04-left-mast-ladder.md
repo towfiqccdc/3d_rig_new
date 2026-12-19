@@ -1,0 +1,3 @@
+Stage 4 PASS. The headless index scene contained one mast ladder, two left rails and 146 level rungs. Calculated rung endpoint errors were below 1e-12 m. Checked mounting channel overlap against tapered horizontal mast members and confirmed one Left mast ladder label in checks.js.
+Used in-memory access to the F action and movement loop. Climbed up, down and up again, grounded at both exits with correct prompts. Walked west then forward across the side landing to the escape post and successfully started the ride.
+No ladder bugs found. WebGL appearance and physical keyboard events remain unverified because the harness stubs rendering and DOM input. Next step is a visual check on a WebGL-capable browser when available.

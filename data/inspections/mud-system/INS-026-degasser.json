@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-026",
+  "equipment": "degasser",
+  "title": "Vacuum degasser",
+  "focus": "Locate the vessel saddles, vacuum drive and vent.",
+  "description": "A vacuum pump draws mud from compartment 2 into a chamber where it spreads in a thin film so that entrained gas bubbles break out. The gas leaves through its own vent line; the degassed mud is discharged into compartment 3. It removes small entrained gas that lowers the mud density and pump efficiency. It is not designed for large gas influxes, which go to the gas buster.",
+  "hazards": [
+    "Flammable or toxic gas at the vent",
+    "rotating vacuum pump and motor",
+    "electrical hazard"
+  ],
+  "controls": [
+    "Vent line to a safe location",
+    "gas detection",
+    "guarded couplings",
+    "lock-out before maintenance",
+    "check suction and discharge for blockage"
+  ]
+}

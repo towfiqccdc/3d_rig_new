@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-032",
+  "equipment": "tank4",
+  "title": "Tank 4 - Reserve tank (storage)",
+  "focus": "Find the two agitators, the mud gun handles and the valved reserve connections.",
+  "description": "Left stack. Holds pre-mixed spare mud, for example higher-density mud and lost-circulation material, ready to be transferred to the active system through the equaliser valves. Agitated to keep barite in suspension, with level monitoring. Normally isolated from the active line. Select Cutaway to see the two agitator shafts and impellers, the swivel nozzles and the bottom drains. Rig motion controls the demonstration.",
+  "hazards": [
+    "Falls from the roof",
+    "confined space",
+    "entanglement at agitator shafts",
+    "overflow when transferring"
+  ],
+  "controls": [
+    "Handrails and stair",
+    "agitator guards",
+    "valve line-up check before any transfer",
+    "level alarms",
+    "confined space permit"
+  ]
+}

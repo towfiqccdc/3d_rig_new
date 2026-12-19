@@ -1,0 +1,22 @@
+{
+  "viewId": "INS-059",
+  "equipment": "fivesigns",
+  "title": "Five Signs and One Map + registration desk",
+  "focus": "Inspect the registration desk, six boards and assembly information.",
+  "description": "Beside the road, in order from outside to inside: the entry registration desk (stainless, umbrella), the six boards (Construction Notice, Environmental Information Notice Board, Main Risk Notification, Well Site Layout and Escape Diagram, Anti-Violation Prohibitions and Life-Saving Clauses, Well Site Personnel Assembly Card), the Emergency Assembly Point sign and the hand-crank alarm. Each board is a stainless frame 1.0 m wide with a 1.5 m panel, 2.0 m overall; the personnel card board holds a card for each person who enters and is turned to Left Site when they leave. Atlas pages 06 to 08.",
+  "hazards": [
+    "Entering without reading the risks",
+    "not knowing the escape route",
+    "missing people at the headcount",
+    "the hand-crank alarm not working",
+    "boards unreadable or out of date"
+  ],
+  "controls": [
+    "Read the boards before entering",
+    "post your assembly card",
+    "flip it when you leave",
+    "check the layout and escape diagram",
+    "test the alarm",
+    "keep the boards clean and current"
+  ]
+}

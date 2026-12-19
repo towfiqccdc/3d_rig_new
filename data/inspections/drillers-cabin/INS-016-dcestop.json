@@ -1,0 +1,18 @@
+{
+  "viewId": "INS-016",
+  "equipment": "dcestop",
+  "title": "Emergency stop button",
+  "focus": "Find the stop control. Verify what it actually stops on your rig.",
+  "description": "Red mushroom button on a yellow collar on the console. Its function depends on the installed control circuit. Confirm the equipment affected and follow the isolation procedure before maintenance.",
+  "hazards": [
+    "Button blocked or hard to reach",
+    "Pressed by accident during a normal job",
+    "Not tested so it fails when needed"
+  ],
+  "controls": [
+    "Keep the area around it clear",
+    "Cover it only with the factory guard",
+    "Test it by the schedule and log the test",
+    "Everyone on the shift knows where it is"
+  ]
+}

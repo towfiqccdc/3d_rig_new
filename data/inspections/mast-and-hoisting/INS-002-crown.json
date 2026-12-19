@@ -1,0 +1,17 @@
+{
+  "viewId": "INS-002",
+  "equipment": "crown",
+  "title": "Crown block",
+  "focus": "Follow the drilling lines over the fixed sheave bank.",
+  "description": "Fixed sheaves at the top of the mast; the drilling line runs from here to the traveling block.",
+  "hazards": [
+    "Dropped objects",
+    "line or sheave failure",
+    "work at height"
+  ],
+  "controls": [
+    "Secure all fittings",
+    "scheduled inspection and lubrication",
+    "no overhead work while drilling"
+  ]
+}

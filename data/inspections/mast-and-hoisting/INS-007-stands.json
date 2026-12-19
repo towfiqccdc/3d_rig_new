@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-007",
+  "equipment": "stands",
+  "title": "Racked pipe stands",
+  "focus": "Check where stand tops are restrained and where their weight rests.",
+  "description": "Stands of drill pipe stored vertically on the rig floor, their tops held in the fingers of the monkey board.",
+  "hazards": [
+    "Falling or toppling stands",
+    "crush injuries",
+    "dropped objects",
+    "pinch points between pipe"
+  ],
+  "controls": [
+    "Closed finger latches",
+    "tied-back stand tops",
+    "tail ropes",
+    "keep clear of the racks",
+    "inspect fingers and latches"
+  ]
+}

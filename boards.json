@@ -1,0 +1,75 @@
+{
+  "mud_pump_back_placeholder_1": {
+    "slot1": "img/boards/mud_pump_back_placeholder_1/slot1.png",
+    "slot2": "img/boards/mud_pump_back_placeholder_1/slot2.png",
+    "slot3": "img/boards/mud_pump_back_placeholder_1/slot3.png",
+    "slot4": "img/boards/mud_pump_back_placeholder_1/slot4.png"
+  },
+  "mud_pump_front_placeholder_1": {
+    "slot1": "img/boards/mud_pump_front_placeholder_1/slot1.png",
+    "slot2": "img/boards/mud_pump_front_placeholder_1/slot2.png",
+    "slot3": "img/boards/mud_pump_front_placeholder_1/slot3.png",
+    "slot4": "img/boards/mud_pump_front_placeholder_1/slot4.png"
+  },
+  "choke_manifold_placeholder_1": {
+    "slot1": "img/boards/choke_manifold_placeholder_1/slot1.png",
+    "slot2": "img/boards/choke_manifold_placeholder_1/slot2.png",
+    "slot3": "img/boards/choke_manifold_placeholder_1/slot3.png",
+    "slot4": "img/boards/choke_manifold_placeholder_1/slot4.png"
+  },
+  "crane_area_placeholder_1": {
+    "slot1": "img/boards/crane_area_placeholder_1/slot1.png",
+    "slot2": "img/boards/crane_area_placeholder_1/slot2.png",
+    "slot3": "img/boards/crane_area_placeholder_1/slot3.png",
+    "slot4": "img/boards/crane_area_placeholder_1/slot4.png"
+  },
+  "mud_pit_placeholder_1": {
+    "slot1": "img/boards/mud_pit_placeholder_1/slot1.png",
+    "slot2": "img/boards/mud_pit_placeholder_1/slot2.png",
+    "slot3": "img/boards/mud_pit_placeholder_1/slot3.png",
+    "slot4": "img/boards/mud_pit_placeholder_1/slot4.png"
+  },
+  "rig_floor_placeholder_1": {
+    "slot1": "img/boards/rig_floor_placeholder_1/slot1.png",
+    "slot2": "img/boards/rig_floor_placeholder_1/slot2.png",
+    "slot3": "img/boards/rig_floor_placeholder_1/slot3.png",
+    "slot4": "img/boards/rig_floor_placeholder_1/slot4.png"
+  },
+  "rig_floor_placeholder_2": {
+    "slot1": "img/boards/rig_floor_placeholder_2/slot1.png",
+    "slot2": "img/boards/rig_floor_placeholder_2/slot2.png",
+    "slot3": "img/boards/rig_floor_placeholder_2/slot3.png",
+    "slot4": "img/boards/rig_floor_placeholder_2/slot4.png"
+  },
+  "rig_floor_placeholder_3": {
+    "slot1": "img/boards/rig_floor_placeholder_3/slot1.png",
+    "slot2": "img/boards/rig_floor_placeholder_3/slot2.png",
+    "slot3": "img/boards/rig_floor_placeholder_3/slot3.png",
+    "slot4": "img/boards/rig_floor_placeholder_3/slot4.png"
+  },
+  "rig_floor_placeholder_4": {
+    "slot1": "img/boards/rig_floor_placeholder_4/slot1.png",
+    "slot2": "img/boards/rig_floor_placeholder_4/slot2.png",
+    "slot3": "img/boards/rig_floor_placeholder_4/slot3.png"
+  },
+  "shaker_deck_placeholder_2": {
+    "slot1": "img/boards/shaker_deck_placeholder_2/slot1.png",
+    "slot2": "img/boards/shaker_deck_placeholder_2/slot2.png",
+    "slot3": "img/boards/shaker_deck_placeholder_2/slot3.png"
+  },
+  "mud_tank_placeholder_1": {
+    "slot1": "img/boards/mud_tank_placeholder_1/slot1.png",
+    "slot2": "img/boards/mud_tank_placeholder_1/slot2.png",
+    "slot3": "img/boards/mud_tank_placeholder_1/slot3.png"
+  },
+  "safety_milestone_board": {
+    "days": 205,
+    "slot1": "img/boards/safety_milestone_board/slot1.jpg",
+    "slot2": "img/boards/safety_milestone_board/slot2.jpg",
+    "slot3": "img/boards/safety_milestone_board/slot3.jpg",
+    "slot4": "img/boards/safety_milestone_board/slot4.jpg"
+  },
+  "operation_risk_control_board": {
+    "image": "img/boards/operation_risk_control_board/board.png"
+  }
+}

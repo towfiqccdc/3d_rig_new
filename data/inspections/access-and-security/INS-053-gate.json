@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-053",
+  "equipment": "gate",
+  "title": "Standard well site gate",
+  "focus": "Compare the entry span and barrier with your access plan.",
+  "description": "Two 0.7 m steel lattice columns (3.5 m with the base) on yellow and black hazard bases, a 6 m clear opening (not less than 4.5 m) for vehicles, and a red and white boom barrier with a STOP sign that lifts when someone approaches. Left column front: company board, Non-Staff No Entry, Protective Equipment Must Be Worn and the H2S warning sign. Right column front: well name board, No Smoking or Open Flame, and the Step-Back Five Steps work method. The back faces carry the company slogans. Built after the Standardized Drilling Site Demonstration Atlas (Edition D), page 05.",
+  "hazards": [
+    "Vehicle strike on the columns",
+    "barrier arm strike",
+    "unauthorised entry",
+    "entering without PPE or without knowing the H2S rules",
+    "queuing on the road"
+  ],
+  "controls": [
+    "Base at least 20 cm high and level",
+    "clear opening at least 4.5 m",
+    "signs on both sides",
+    "the barrier stays closed until the visitor is registered",
+    "everyone stops at the desk first"
+  ]
+}

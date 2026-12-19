@@ -1,0 +1,1 @@
+Reviewed local walk input, HUD and toolbar. See research/escape.md F1–F3. Resume can expose the prompt before capture. Button order disagrees with shortcuts. Next verify the sources independently, then check view restoration and prompt suppression in software review.

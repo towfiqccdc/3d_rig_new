@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-068",
+  "equipment": "dhtools",
+  "title": "Tool shelves and wrench cabinet (doghouse)",
+  "focus": "Look at storage above head height and cabinet clearances.",
+  "description": "A blue shelf unit with tool boxes and a green cabinet that holds the wrench set, each tool in its outlined place with a tool list.",
+  "hazards": [
+    "Tools or boxes falling from the shelf",
+    "cuts from sharp tools",
+    "trips over stored items",
+    "strain lifting heavy boxes"
+  ],
+  "controls": [
+    "Fixed place for every tool and a tool list",
+    "heavy boxes on the lower shelf",
+    "shelves fixed to the wall",
+    "keep the cabinet closed",
+    "inspect tools and return them after use",
+    "housekeeping"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-081",
+  "equipment": "muster",
+  "title": "Muster point",
+  "focus": "Compare the zone with the painted area. Confirm the designated safe location for the actual wind.",
+  "description": "Designated safe assembly area for headcount in an emergency.",
+  "hazards": [
+    "Overcrowding",
+    "wrong position relative to wind",
+    "blocked access"
+  ],
+  "controls": [
+    "Upwind of the rig",
+    "visible sign and lighting",
+    "regular drills",
+    "headcount by supervisor",
+    "two access routes"
+  ]
+}

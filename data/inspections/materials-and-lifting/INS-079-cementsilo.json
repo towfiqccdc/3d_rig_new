@@ -1,0 +1,29 @@
+{
+  "viewId": "INS-079",
+  "equipment": "cementsilo",
+  "title": "Cement silos (4, 2 x 2 bay)",
+  "focus": "Locate fill couplings, elevated access and the guarded bay.",
+  "description": "Four bulk cement silos in a 2 x 2 grid on a kerbed concrete slab inside a fence, used to store cement (or barite) for the cementing unit. Each silo is a welded steel cylinder with a conical hopper bottom on a braced four-leg frame, about 8.5 m to the roof rail, holding roughly 40-60 tonnes. Bulk trucks blow the powder in through the fill line and camlock coupling; a filter and a relief valve on the roof vent the displaced air; a caged ladder climbs to the roof walkway with its handrail; a butterfly valve and discharge outlet below the cone feed the cement unit. The fence has a gate on the south side for bulk trucks.",
+  "hazards": [
+    "Cement dust inhalation",
+    "over-pressurising a silo while filling",
+    "bridged or blocked cement",
+    "falls from the ladder and the roof walkway",
+    "engulfment if anyone enters a silo",
+    "hose whip at a coupling",
+    "collapse of a leg or bracing",
+    "dropped objects during crane lifts",
+    "slips on cement dust"
+  ],
+  "controls": [
+    "Check the relief valve and roof filter",
+    "limit the fill pressure with a trained operator at the truck",
+    "dust mask and goggles",
+    "ladder cage and fall arrest with a permit for work at height",
+    "no entry into a silo without a confined-space permit and lock-out",
+    "whip checks and locked camlocks",
+    "inspect legs and bracing",
+    "keep the bay fenced and clear",
+    "banksman for all crane lifts"
+  ]
+}

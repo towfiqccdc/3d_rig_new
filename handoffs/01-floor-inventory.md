@@ -1,0 +1,1 @@
+Stage 1 recorded eight sourced inventory groups in research/floor-inventory.md. Distinguish tong suspension, powered pull, back-up and safety restraints, and the separate pneumatic utility winch. Exact fittings, layout and equipment options remain unverified. Next step is independent HSE verification of each numbered group. Inventory only, no model changes.

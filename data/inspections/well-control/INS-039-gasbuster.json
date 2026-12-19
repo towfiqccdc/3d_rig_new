@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-039",
+  "equipment": "gasbuster",
+  "title": "Poor Boy degasser (mud-gas separator / gas buster)",
+  "focus": "Trace the upper inlet, internal baffles, yellow gas outlet and lower mud seal. Open Inspect Poor Boy for the cutaway.",
+  "description": "Gas-cut mud from the choke manifold spreads over internal plates. Free gas rises into the yellow vent to the flare pit. Mud leaves below the liquid level and returns through the seal leg to the shaker header. The vacuum degasser is a separate unit.",
+  "hazards": [
+    "Loss of the mud seal lets gas into the shaker area",
+    "over-pressure of the vessel",
+    "flammable and toxic gas at the vent",
+    "liquid carry-over to the flare pit",
+    "fire"
+  ],
+  "controls": [
+    "Verify the vent path",
+    "liquid seal",
+    "operating limits and gas monitoring against the approved well-control plan and equipment documentation"
+  ]
+}

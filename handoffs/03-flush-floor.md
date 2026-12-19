@@ -1,0 +1,3 @@
+Stage 3 completed. Centered slab on well with 0.80 drawworks group and matched line. Changed rails, stairs, static discharge checks, boards, poles, detectors, H2S bounds, ramp and map. Doghouses flush at x +/-9. Retained independent slide bridge per review. Cabin front z 0.12, full-width door, condenser on rear and unscaled seated driller. Repack and node --check app.js, checks.js and field.js passed.
+
+Next independent software review. Test rectangular route x -8.2 and 8.3, z -5.7 and 7.25 including rear clearance, both stairs (feet z +/-21.6), discharge, doorways, cabin sightline, slide, ladder approach and ramp. No in-page tests in this stage.

@@ -1,0 +1,23 @@
+{
+  "viewId": "INS-030",
+  "equipment": "centrifuge",
+  "title": "Decanter centrifuge",
+  "focus": "Locate the horizontal housing, drive end and solids outlet.",
+  "description": "A horizontal rotating bowl (typically about 2,000-4,000 rpm) with a screw conveyor inside. The feed pump takes mud from compartment 5. Heavy solids are thrown to the bowl wall and conveyed to the solids discharge, which drops into a chute to the mud disposal pit; the liquid leaves through the liquid discharge into compartment 6. It removes the finest solids, down to about 2-5 microns. With weighted mud it is run to recover barite and discard the fine fraction.",
+  "hazards": [
+    "High-speed rotating bowl",
+    "vibration",
+    "noise",
+    "pinch points at the belt guard",
+    "electrical hazard",
+    "hot surfaces"
+  ],
+  "controls": [
+    "Never open covers until the bowl has stopped completely",
+    "vibration and torque trips",
+    "lock-out",
+    "guards",
+    "hearing protection",
+    "wash down after use"
+  ]
+}

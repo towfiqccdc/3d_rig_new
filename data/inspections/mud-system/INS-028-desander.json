@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-028",
+  "equipment": "desander",
+  "title": "Desander (3 cones)",
+  "focus": "Find the three large red cones, green overflow header and sloped collection pan.",
+  "description": "A centrifugal pump takes mud from compartment 3 and feeds it tangentially into large hydrocyclone cones (typically 10-12 in). Heavy particles spin to the wall and leave at the bottom as underflow (sand), which runs down the trough to the mud disposal pit. The cleaned mud leaves at the top as overflow and flows into compartment 4. Typical cut point about 50-75 microns.",
+  "hazards": [
+    "High-pressure feed lines",
+    "erosion of cones and pump parts",
+    "solids discharge",
+    "noise",
+    "electrical hazard"
+  ],
+  "controls": [
+    "Feed pressure gauge and correct head",
+    "inspect cones for wear",
+    "secured piping",
+    "pump guards",
+    "lock-out before maintenance"
+  ]
+}

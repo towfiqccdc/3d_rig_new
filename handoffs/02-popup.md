@@ -1,0 +1,1 @@
+﻿All three facts APPROVED after correcting fact 2. Remove wkclick and its UI dependencies. Keep keepWalk assignments and reset when locked on change, resume and entry to preserve the Escape guard. Preserve canvas, movement, keyboard, toolbar and touch controls. Next implement and test, including native event timing where possible.

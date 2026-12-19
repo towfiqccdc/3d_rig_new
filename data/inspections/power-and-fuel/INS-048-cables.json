@@ -1,0 +1,26 @@
+{
+  "viewId": "INS-048",
+  "equipment": "cables",
+  "title": "Covered ground cable trays",
+  "focus": "Follow the covers and check where they cross vehicle routes.",
+  "description": "Steel cable trays that lie directly on the ground between the power house, the VFD room, the BOP control room and the rig, each closed by short bolted yellow lids. Heavy generator power cables run in separate trays from the control and signal cables. Joints are bridged with copper bonding straps, concrete sleepers keep the trays off wet sand, and heavy rubber ramps let people and vehicles cross. At the back of the rig substructure two covered vertical risers, braced to the floor edge and protected by crash bollards, climb to a junction box on the rig floor.",
+  "hazards": [
+    "Trip and vehicle crush",
+    "water and sand getting in",
+    "cable damage and arc fault",
+    "overheating when buried under debris",
+    "power and signal cables mixed",
+    "shock when a lid is opened"
+  ],
+  "controls": [
+    "Ramps at every crossing",
+    "crash bollards at the riser",
+    "power and signal kept apart",
+    "bonding at every joint",
+    "lids bolted and latched",
+    "lock-out before opening",
+    "inspect after vehicle movements",
+    "route marker posts",
+    "cable size derated for desert heat"
+  ]
+}

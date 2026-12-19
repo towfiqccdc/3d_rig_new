@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U-type ram • Inspect BOP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#152f41;background:#f6f9fa}
+header,nav,.row,footer,.actions{display:flex;align-items:center;gap:10px}header{background:#102c3b;color:white;padding:13px 3vw;justify-content:space-between}
+header b{font-size:17px}svg{vertical-align:middle}nav a{color:white;font-size:13px;text-decoration:none;padding:6px 10px;border:1px solid #496575;border-radius:6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:calc(100dvh - 62px)}
+article{display:flex;flex-direction:column}#stage{position:relative;flex:1;min-height:445px;background:radial-gradient(#7d9ba233 .8px,transparent .9px) 0 0/19px 19px,radial-gradient(ellipse,#fcfefe,#dbe7eb);overflow:hidden}
+#stage:before{content:"";position:absolute;inset:72% 9% 18%;background:radial-gradient(ellipse,#35576733,transparent 69%);pointer-events:none}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+button{cursor:pointer;color:inherit;border:1px solid #cedce1;background:#fff;border-radius:7px;font:600 13px system-ui;padding:10px}button:hover,nav a:hover{border-color:#129186;color:#137870;background:#effffc}
+button[aria-pressed=true],#play{background:#106d65;color:white;border-color:#106d65}
+.actions{position:absolute;top:19px;right:20px;gap:4px}.actions button{padding:7px 10px}
+small,.tag{color:#476575;font:600 11px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase}
+#caption{position:absolute;top:20px;left:22px;pointer-events:none}h1,h2,p{margin:0}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.7px}h2{font-size:19px}
+#pick,#issue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;border-radius:9px;padding:9px 14px;color:#fff;background:#143445;font-size:13px;text-align:center;pointer-events:none}
+#issue{bottom:42%;background:#8a301c}#measure{position:absolute;top:77%;height:13px;border-inline:2px solid #06675f;text-align:center;color:#06675f;font-size:12px;font-weight:700;pointer-events:none}
+#measure:before{content:"";display:block;border-top:1px solid;margin:6px 0}
+footer{padding:19px 3%;background:white;border-top:1px solid #cfdde2;min-height:98px;gap:18px}#play{min-width:95px}#range{flex:1;min-width:0}input{accent-color:#087970;width:100%;margin:0;cursor:pointer}.row{justify-content:space-between;font-size:13px}
+aside{padding:23px;background:white;border-left:1px solid #d3dfe4}#modes,#choices{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 20px}
+#modes button{text-align:left}#modes button:last-child{grid-column:1/-1}#choices:empty{display:none}#choices button{padding:8px 4px}
+section{border-top:1px solid #dae3e6;padding-top:16px}p{color:#445d68;margin-top:8px;font-size:14px}#legend{font-size:13px;margin:10px 0;font-weight:600}i{display:inline-block;border-radius:50%;width:10px;height:10px;margin-right:4px}
+.note{background:#edf4f5;border-radius:8px;padding:12px;margin-top:18px;font-size:12px;color:#455f6a}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr) 293px}aside{padding:15px}.actions{top:86px;right:12px}}
+@media(max-width:740px){main{display:block}#stage{min-height:0;height:44dvh;min-height:305px}header{padding:9px 12px}nav{gap:5px}nav a{font-size:11px;padding:5px}header b{font-size:14px}#caption{left:12px;top:9px}.actions{top:9px}.actions button{padding:6px 8px}footer{padding:10px 14px;min-height:69px;gap:10px}#play{min-width:74px}#pick{font-size:11px;bottom:9px}#modes{grid-template-columns:repeat(3,1fr);margin:6px 0 12px}#modes button{grid-column:auto!important;text-align:center;padding:8px 1px;font-size:12px}section{padding-top:8px}#choices{grid-template-columns:repeat(3,1fr);margin:8px 0}#measure{top:73%}}
+@media(max-width:440px){.actions{top:40px}header svg{display:none}}
+</style></head>
+<body><header><b><svg width="30" height="25" viewBox="0 0 32 26" fill="none" stroke="#61d5bd" stroke-width="2"><path d="M10 2h12v22H10zM1 9h9v8H1zM22 9h9v8h-9zM16 2v22"/></svg> Inspect BOP</b>
+<nav><a href="bop.html">Full stack</a><a href="index.html?bop=parts">Rig</a><a href="index.html?bop=original">Original rig</a></nav></header>
+<main><article><div id="stage"><canvas id="model" aria-label="Rotatable single ram blowout preventer"></canvas>
+<div id="caption"><small id="counter"></small><h1>U-type ram BOP</h1></div>
+<div class="actions"><button id="front">Front</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Reset view</button></div>
+<div id="measure" hidden>Overall span</div><div id="pick" aria-live="polite"></div>
+<div id="issue" hidden>WebGL unavailable. Enable hardware acceleration and reload.</div></div>
+<footer><button id="play">Play</button><button id="reverse" hidden aria-label="Reverse motion" title="Reverse motion">&#8646;</button><div id="range"><input type="range" id="travel" min="0" max="1000" value="0" aria-label="Animation position"><div class="row"><span id="start"></span><span id="end"></span></div></div><p id="tips">Drag to rotate. Scroll or pinch to zoom. Select any visible part to identify it.</p></footer></article>
+<aside><small>Explore the assembly</small><div id="modes"></div>
+<section><h2 id="title"></h2><div id="choices"></div><p id="info"></p>
+<div id="legend" hidden><i style="background:#f05539"></i> Supply &nbsp; <i style="background:#229bce"></i> Return</div>
+<p id="detail"></p></section>
+<div class="note">Illustrative scale and motion. This study does not establish equipment ratings, safe clearances or field procedures. Follow the approved rig and OEM documentation.<br><a href="https://www.tyangtech.com/ram-bop-product/" target="_blank" rel="noopener">T-Yang design reference ↗</a></div></aside></main>
+<script src="three.min.js"></script>
+<script src="u-ram.js"></script>
+<script src="ram-study.js"></script>
+</body></html>

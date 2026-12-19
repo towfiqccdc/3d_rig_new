@@ -1,0 +1,26 @@
+{
+  "viewId": "INS-062",
+  "equipment": "slips",
+  "title": "Drill pipe slips (at the rotary table)",
+  "focus": "Find the lifting handles and wedge bodies in the cradle beside well center.",
+  "description": "Drill pipe slips in a low cradle beside the rotary. The tapered sections fit into the bowl when the string is supported in slips.",
+  "hazards": [
+    "Hands crushed or pinched between the slips and the rotary bowl",
+    "strained back lifting the slips",
+    "dropped slips on feet",
+    "wrong size or worn dies letting the string drop",
+    "fingers caught in the hinges",
+    "slips left on the floor as a trip hazard",
+    "rotary table turning while slips are being set"
+  ],
+  "controls": [
+    "Use the handles and lift with a team or a lifting aid",
+    "keep hands clear of the bowl and the pipe when setting",
+    "set slips only when the pipe has stopped moving",
+    "correct size slips for the pipe",
+    "inspect dies and hinges for wear and clean them",
+    "lock the rotary table before setting slips",
+    "keep slips stored beside the table and never in the walkway",
+    "wear gloves and safety shoes"
+  ]
+}

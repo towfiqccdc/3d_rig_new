@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-015",
+  "equipment": "dcconsole",
+  "title": "Driller's console and displays",
+  "focus": "Identify the screens, gauges and control levers.",
+  "description": "Curved console below the window with two display screens for drilling and mud data, round gauges, a radio and the emergency stop. The window shows the rotary table and the drill floor.",
+  "hazards": [
+    "Missed alarm on a screen",
+    "Glare or a dirty window that hides the floor",
+    "Wrong reading when screens disagree with the gauges",
+    "Spilled drink on the electrics",
+    "Noise and eye strain"
+  ],
+  "controls": [
+    "Check every alarm at start of shift",
+    "Keep the window clean and the screens dimmed to suit",
+    "Cross check the screens and the gauges",
+    "No drinks on the console",
+    "Report faults to the electrician"
+  ]
+}

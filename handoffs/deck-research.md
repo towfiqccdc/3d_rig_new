@@ -1,0 +1,1 @@
+Stage 1 completed. See research/deck-updates.md for five scene findings and local sources. The slide already has a chain, and tank 5 already has an east eyewash opposite the west rail. Reverse walking still needs a runtime check. Next step is independent review before editing.

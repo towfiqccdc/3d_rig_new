@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface BOP | Assembly study</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#142d3c;background:#f8fafb;--blue:#006975;--line:#d4dfe4}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr}
+nav{flex-wrap:wrap}header,nav,.row,.pair,.tabs{display:flex;align-items:center;gap:8px}
+header{background:#102b3a;color:white;padding:14px 24px;justify-content:space-between}
+header b{font-size:17px}header small{font-weight:600;color:#8dd1d6;margin-right:20px}
+small,.cap{font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}
+nav a{color:white;text-decoration:none;font-size:13px;padding:7px 12px;border:1px solid #54717e;border-radius:7px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,27vw,390px);min-height:0}
+#studio{position:relative;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 46% 40%,#fcfdfe,#d8e2e8 75%,#bdced7)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.tabs,.pair{background:#fff;border:1px solid #bdcdd6;position:absolute;top:16px;border-radius:10px;padding:4px;gap:2px}
+.tabs{left:16px}.pair{right:16px}
+button{font:600 13px system-ui;border:0;background:transparent;border-radius:6px;padding:8px 12px;color:inherit;cursor:pointer}
+button:hover{background:#e1edf0}button[aria-pressed=true],#play{background:var(--blue);color:white}
+button:disabled{opacity:.5;cursor:default}
+#note{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#405967;font-size:12px;pointer-events:none}
+aside{overflow:auto;padding:24px;background:white;border-left:1px solid var(--line)}
+.cap{color:var(--blue)}h1{font-size:26px;letter-spacing:-.9px;margin:6px 0 17px}
+#levels{display:grid;gap:4px}
+#levels button{text-align:left;display:flex;gap:14px;align-items:center;padding:10px;border:1px solid var(--line)}
+#levels span{font:12px ui-monospace,monospace;opacity:.75}
+#levels button:after{content:'\203A';margin-left:auto}
+p{font-size:14px;line-height:1.54;color:#364f5b}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.row{justify-content:space-between;margin:8px 0;font-size:13px}
+label{font-weight:650}input{accent-color:var(--blue);width:100%;margin:8px 0}
+#detail{margin:12px 0;font-size:13px;color:#506b76}
+#pick{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);background:#102b3ae6;color:white;font-size:13px;padding:8px 15px;border-radius:8px;text-align:center;pointer-events:none}
+#issue{position:absolute;inset:25%;background:white;padding:22px;overflow:auto}
+[hidden]{display:none!important}
+footer a{color:#006975}footer{font-size:12px;color:#617480;line-height:1.6}
+@media(max-width:740px){
+header{padding:8px 10px}header small{display:none}header b{font-size:14px}nav a{padding:6px;font-size:11px}
+main{grid-template-columns:1fr;grid-template-rows:52% 48%}aside{padding:12px 16px}h1{font-size:20px;margin:4px 0 8px}
+.tabs,.pair{top:5px;padding:2px}.tabs{left:6px}.pair{right:6px}button{padding:6px 8px;font-size:12px}
+#levels{display:flex;overflow:auto}#levels button{white-space:nowrap;padding:7px;gap:6px}
+#levels button:after{content:''}hr{margin:12px 0}#note{font-size:10px;bottom:4px}
+}
+
+#back{color:var(--blue);padding-left:0;margin-bottom:8px}
+#views,#options,#parts{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+aside button{border:1px solid var(--line)}
+#parts button{font-size:12px;padding:6px 8px}
+#detail{background:#eff6f7;border-left:3px solid var(--blue);padding:10px;line-height:1.5}
+#state{color:var(--blue)}#play{min-width:76px}
+@media(max-width:740px){
+#levels{display:grid;grid-template-columns:1fr 1fr}#levels button{white-space:normal}
+#pick{width:max-content;max-width:94%;bottom:22px}
+}
+@media(max-width:355px){.pair button,.tabs button{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header><b><small>Rig HSE &nbsp; / &nbsp; Well control</small>Surface BOP</b>
+<nav><a href="index.html?bop=original">Original rig</a><a href="index.html?bop=parts">Updated rig</a></nav></header>
+<main>
+<section id="studio">
+<canvas id="model" aria-label="Interactive surface blowout preventer assembly"></canvas>
+<div class="tabs"><button id="outside" aria-pressed="true">Exterior</button><button id="inside" aria-pressed="false">Cutaway</button></div>
+<div class="pair"><button id="minus" aria-label="Zoom out">&minus;</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button></div>
+<div id="pick" hidden></div><div id="note">Drag to rotate &middot; Scroll or pinch to zoom &middot; Tap a part</div>
+<div id="issue" hidden>3D view unavailable. Enable WebGL and reload the page.</div>
+</section>
+<aside id="panel">
+
+<button id="back" hidden>&larr; Back to stack</button>
+<div class="cap" id="caption">Assembly study</div><h1 id="heading">Surface stack</h1>
+<div id="overview">
+<div id="levels"></div>
+<p>Select a housing here or on the model to study its parts and movement. Both blue pipe ram levels share one body.</p>
+<div class="row"><label for="gap">Separate housings</label><output id="spacing">Assembled</output></div>
+<input id="gap" type="range" value="0" min="0" max="100">
+</div>
+<div id="actuation" hidden>
+<div id="options"></div>
+<div id="views"></div>
+<div class="row"><label for="travel" id="action"></label><button id="play">Play</button></div>
+<input id="travel" type="range" min="0" max="100" value="0" step=".1">
+<div class="row"><strong id="state"></strong><output id="percent"></output></div>
+<div id="detail"></div>
+<p id="description"></p>
+<div class="cap">Identify parts</div>
+<div id="parts"></div>
+</div>
+<hr>
+<footer>Illustrative geometry, timing and flow. No operating sequence or rating is implied. Verify the rig drawing and OEM manual before use.</footer>
+</aside>
+</main>
+<script src="three.min.js"></script>
+<script src="src/equipment/bop.js"></script>
+<script src="u-ram.js"></script>
+<script src="bop-study.js"></script>
+</body>
+</html>

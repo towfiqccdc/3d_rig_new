@@ -1,0 +1,28 @@
+{
+  "viewId": "INS-010",
+  "equipment": "topdrive",
+  "title": "Top drive (AC, 500-ton class)",
+  "focus": "Follow the guide rails and locate the mud hose connection. Verify the installed drive model.",
+  "description": "The top drive replaces the kelly and rotary drive. From the top: the lifting bail (interlocked with the block hook) with the counterbalance cylinders; the gooseneck (S-pipe), which takes mud from the kelly hose into the wash pipe packing; two AC drilling motors with disc brakes and cooling blowers; the gearbox housing, which carries the load and turns the main shaft (quill); the link adapter and rotating pipe handler with link-tilt cylinders; the remote-controlled upper IBOP and the manual lower IBOP; the saver sub; and the backup tong (torque wrench) that holds the pipe while the motors make up or break out a connection. The red links and elevator pick up the next stand. The guide dolly keeps it on the rails and carries the torque reaction into the derrick. A top drive on a ZJ50-class rig is typically the DQ50 type (about 500-ton class); units of this class are typically about 5.5-6.5 m tall and weigh about 15-16 t.",
+  "hazards": [
+    "Rotating quill and entanglement",
+    "dropped objects from the unit",
+    "pinch points at the pipe handler and links",
+    "stored hydraulic and torque energy",
+    "high-pressure mud at the gooseneck",
+    "wash pipe and hose",
+    "high-voltage motors and cable",
+    "work at height when servicing"
+  ],
+  "controls": [
+    "Interlocks between the elevator",
+    "links and IBOP",
+    "torque limits on make-up and break-out",
+    "lock-out and tag-out before maintenance",
+    "IBOP function tests",
+    "secondary retention on pins and bolts and drop checks",
+    "regular wash pipe and hose inspection",
+    "fall arrest and a permit for work in the derrick",
+    "guide dolly and rail inspection"
+  ]
+}

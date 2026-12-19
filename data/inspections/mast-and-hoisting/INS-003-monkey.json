@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-003",
+  "equipment": "monkey",
+  "title": "Monkey board (racking board)",
+  "focus": "Locate the open fingers, setback and escape post.",
+  "description": "Working platform about 27 m (90 ft) up the mast, bolted to the front legs. It is a frame with a narrow gangway and two OPEN finger racks, not a floor: stands pass up between the yellow fingers and their tops are held by the fingers. The escape post, trolley and line are at the front left.",
+  "hazards": [
+    "Fall from height",
+    "dropped objects",
+    "pinch points from moving stands",
+    "wind and heat"
+  ],
+  "controls": [
+    "Harness with 100% tie-off",
+    "tool lanyards",
+    "handrails and toe boards",
+    "emergency escape device",
+    "secured finger latches",
+    "no unauthorised access"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "viewId": "INS-020",
+  "equipment": "rotary",
+  "title": "Rotary table and drill string",
+  "focus": "Find the split bushing, tapered insert bowl, locking dogs and outer fasteners.",
+  "description": "The split master bushing and insert bowl support the slips. In this top drive view the pipe turns independently of the table.",
+  "hazards": [
+    "Entanglement in rotating parts",
+    "hand injuries",
+    "sudden torque release"
+  ],
+  "controls": [
+    "No loose clothing",
+    "guards on rotating parts",
+    "tongs and slips procedure",
+    "stop rotation before approaching"
+  ]
+}

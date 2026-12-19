@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-017",
+  "equipment": "dcsafety",
+  "title": "Cabin safety fittings",
+  "focus": "Locate the alarm panel and emergency equipment.",
+  "description": "Dry powder extinguisher by the door, first aid box on the wall, hard hat pegs, H2S and gas alarm panel with its lights, and a rules board.",
+  "hazards": [
+    "Extinguisher missing or out of date",
+    "Gas alarm panel muted or faulty",
+    "Door left open so the cabin air gets contaminated",
+    "Helmet left behind when leaving the cabin"
+  ],
+  "controls": [
+    "Monthly check tag on the extinguisher",
+    "Test the gas alarm every shift",
+    "Keep the door closed when not in use",
+    "Hard hat on before you step out",
+    "Know the muster point and the escape route"
+  ]
+}

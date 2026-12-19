@@ -1,0 +1,15 @@
+{
+  "viewId": "INS-082",
+  "equipment": "wind",
+  "title": "Windsock",
+  "focus": "Compare the two windsocks with the simulated downwind arrow.",
+  "description": "Shows wind direction so the crew knows which way to evacuate after a gas release.",
+  "hazards": [
+    "Being ignored or not visible during an H2S event"
+  ],
+  "controls": [
+    "Check at start of shift",
+    "evacuate crosswind then upwind",
+    "keep visible from the rig floor"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "viewId": "INS-031",
+  "equipment": "tank3",
+  "title": "Tank 3 - Clean mud tank (storage)",
+  "focus": "Trace the equaliser connections to the active system.",
+  "description": "Last tank of the right stack. It receives the cleaned mud from tank 2 and stores it. It is joined to tank 5, the active tank, by equaliser lines with valves, so clean mud can be transferred across to the active system. Select Cutaway to see the two agitator shafts and impellers, the swivel nozzles and the bottom drains. Rig motion controls the demonstration.",
+  "hazards": [
+    "Falls from the roof",
+    "confined space",
+    "entanglement at agitator shafts",
+    "overflow when transferring"
+  ],
+  "controls": [
+    "Handrails and stair",
+    "agitator guards",
+    "valve line-up check before any transfer",
+    "level alarms",
+    "confined space permit"
+  ]
+}

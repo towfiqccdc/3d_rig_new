@@ -1,0 +1,26 @@
+{
+  "viewId": "INS-051",
+  "equipment": "oilstore",
+  "title": "Diesel storage containers (2) with bund",
+  "focus": "Locate the bund, hose reel and transfer equipment.",
+  "description": "Two containerised diesel and lubricant storage units at the edge of the pad, away from the well and the power house. Each has corrugated steel walls, a side door and end doors, and a roof deck with handrails reached by a ladder. They stand together inside a lined concrete bund that holds any spill, with a locked rain drain, a flameproof transfer pump with filter, meter and hose reel, a static earthing point, extinguishers, a spill kit, warning signs and crash bollards.",
+  "hazards": [
+    "Fire and explosion from flammable vapour",
+    "spills and soil contamination",
+    "falls from the roof deck",
+    "slips on the ladder and the bund steps",
+    "static discharge when transferring",
+    "vehicle impact"
+  ],
+  "controls": [
+    "Bund sized for the largest container and kept dry",
+    "rain drain closed and locked",
+    "earth the tanker and the hose before transfer",
+    "no ignition sources without a hot-work permit",
+    "extinguishers and spill kits",
+    "gas test before entry",
+    "fall protection and three-point contact on the ladder",
+    "crash bollards",
+    "doors kept locked"
+  ]
+}

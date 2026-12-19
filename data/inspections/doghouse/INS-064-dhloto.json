@@ -1,0 +1,22 @@
+{
+  "viewId": "INS-064",
+  "equipment": "dhloto",
+  "title": "Safety lockout (LOTO) station",
+  "focus": "Locate locks, tags and the register.",
+  "description": "A pegboard with personal padlocks, hasps, tags and a lock register for isolating electrical, hydraulic and pneumatic energy before maintenance.",
+  "hazards": [
+    "Equipment started while someone is working on it",
+    "energy not fully isolated",
+    "a lock removed by the wrong person",
+    "missing locks or tags",
+    "lost keys"
+  ],
+  "controls": [
+    "Every worker uses a personal lock and tag",
+    "isolate then lock then tag then verify zero energy before work",
+    "only the person who fitted the lock removes it",
+    "keep the lock register and the set complete",
+    "no bypassing or sharing keys",
+    "check the board at every shift"
+  ]
+}

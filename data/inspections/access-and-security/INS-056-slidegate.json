@@ -1,0 +1,21 @@
+{
+  "viewId": "INS-056",
+  "equipment": "slidegate",
+  "title": "Sliding pocket gate",
+  "focus": "Identify the gate pocket and path of the moving leaf.",
+  "description": "The opening in the perimeter fence is closed by a sliding gate. The leaf runs on a rail and slides sideways into the pocket (guide posts, rails and a roof) on the inside of the fence, so nothing swings into the road. It opens as people approach. The outer barrier with the sign columns stands on the access road outside the fence.",
+  "hazards": [
+    "Crush and shear points between the moving leaf and the posts",
+    "people or vehicles in the gate path",
+    "gate left open or jammed",
+    "rail blocked by sand or stones",
+    "tampering with the drive"
+  ],
+  "controls": [
+    "Keep the gate track and pocket clear of sand and objects",
+    "no standing or parking in the gate path",
+    "stop and watch the gate fully open before driving through",
+    "check rails, rollers, limit switches and the manual release in the weekly inspection",
+    "keep the gate closed when nobody is passing"
+  ]
+}

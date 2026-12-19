@@ -1,0 +1,23 @@
+{
+  "viewId": "INS-038",
+  "equipment": "choke",
+  "title": "Choke manifold",
+  "focus": "Distinguish the manual, bypass and hydraulic runs.",
+  "description": "The choke line from the BOP enters the manifold during well control. Three parallel runs are available: a manual (adjustable) choke, a bypass, and a hydraulic (remote) choke. Each has gate valves upstream and downstream, and the headers carry pressure gauges. Flow is routed out to the mud-gas separator, and a second outlet leads to the flare line. Pressures here are the well pressures, so the manifold is built and rated for the BOP stack rating.",
+  "hazards": [
+    "High-pressure leaks and washouts",
+    "erosion of the choke",
+    "sudden pressure surge",
+    "gas release",
+    "noise"
+  ],
+  "controls": [
+    "Pressure test to the BOP rating",
+    "correct valve line-up checked each tour",
+    "choke and valve function tests",
+    "gauges calibrated",
+    "exclusion zone when circulating a kick",
+    "gas detection",
+    "secured lines"
+  ]
+}

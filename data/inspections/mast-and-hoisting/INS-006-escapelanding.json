@@ -1,0 +1,23 @@
+{
+  "viewId": "INS-006",
+  "equipment": "escapelanding",
+  "title": "Escape line landing (sand pit)",
+  "focus": "Check for obstructions at the landing and compare the buffer with the manufacturer drawing.",
+  "description": "Landing spot at the end of the escape line, on the left side of the site, inside the perimeter fence. A timber-framed pit filled with loose sand cushions the landing. Beyond it stand the anchor post on a concrete block with a back stay, and a spring buffer on the line. A green sign marks the area.",
+  "hazards": [
+    "Hard landing or striking the anchor",
+    "sand that is packed down or full of stones",
+    "trip over the timber frame",
+    "sand blown or washed away",
+    "people or stored items left in the landing zone",
+    "snakes and animals in the sand"
+  ],
+  "controls": [
+    "Keep the sand loose, deep enough to cushion a landing and free of stones and debris",
+    "check it before drills and after rain or wind",
+    "keep the area clear and fenced from storage",
+    "inspect the buffer, post and stay",
+    "mark the route from the pit to the muster point",
+    "include the landing in escape drills"
+  ]
+}

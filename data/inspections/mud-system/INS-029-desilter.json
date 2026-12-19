@@ -1,0 +1,19 @@
+{
+  "viewId": "INS-029",
+  "equipment": "desilter",
+  "title": "Desilter (8 cones and fine screen)",
+  "focus": "Follow the eight small cones down to the vibrating screen. Trace the liquid return and the solids chute.",
+  "description": "A centrifugal pump draws mud from compartment 4 and feeds eight small hydrocyclones. Overflow leaves through the curved pipes and upper header. The solids-rich underflow lands on the spring-mounted screen. Recovered liquid drains into compartment 5 and retained solids travel down the chute to the pit.",
+  "hazards": [
+    "Moving screen and springs",
+    "pressurized feed",
+    "erosion",
+    "noise and electrical hazards"
+  ],
+  "controls": [
+    "Pressure gauge and correct feed head",
+    "inspect cones",
+    "secured piping and guards",
+    "lock-out before maintenance"
+  ]
+}

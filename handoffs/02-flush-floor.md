@@ -1,0 +1,3 @@
+Independent review in research/flush-floor-review.md approves items 1–8 for visual modeling. Use 8 over 4. Center 18 × 19 at well, stair heads (7.1,-9.5), (7.2,9.5), ramp 9.5 to 19.4, DW (0,-7.68) scale 0.80 including drum and line offsets. Rear mesh gap ~0.18, no rear passage. Match braces, rails, signs, detectors, map and H2S.
+
+Doghouses (±10.9,-2.125), doors z -1.5, keep slide at z 5.2. Cabin 2.4 × 3.8 at (-6.3,-1.78), ladder approach (-5.94,1.64). Straight lanes x -8.9 to -7.5 and 7.7 to 8.9, crossings near -5.7 and 7.25. Model next, then test stairs, slide, doors, AC, sightline, ladder and full route collisions. No engineering certification.

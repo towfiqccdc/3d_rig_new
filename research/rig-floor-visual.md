@@ -1,0 +1,14 @@
+﻿# Rig floor visual review
+
+Independent HSE review for visual recommendations only. These examples do not identify the equipment installed on a particular rig.
+
+1. **APPROVED**. NOV page 12 explicitly describes pinning the mast into the substructure. The separate patent confirms the two shoe types above the drilling floor in Fig. 1A. NOV's Ideal Prime connects the mast to the substructure with shoes and pins. See [NOV Land Rig Portfolio, Ideal Prime, Mast and substructure](https://www.nov.com/-/media/nov/files/products/rig/rig-equipment/drilling-structures/land-rig-portfolio-brochure.pdf#page=12). For a separate illustrated layout see [US 9163462, Fig. 1A, shoes 103 and 104 above floor section 109s](https://patents.google.com/patent/US9163462B2/en).
+2. **APPROVED**. The rotary table glossary entry confirms the location. Indexed NOV catalog text on page 145 specifies distinct tubular ranges for insert bowls 2 and 3. A master bushing sits in the rotary table opening. NOV's MSPC accepts interchangeable insert bowls for different tubular sizes. See [NOV annual report, glossary](https://investors.nov.com/static-files/84f3b20c-fba0-4c72-a661-6e6e8d54da9b#page=26) and [NOV illustrated Rotary and Handling Tools catalog, MSPC Master Bushing](https://assets.nov.com/NCP4N68N/at/tbjs9pj3gj5tkmqx6vjmwvr/2024_Rotary_and_Handling_Tools_Catalog_-D391000838-MKT-001.pdf#page=145).
+3. **APPROVED**. The land rig inventory lists a Varco TDS-11SA and a rotary table together. SLB confirms suspension and drillstring rotation. A land rig can have both a top drive and rotary table. In top-drive drilling the suspended drive turns the string. See [2000 HP rig sheet, Top Drive and Rotary Table](https://www.rigmanufacturing.com/wp-content/uploads/2013/02/2000HP-1320UERig.pdf#page=1) and [SLB, top drive](https://glossary.slb.com/en/terms/t/top_drive).
+
+## Local observations and proposed interpretation
+
+The loaded app.js mirrors derrick.js and rig-floor.js. Four legs at x,z = +/-4.5 already have 0.8 square plates, four fasteners each and transverse beams below the deck (app.js around line 298). Panel splice plates higher up are separate. A visible pinned shoe could clarify the connection without moving any leg or beam. No specific shoe dimensions or structural adequacy inferred.
+
+rotary-table.js and app.js lines 262–264 use a solid raised cylinder and a yellow bar intersecting the pipe. The deck is also solid. The intended slips position beside the table has a pad and invisible proxy only. The asset/pipe_slips.glb file is missing. render-loop.js and app.js line 3250 spin the bar with the pipe and quill. For a top-drive scene show a stationary table with a visible recessed bushing and bowl around the rotating pipe, without the crossbar. This is a proposed depiction of one operating state. No claim that every table is stationary or that the illustrated MSPC fits this virtual pipe.
+

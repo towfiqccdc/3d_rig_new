@@ -1,0 +1,2 @@
+Researched floor layout, doghouse attachment and well center in research/flush-floor.md. Mast and rotary already share (0,0), 1.5 m forward of deck midpoint. Proposed flush centers ±10.9, smaller cabin near ladder and straight side lanes with narrower right. Check AC, door accessibility, slide, rails and gas bounds. Independent HSE review of items 1–7 next. No code changed.
+Also review item 8 for full deck centering with linked changes and tight drawworks fit.
