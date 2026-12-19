@@ -9,7 +9,7 @@ const keys={};
 const gm=new THREE.Group(),legs=[],arms=[];gm.rotation.order='YXZ';scene.add(gm);
 {const M=(c,m=.1,r=.8)=>{const q=new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});q.userData.nowx=1;return q};
 const mk=(geo,mt,x,y,z,p)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);o.castShadow=true;o.raycast=()=>{};(p||gm).add(o);return o};
-const navy=M(0x1f3a5f,.05,.85),vest=M(0xff7a00,0,.6),silver=M(0xdfe6ea,.3,.4),skin=M(0xb9825a,0,.8),boot=M(0x1a1a1a,.1,.7),hat=M(0xf6f7f8,.1,.4),glass=M(0x101418,.4,.2);
+const navy=M(0x1f3a5f,.05,.85),vest=M(0xff7a00,0,.6),silver=M(0xdfe6ea,.3,.4),skin=M(0xb9825a,0,.8),boot=M(0x1a1a1a,.1,.7),hat=M(0xf2c200,.1,.4),glass=M(0x101418,.4,.2);
 [-1,1].forEach(s=>{const lg=new THREE.Group();lg.position.set(s*.1,.9,0);gm.add(lg);mk(new THREE.BoxGeometry(.16,.82,.18),navy,0,-.41,0,lg);mk(new THREE.BoxGeometry(.17,.1,.3),boot,0,-.86,.05,lg);mk(new THREE.BoxGeometry(.165,.04,.185),silver,0,-.55,0,lg);legs.push(lg);
 const ar=new THREE.Group();ar.position.set(s*.27,1.4,0);gm.add(ar);mk(new THREE.BoxGeometry(.11,.58,.12),navy,0,-.29,0,ar);mk(new THREE.BoxGeometry(.115,.04,.125),silver,0,-.3,0,ar);mk(new THREE.SphereGeometry(.055,10,8),skin,0,-.62,0,ar);arms.push(ar)});
 mk(new THREE.BoxGeometry(.4,.5,.22),navy,0,1.17,0);mk(new THREE.BoxGeometry(.43,.46,.245),vest,0,1.2,0);

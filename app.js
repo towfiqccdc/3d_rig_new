@@ -787,7 +787,7 @@ const clk=new THREE.Mesh(new THREE.CircleGeometry(.13,30),new THREE.MeshBasicMat
 RB(g,.9,.28,.22,.05,0xf4f6f7,wallW+.2,2.55,0.9,.1,.6).rotation.y=Math.PI/2;
 // ---------- seated driller (HSE guide figure) ----------
 const dr=G('dcdriller',0,0,0,g);
-window.__loadGLB('asset/hse_guide.glb').then(gl=>{const m=jointRig(gl.scene,false),gt=n=>m.getObjectByName(n);if(!(gt('legL')&&gt('shinL')&&gt('foreL')))return;
+window.__loadGLB('asset/hse_guide.glb').then(gl=>{const m=redHelmet(jointRig(gl.scene,false)),gt=n=>m.getObjectByName(n);if(!(gt('legL')&&gt('shinL')&&gt('foreL')))return;
  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;o.material.userData.nowx=1}});
  const pose={legL:-1.45,legR:-1.45,shinL:1.5,shinR:1.5,armL:-.5,armR:-.5,foreL:-.95,foreR:-.95};for(const k in pose)gt(k).rotation.x=pose[k];
  const w=new THREE.Group();w.add(m);w.position.set(-.44,FL-.265,zc);w.rotation.y=Math.PI/2;dr.add(w)}).catch(()=>{});
@@ -2660,7 +2660,7 @@ function worker(x,y,z,angle){
  const g=G('crew',x,y,z);g.rotation.y=angle;
  const proxy=C(g,.225,.225,1.72,new THREE.MeshBasicMaterial({visible:false}),0,.86,0);
  window.__loadGLB('asset/hse_guide.glb').then(gl=>{
- const m=jointRig(gl.scene);m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;o.userData.nocol=1;o.material.userData.nowx=1}});
+ const m=redHelmet(jointRig(gl.scene));m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;o.userData.nocol=1;o.material.userData.nowx=1}});
  g.add(m);m.getObjectByName('foreL').rotation.x=-.35;m.getObjectByName('foreR').rotation.x=-.2;
  window.crewModels.push(m)
  }) }
@@ -3668,7 +3668,7 @@ const keys={};
 const gm=new THREE.Group(),legs=[],arms=[];gm.rotation.order='YXZ';scene.add(gm);
 {const M=(c,m=.1,r=.8)=>{const q=new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});q.userData.nowx=1;return q};
 const mk=(geo,mt,x,y,z,p)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);o.castShadow=true;o.raycast=()=>{};(p||gm).add(o);return o};
-const navy=M(0x1f3a5f,.05,.85),vest=M(0xff7a00,0,.6),silver=M(0xdfe6ea,.3,.4),skin=M(0xb9825a,0,.8),boot=M(0x1a1a1a,.1,.7),hat=M(0xf6f7f8,.1,.4),glass=M(0x101418,.4,.2);
+const navy=M(0x1f3a5f,.05,.85),vest=M(0xff7a00,0,.6),silver=M(0xdfe6ea,.3,.4),skin=M(0xb9825a,0,.8),boot=M(0x1a1a1a,.1,.7),hat=M(0xf2c200,.1,.4),glass=M(0x101418,.4,.2);
 [-1,1].forEach(s=>{const lg=new THREE.Group();lg.position.set(s*.1,.9,0);gm.add(lg);mk(new THREE.BoxGeometry(.16,.82,.18),navy,0,-.41,0,lg);mk(new THREE.BoxGeometry(.17,.1,.3),boot,0,-.86,.05,lg);mk(new THREE.BoxGeometry(.165,.04,.185),silver,0,-.55,0,lg);legs.push(lg);
 const ar=new THREE.Group();ar.position.set(s*.27,1.4,0);gm.add(ar);mk(new THREE.BoxGeometry(.11,.58,.12),navy,0,-.29,0,ar);mk(new THREE.BoxGeometry(.115,.04,.125),silver,0,-.3,0,ar);mk(new THREE.SphereGeometry(.055,10,8),skin,0,-.62,0,ar);arms.push(ar)});
 mk(new THREE.BoxGeometry(.4,.5,.22),navy,0,1.17,0);mk(new THREE.BoxGeometry(.43,.46,.245),vest,0,1.2,0);

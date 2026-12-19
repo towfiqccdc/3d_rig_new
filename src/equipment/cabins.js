@@ -76,7 +76,7 @@ const clk=new THREE.Mesh(new THREE.CircleGeometry(.13,30),new THREE.MeshBasicMat
 RB(g,.9,.28,.22,.05,0xf4f6f7,wallW+.2,2.55,0.9,.1,.6).rotation.y=Math.PI/2;
 // ---------- seated driller (HSE guide figure) ----------
 const dr=G('dcdriller',0,0,0,g);
-window.__loadGLB('asset/hse_guide.glb').then(gl=>{const m=jointRig(gl.scene,false),gt=n=>m.getObjectByName(n);if(!(gt('legL')&&gt('shinL')&&gt('foreL')))return;
+window.__loadGLB('asset/hse_guide.glb').then(gl=>{const m=redHelmet(jointRig(gl.scene,false)),gt=n=>m.getObjectByName(n);if(!(gt('legL')&&gt('shinL')&&gt('foreL')))return;
  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;o.material.userData.nowx=1}});
  const pose={legL:-1.45,legR:-1.45,shinL:1.5,shinR:1.5,armL:-.5,armR:-.5,foreL:-.95,foreR:-.95};for(const k in pose)gt(k).rotation.x=pose[k];
  const w=new THREE.Group();w.add(m);w.position.set(-.44,FL-.265,zc);w.rotation.y=Math.PI/2;dr.add(w)}).catch(()=>{});

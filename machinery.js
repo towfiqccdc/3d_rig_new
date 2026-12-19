@@ -1,4 +1,30 @@
 const baskets=[];
+// The supplied guide texture has a yellow helmet. Only the player keeps it; every other person calls this to get a red one.
+// The yellow pixels are recoloured once on a canvas copy of the texture and shared by all other people.
+function redHelmet(m){
+ m.traverse(o=>{
+  if(!o.isMesh||!o.material||!o.material.map||!o.material.map.image)return;
+  const mat=o.material.clone(),src=mat.map;
+  if(!window.__redHelmetCanvas){
+   const im=src.image,w=im.width||im.naturalWidth,h=im.height||im.naturalHeight;
+   if(!w||!h)return;
+   const c=document.createElement('canvas');c.width=w;c.height=h;
+   const q=c.getContext('2d');q.drawImage(im,0,0);
+   const d=q.getImageData(0,0,w,h),a=d.data;
+   for(let i=0;i<a.length;i+=4){
+    const r=a[i],g=a[i+1],b=a[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx<140||mx-mn<.5*mx)continue;
+    let hue;
+    if(mx===r)hue=60*(((g-b)/(mx-mn)+6)%6);else if(mx===g)hue=60*((b-r)/(mx-mn)+2);else continue;
+    if(hue<40||hue>72)continue;
+    const v=mx/255;a[i]=Math.min(255,215*v+20);a[i+1]=18*v;a[i+2]=25*v
+   }
+   q.putImageData(d,0,0);window.__redHelmetCanvas=c
+  }
+  const t=src.clone();t.image=window.__redHelmetCanvas;t.needsUpdate=true;mat.map=t;mat.needsUpdate=true;o.material=mat
+ });
+ return m
+}
 // Extend the supplied five-bone skin. Blend across a short band at the elbow and knee.
 function jointRig(m,field=true){
  let o;m.traverse(n=>{if(n.isSkinnedMesh)o=n});if(!o||m.getObjectByName('shinL'))return m;
