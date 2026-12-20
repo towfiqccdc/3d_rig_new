@@ -1,7 +1,7 @@
 // Shared helpers: colours, procedural textures, materials, geometry cache, part registry.
 (()=>{
 const T=THREE,SH=window.SH={pick:[],parts:{},cut:[],hide:[]};
-const lin=h=>new T.Color(h).convertSRGBToLinear();SH.lin=lin;
+const lin=h=>new T.Color().setRGB((h>>16&255)/255,(h>>8&255)/255,(h&255)/255).convertSRGBToLinear();SH.lin=lin;
 SH.rnd=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
 const cv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c};
 SH.canvas=cv;

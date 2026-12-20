@@ -64,7 +64,7 @@ const pit = kit.G('pit');
 const PIT_X=34.4,chute=(x0,y0,z,w,x1=PIT_X,y1=1.05)=>{const dx=x1-x0,dy=y0-y1,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx),cx=(x0+x1)/2,cyy=(y0+y1)/2;B(pit,L,.06,w,PC,cx,cyy,z,.6,.4).rotation.z=-a;[-1,1].forEach(s=>B(pit,L,.16,.04,PC,cx,cyy+.07,z+s*w/2,.6,.4).rotation.z=-a)};
 // Each hydrocyclone assembly builds its own connected flow paths.
 const solids = { ...kit, pit, chute, PIT_X };
-buildShaleShakers(solids);
+const driveShakers=buildShaleShakers({...solids,MR});
 buildDegasser(kit);
 buildDesander(solids);
 const vibrateScreen=buildDesilter(solids);
@@ -89,4 +89,4 @@ extinguisher(26,7.2,'tank1');extinguisher(21,-22,'tank5');
 buildDisposalPit(solids);
 const tick = buildFlarePit(kit);
 buildMudFlowPaths({...solids,fixed,tankPoint,pumpFeed,chokeInlet});
-return{FL,LB,shM,upd,tick,on:false,pvt,drive(t){fittings.drive(t);vibrateScreen(t)},cutaway:fittings.cutaway}})(G,MR);
+return{FL,LB,shM,upd,tick,on:false,pvt,drive(t){fittings.drive(t);vibrateScreen(t);driveShakers(this.on)},cutaway:fittings.cutaway}})(G,MR);

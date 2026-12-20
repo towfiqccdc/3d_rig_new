@@ -3,7 +3,7 @@
 const T=THREE,SH=window.SH,D=SH.D;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 SH.buildFlow=(world,ctx)=>{
- const {feed,basket,site,skid}=ctx,R={Lp:1.7,flood:false,pileCount:0},rnd=SH.rnd(97);
+ const {feed,basket,site,skid}=ctx,ws=ctx.ws||world,R={Lp:1.7,flood:false,pileCount:0},rnd=SH.rnd(97);
  const mud=(rx,ry,op)=>SH.mudMat(rx,ry,op);
  const add=(mesh,parent=world)=>{mesh.userData.noShadow=true;mesh.castShadow=false;parent.add(mesh);return mesh};
  const flat=(w,d,mat,parent)=>{const p=new T.Mesh(new T.PlaneGeometry(w,d),mat);p.rotation.x=-Math.PI/2;return add(p,parent)};
@@ -29,11 +29,11 @@ SH.buildFlow=(world,ctx)=>{
  const h=site.hole,tm=mud(8,3,.97);R.tank=new T.Mesh(new T.BoxGeometry(8.2,1.3,4.8),tm);R.tank.position.set(0,h.level-.65,-.15);add(R.tank);scroll(tm,.04,0);
  // underflow drops (world space) and launder-end stream
  const dg=new T.SphereGeometry(1,6,5),dmat=new T.MeshStandardMaterial({color:SH.lin(0x7a4d2a),roughness:.25,metalness:.1,transparent:true,opacity:.92});
- const ND=340;R.drops=new T.InstancedMesh(dg,dmat,ND);R.drops.frustumCulled=false;add(R.drops);
+ const ND=340;R.drops=new T.InstancedMesh(dg,dmat,ND);R.drops.frustumCulled=false;add(R.drops,ws);
  const dd=[];for(let i=0;i<ND;i++)dd.push({a:0,x:0,y:0,z:0,vy:0,t:0});
- const NS=70;R.stream=new T.InstancedMesh(dg,dmat,NS);R.stream.frustumCulled=false;add(R.stream);const ss=[];for(let i=0;i<NS;i++)ss.push({y:-9,t:rnd()});
+ const NS=70;R.stream=new T.InstancedMesh(dg,dmat,NS);R.stream.frustumCulled=false;add(R.stream,ws);const ss=[];for(let i=0;i<NS;i++)ss.push({y:-9,t:rnd()});
  // cuttings
- const NC=280,cg=new T.IcosahedronGeometry(1,0);R.cut=new T.InstancedMesh(cg,SH.mat.cutting,NC);R.cut.frustumCulled=false;R.cut.castShadow=true;R.cut.receiveShadow=true;R.cut.userData.part='cuttings';add(R.cut);R.cut.castShadow=true;
+ const NC=280,cg=new T.IcosahedronGeometry(1,0);R.cut=new T.InstancedMesh(cg,SH.mat.cutting,NC);R.cut.frustumCulled=false;R.cut.castShadow=true;R.cut.receiveShadow=true;R.cut.userData.part='cuttings';add(R.cut,ws);R.cut.castShadow=true;
  R.cut.setColorAt(0,new T.Color());
  const cc=[];for(let i=0;i<NC;i++)cc.push({st:0,xl:0,yl:0,zl:0,s:.02,k:rnd(),w:0,x:0,y:0,z:0,vx:0,vy:0,vz:0,t:0,rx:0,ry:0,rz:0,dry:0});
  const wet=[0x2f261d,0x372c22,0x28231e],dry=[0x645d54,0x716859,0x544e47,0x7a6f5f];
@@ -44,8 +44,8 @@ SH.buildFlow=(world,ctx)=>{
  const slope=(chute.y1-chute.y0)/(chute.x1-chute.x0);
  const chuteY=x=>chute.y0+(x-chute.x0)*slope;
  const panY=z=>.308-.08*z;
- const spawnDrop=(d,S)=>{const xl=.16+(R.Lp-.16)*Math.pow(rnd(),1.5),zl=(rnd()-.5)*1.42;v3.set(xl,-.02,zl);basket.vib.localToWorld(v3);d.x=v3.x;d.y=v3.y;d.z=v3.z;d.vy=-.05;d.a=1;d.t=0};
- const pickCol=(arr,k)=>col.setHex(arr[Math.floor(k*arr.length)%arr.length]).convertSRGBToLinear();
+ const spawnDrop=(d,S)=>{const xl=.16+(R.Lp-.16)*Math.pow(rnd(),1.5),zl=(rnd()-.5)*1.42;v3.set(xl,-.02,zl);basket.vib.localToWorld(v3);if(ws!==world)ws.worldToLocal(v3);d.x=v3.x;d.y=v3.y;d.z=v3.z;d.vy=-.05;d.a=1;d.t=0};
+ const pickCol=(arr,k)=>{const h=arr[Math.floor(k*arr.length)%arr.length];return col.setRGB((h>>16&255)/255,(h>>8&255)/255,(h&255)/255).convertSRGBToLinear()};
  R.update=(dt,time,S)=>{
   dt=Math.min(dt,.05);const sp=S.speed,run=sp>.02;
   // pool length depends on feed, vibration intensity, deck angle, and whether the screens are moving the mud
@@ -95,7 +95,7 @@ SH.buildFlow=(world,ctx)=>{
     c.yl=Math.max(c.s*.75+hop,c.yl-dt*1.1);
     if(!c.dry&&c.xl>Lp){c.dry=1;pickCol(dry,c.w);R.cut.setColorAt(i,col);R.cut.instanceColor.needsUpdate=true}
     c.rx+=dt*(c.xl>Lp?1.2:.4)*sp;c.rz+=dt*.8*sp;
-    v3.set(c.xl,c.yl,c.zl);basket.vib.localToWorld(v3);c.x=v3.x;c.y=v3.y;c.z=v3.z;
+    v3.set(c.xl,c.yl,c.zl);basket.vib.localToWorld(v3);if(ws!==world)ws.worldToLocal(v3);c.x=v3.x;c.y=v3.y;c.z=v3.z;
     if(c.xl>2.34){c.st=2;c.vx=Math.max(.05,vs*cosT)+.05*sp;c.vy=.06*sp+.01;c.vz=0;c.t=0}}
    else if(c.st===2){
     c.vy-=9.8*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.rx+=dt*3;c.rz+=dt*2;
