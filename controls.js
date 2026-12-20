@@ -31,7 +31,7 @@ function syncPart(){
  $('fadeRest').setAttribute('aria-pressed',study?.mode==='fade');
  document.body.classList.toggle('study',!!study);
 }
-$('bopStudy').onclick=()=>window.open(sid==='gasbuster'?'poorboy.html':'bop.html','_blank','noopener');
+$('bopStudy').onclick=()=>window.open(sid==='gasbuster'?'poorboy.html':sid==='shaker'?'shaker.html':'bop.html','_blank','noopener');
 $('centerPart').onclick=()=>focusRig(sid,hl.box,sgs?.[0]);
 $('isolate').onclick=()=>toggleStudy('isolate');
 $('fadeRest').onclick=()=>toggleStudy('fade');
