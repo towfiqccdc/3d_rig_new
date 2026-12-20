@@ -497,6 +497,92 @@ const pipe=C(RG,.18,.18,1,0x8a8f98,0,0,0,36,.7);
  window.__slipsLater=()=>loadAsset('pipe_slips.glb',SG,{x:0,y:.062,z:0,h:.61,ry:.18})
 }
 
+// src/equipment/swing-up.js
+// Raised swing-up side assemblies for the walkthrough. Coordinates are scene metres.
+function buildSwingUp(parent,floorHeight){
+ const paint=new THREE.MeshPhysicalMaterial({color:0x095acb,roughness:.245,metalness:.23,clearcoat:.72,clearcoatRoughness:.16});
+ const edge=mat(0x156ce0,.27,.24),web=mat(0x0949a4,.25,.32),steel=mat(0xb2bccc,.65,.3),seat=mat(0x123768,.38,.32);
+ const top=floorHeight-.6,soffit=top-1.05;
+ const bolts=[],ribs=[],t=new THREE.Object3D();
+ function detail(list,x,y,z,w,h,d){
+  t.position.set(x,y,z);t.scale.set(w,h,d);t.updateMatrix();list.push(t.matrix.clone());
+ }
+ // End elevation of a flared hinge lug. Extrude perpendicular to the side frame.
+ const profile=new THREE.Shape();
+ profile.moveTo(-.71,0);profile.lineTo(.71,0);profile.lineTo(.38,.66);
+ profile.quadraticCurveTo(0,1.02,-.38,.66);profile.closePath();
+ const cheek=new THREE.ExtrudeGeometry(profile,{depth:.11,bevelEnabled:true,bevelSize:.015,bevelThickness:.012,bevelSegments:2});
+ cheek.translate(0,0,-.055);cheek.rotateY(Math.PI/2);
+ for(const side of [-1,1]){
+  const x=side*8.25,g=G(null,x,0,0,parent);
+  g.name=side<0?'Swing-up west':'Swing-up east';
+  function girder(a,b,lo,hi){
+   const mid=(a+b)/2,len=b-a,h=hi-lo;
+   B(g,.28,h-.14,len,web,0,(hi+lo)/2,mid);
+   for(const y of [lo+.04,hi-.04])B(g,1,.08,len,edge,0,y,mid);
+   const n=Math.ceil(len/1.55);
+   for(let i=0;i<=n;i++){
+    const z=a+.04+(len-.08)*i/n;
+    detail(ribs,x,(hi+lo)/2,z,.92,h-.16,.054);
+    for(const sign of [-1,1])for(const y of [lo+.16,hi-.16])
+     detail(bolts,x+sign*.151,y,z+.11*(i===n?-1:1),.043,.052,.043);
+   }
+  }
+  girder(-8.5,8.5,soffit,top);
+  // Lower the east rail locally beneath the pump line, keeping the bottom flange continuous.
+  if(side>0){
+   girder(-8.5,-2.08,.2,1.16);girder(-2.08,-1.12,.2,.59);girder(-1.12,8.5,.2,1.16);
+  }else girder(-8.5,8.5,.2,1.16);
+  function member(z1,y1,z2,y2,width,depth){
+   const length=Math.hypot(z2-z1,y2-y1);
+   const beam=B(g,depth,length,width,paint,0,(y1+y2)/2,(z1+z2)/2);
+   beam.rotation.x=Math.atan2(z2-z1,y2-y1);
+   // Narrow projecting edges pick up highlights along the broad flat faces.
+   if(width>.35)for(const sign of [-1,1]){
+    const lip=B(g,depth+.06,length,.035,edge,0,0,0);
+    lip.rotation.copy(beam.rotation);
+    lip.position.set(0,0,sign*width/2).applyQuaternion(beam.quaternion).add(beam.position);
+   }
+  }
+  function hinge(z,upper){
+   const base=upper?soffit:1.16,dir=upper?-1:1,y=base+dir*.48;
+   for(const face of [-1,1]){
+    const lug=add(g,cheek,paint,face*.39,base,z);
+    if(upper)lug.rotation.x=Math.PI;
+    for(const [r,h,dx,m] of [[.26,.055,.47,seat],[.195,.075,.52,steel],[.095,.028,.57,edge]]){
+     C(g,r,r,h,m,face*dx,y,z,24).rotation.z=Math.PI/2;
+    }
+    for(const dz of [-.48,.48])detail(bolts,x+face*.468,base+dir*.15,z+dz,.06,.07,.06);
+   }
+  }
+  // Outer uprights, main inclined legs and triangulated secondary links flank the service bay.
+  for(const end of [-1,1]){
+   const y0=1.64,y1=soffit-.48;
+   const outer=7.52*end,foot=5.93*end,head=2.64*end;
+   member(outer,y0,outer,y1,.46,.62);
+   member(foot,y0,head,y1,.67,.64);
+   for(const z of [outer,foot])hinge(z,false);
+   for(const z of [outer,head])hinge(z,true);
+   const point=u=>foot+(head-foot)*u;
+   const level=u=>y0+(y1-y0)*u;
+   member(foot,y0,outer,level(.67),.31,.42);
+   member(point(.26),level(.26),end*5.85,y1,.29,.41);
+   member(point(.68),level(.68),end*5.51,level(.68),.25,.4);
+   member(end*5.51,level(.68),head,y1,.24,.39);
+   member(end*5.85,y1,outer,level(.67),.27,.39);
+   B(g,.76,.48,.43,paint,0,top-.78,end*5.85);
+  }
+ }
+ // Batch repeated hardware separately from the walkable load-bearing meshes.
+ function batch(geo,material,transforms){
+  const mesh=new THREE.InstancedMesh(geo,material,transforms.length);
+  transforms.forEach((m,i)=>mesh.setMatrixAt(i,m));
+  mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;parent.add(mesh);
+ }
+ const hex=new THREE.CylinderGeometry(1,1,1,6);hex.rotateZ(Math.PI/2);
+ batch(hex,steel,bolts);batch(new THREE.BoxGeometry(1,1,1),edge,ribs);
+}
+
 // src/equipment/rig-floor.js
 // Painted checker plate. Only the upper box face gets tread, at the same scale on the landing.
 function deckPlate(nx,nz){
@@ -534,8 +620,32 @@ function deckPlate(nx,nz){
 }
 // floor, substructure, stairs, rails
 const F=G('floor'),V=(x,y,z)=>new THREE.Vector3(x,y,z);B(F,18,.6,19,deckPlate(6,6),0,FH-.3,0,.6).userData.deck=true;
-[-1,1].forEach(a=>[-1,1].forEach(b=>B(F,.8,FH-.6,.8,rigColors.darkSteel,a*8,(FH-.6)/2,b*6.8,.6)));
-// Open BOP bay: no cross beams, front/back X-bracing or inner knee braces between the four corner columns, so the BOP stack, choke/kill lines and Koomey hoses are visible from every side.
+const subDark=mat(0x3c444c,.72,.62),subSteel=mat(0x626c75,.68,.58);
+buildSwingUp(F,FH);
+// Framing stops on either side of well centre. Leave room for the bell nipple and return.
+const deckBlue=new THREE.MeshPhysicalMaterial({color:0x095acb,metalness:.24,roughness:.26,clearcoat:.58,clearcoatRoughness:.19});
+const flangeBlue=mat(0x146de0,.26,.24);
+const crossFrame=G(null,0,FH-.6,0,F);
+crossFrame.name='Transverse deck girders';
+for(const z of [-7.85,-4.5,-1.85,1.85,4.5,7.85]){
+ const h=Math.abs(z)===4.5?.85:.65;
+ B(crossFrame,15.64,h-.1,.105,deckBlue,0,-h/2,z);
+ for(const y of [-.025,.025-h])B(crossFrame,15.64,.05,.54,flangeBlue,0,y,z);
+ for(const x of [-7.68,-4.5,4.5,7.68])B(crossFrame,.055,h-.1,.48,deckBlue,x,-h/2,z);
+}
+for(const x of [-1.65,1.65]){
+ B(crossFrame,.105,.28,3.58,deckBlue,x,-.14,0);
+ B(crossFrame,.35,.05,3.58,flangeBlue,x,-.305,0);
+}
+// Box-section outriggers seat the doghouses and slide landing on the upper side boxes.
+function floorOutrigger(side,z,end){
+ const start=8.55,span=end-start;
+ B(F,span,.24,.28,deckBlue,side*(start+span/2),FH-.62,z);
+ const dx=span-.28,dy=.94;
+ const brace=B(F,Math.hypot(dx,dy),.21,.22,deckBlue,side*(start+dx/2),FH-1.18,z);
+ brace.rotation.z=side*Math.atan2(dy,dx);
+ B(F,.16,1.04,.44,flangeBlue,side*8.69,FH-1.16,z);
+}
 const rl=0xf5c518,rail=(w,d,x,z)=>[FH+1.05,FH+.55].forEach(y=>B(F,w,.07,d,rl,x,y,z)),post=(x,z)=>B(F,.07,1.1,.07,rl,x,FH+.55,z);
 // Guard runs terminate at the stair openings, V-door and access platforms.
 {
@@ -555,26 +665,9 @@ const rl=0xf5c518,rail=(w,d,x,z)=>[FH+1.05,FH+.55].forEach(y=>B(F,w,.07,d,rl,x,y
  B(F,1.95,.5,1.9,deckPlate(.65,.6),-9.975,FH-.25,5.2,.6).userData.deck=true;
  for(const z of [4.28,6.12]){
    run(-8.9,z,-10.95,z);
-   strut(V(-8,FH-3,z),V(-10.95,FH-.5,z),.1,rigColors.darkSteel,F);
+   floorOutrigger(-1,z,10.95);
  }
 }
-[-4,4].forEach(x=>strut(V(x,FH-3,-6.8),V(x,FH-.6,-9.3),.1,rigColors.darkSteel,F));
-// Realistic raised substructure: intermediate columns, longitudinal beams and X-bracing under the deck.
-// The centre well/BOP corridor remains unobstructed; the bracing sits in the outer support bays.
-const subZ=[-6.8,-2.8,1.2,6.8],subY0=.65,subY1=FH-.78,subDark=mat(0x3c444c,.72,.62),subSteel=mat(0x626c75,.68,.58);
-[-8,8].forEach(x=>{
-  [-2.8].forEach(z=>B(F,.5,subY1-subY0,.5,subDark,x,(subY0+subY1)/2,z,.7,.6));
-  for(let i=0;i<1;i++){ // single X-braced bay at the rear of each side face only
-    const za=subZ[i],zb=subZ[i+1],ya=subY0+.15,yb=subY1-.15;
-    strut(V(x,ya,za),V(x,yb,zb),.105,subSteel,F);
-    strut(V(x,ya,zb),V(x,yb,za),.105,subSteel,F);
-    B(F,.44,.18,.36,subDark,x,ya,za,.7,.6);B(F,.44,.18,.36,subDark,x,yb,zb,.7,.6);
-  }
-});
-// End bays (front and back) are left open on purpose: only the corner columns and the top girders carry the deck there.
-// Heavy perimeter girders and bolted seat plates make the deck-to-substructure load path legible.
-[-6.8,6.8].forEach(z=>B(F,17,.42,.5,subDark,0,FH-1.0,z,.7,.6));
-[-8,8].forEach(x=>B(F,.5,.42,13.6,subDark,x,FH-1.0,0,.7,.6));
 // Route across the front of the drawworks and along the clear stair approach.
 const wl=(w,d,x,z)=>B(F,w,.03,d,rl,x,FH+.02,z);
 // Inner boundary of the rectangular lane, open at the V-door.
@@ -599,7 +692,6 @@ for(const z of [-4.2,-1.7,.8,3.3,5.8]){
 wa(7.1,-7.7,0,-1);wa(7.2,8.45,0,1);
 // Conceptual mast seats on transverse members. Keep the well axis and the open face fixed.
 for(const z of [-4.5,4.5]){
- B(F,16.5,.46,.62,subSteel,0,FH-.83,z);
  for(const x of [-4.5,4.5]){
    // Bearing pedestal down to the top flange of the existing transverse beam.
    B(D,.74,.6,.56,subSteel,x,-.3,z);
@@ -675,11 +767,8 @@ else{const ez=UZ(L/2-T-.14),x=1.2;B(g,.4,.3,.28,0x16a34a,x,1.0,ez,.4,.3);B(g,.34
 g=g0;B(g,.4,.9,.4,rigColors.paleGrey,-1.3,.45,UZ(-2.85));C(g,.15,.15,.4,0x93c5fd,-1.3,1.1,UZ(-2.85),12,.1);
 // small table with two benches in the middle (left doghouse only for now)
 if(s<0){B(g,.9,.04,.6,0x8b6b4a,-.2,.75,UZ(-.3));[-1,1].forEach(a=>[-1,1].forEach(b=>B(g,.05,.75,.05,rigColors.frameSteel,-.2+a*.4,.375,UZ(-.3+b*.25))));[-1,1].forEach(a=>B(g,1.0,.04,.3,rigColors.grey,-.2,.45,UZ(-.3+a*.5)))}
-// bracing under the floor edge
-[-3.95,.9].forEach(z=>{
- B(F,4.8,.24,.24,rigColors.darkSteel,s*10.4,FH-.62,z);
- strut(V3w(s*8,FH-3,z),V3w(s*12.5,FH-.72,z),.12,rigColors.darkSteel,F)
-})}
+for(const z of [-4.95,-2.125,.7])floorOutrigger(s,z,12.75);
+}
 
 // src/equipment/stairs.js
 const railHalf=.7;

@@ -9,6 +9,7 @@ equipment/traveling-block.js
 core/mesh-curvature.js
 equipment/top-drive.js
 equipment/rotary-table.js
+equipment/swing-up.js
 equipment/rig-floor.js
 equipment/doghouse.js
 equipment/stairs.js

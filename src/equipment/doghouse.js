@@ -47,8 +47,5 @@ else{const ez=UZ(L/2-T-.14),x=1.2;B(g,.4,.3,.28,0x16a34a,x,1.0,ez,.4,.3);B(g,.34
 g=g0;B(g,.4,.9,.4,rigColors.paleGrey,-1.3,.45,UZ(-2.85));C(g,.15,.15,.4,0x93c5fd,-1.3,1.1,UZ(-2.85),12,.1);
 // small table with two benches in the middle (left doghouse only for now)
 if(s<0){B(g,.9,.04,.6,0x8b6b4a,-.2,.75,UZ(-.3));[-1,1].forEach(a=>[-1,1].forEach(b=>B(g,.05,.75,.05,rigColors.frameSteel,-.2+a*.4,.375,UZ(-.3+b*.25))));[-1,1].forEach(a=>B(g,1.0,.04,.3,rigColors.grey,-.2,.45,UZ(-.3+a*.5)))}
-// bracing under the floor edge
-[-3.95,.9].forEach(z=>{
- B(F,4.8,.24,.24,rigColors.darkSteel,s*10.4,FH-.62,z);
- strut(V3w(s*8,FH-3,z),V3w(s*12.5,FH-.72,z),.12,rigColors.darkSteel,F)
-})}
+for(const z of [-4.95,-2.125,.7])floorOutrigger(s,z,12.75);
+}

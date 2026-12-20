@@ -1,0 +1,1 @@
+Stage 3. Rebuilt two glossy blue swing-up side frames, crossbeams and landing brackets. Lowered east skid web under mud supply. Isolated render checked. Restored missing asset folder from backup and local baseline. Next test packed rig for pipe crossings, stairs and walking.

@@ -34,8 +34,32 @@ function deckPlate(nx,nz){
 }
 // floor, substructure, stairs, rails
 const F=G('floor'),V=(x,y,z)=>new THREE.Vector3(x,y,z);B(F,18,.6,19,deckPlate(6,6),0,FH-.3,0,.6).userData.deck=true;
-[-1,1].forEach(a=>[-1,1].forEach(b=>B(F,.8,FH-.6,.8,rigColors.darkSteel,a*8,(FH-.6)/2,b*6.8,.6)));
-// Open BOP bay: no cross beams, front/back X-bracing or inner knee braces between the four corner columns, so the BOP stack, choke/kill lines and Koomey hoses are visible from every side.
+const subDark=mat(0x3c444c,.72,.62),subSteel=mat(0x626c75,.68,.58);
+buildSwingUp(F,FH);
+// Framing stops on either side of well centre. Leave room for the bell nipple and return.
+const deckBlue=new THREE.MeshPhysicalMaterial({color:0x095acb,metalness:.24,roughness:.26,clearcoat:.58,clearcoatRoughness:.19});
+const flangeBlue=mat(0x146de0,.26,.24);
+const crossFrame=G(null,0,FH-.6,0,F);
+crossFrame.name='Transverse deck girders';
+for(const z of [-7.85,-4.5,-1.85,1.85,4.5,7.85]){
+ const h=Math.abs(z)===4.5?.85:.65;
+ B(crossFrame,15.64,h-.1,.105,deckBlue,0,-h/2,z);
+ for(const y of [-.025,.025-h])B(crossFrame,15.64,.05,.54,flangeBlue,0,y,z);
+ for(const x of [-7.68,-4.5,4.5,7.68])B(crossFrame,.055,h-.1,.48,deckBlue,x,-h/2,z);
+}
+for(const x of [-1.65,1.65]){
+ B(crossFrame,.105,.28,3.58,deckBlue,x,-.14,0);
+ B(crossFrame,.35,.05,3.58,flangeBlue,x,-.305,0);
+}
+// Box-section outriggers seat the doghouses and slide landing on the upper side boxes.
+function floorOutrigger(side,z,end){
+ const start=8.55,span=end-start;
+ B(F,span,.24,.28,deckBlue,side*(start+span/2),FH-.62,z);
+ const dx=span-.28,dy=.94;
+ const brace=B(F,Math.hypot(dx,dy),.21,.22,deckBlue,side*(start+dx/2),FH-1.18,z);
+ brace.rotation.z=side*Math.atan2(dy,dx);
+ B(F,.16,1.04,.44,flangeBlue,side*8.69,FH-1.16,z);
+}
 const rl=0xf5c518,rail=(w,d,x,z)=>[FH+1.05,FH+.55].forEach(y=>B(F,w,.07,d,rl,x,y,z)),post=(x,z)=>B(F,.07,1.1,.07,rl,x,FH+.55,z);
 // Guard runs terminate at the stair openings, V-door and access platforms.
 {
@@ -55,26 +79,9 @@ const rl=0xf5c518,rail=(w,d,x,z)=>[FH+1.05,FH+.55].forEach(y=>B(F,w,.07,d,rl,x,y
  B(F,1.95,.5,1.9,deckPlate(.65,.6),-9.975,FH-.25,5.2,.6).userData.deck=true;
  for(const z of [4.28,6.12]){
    run(-8.9,z,-10.95,z);
-   strut(V(-8,FH-3,z),V(-10.95,FH-.5,z),.1,rigColors.darkSteel,F);
+   floorOutrigger(-1,z,10.95);
  }
 }
-[-4,4].forEach(x=>strut(V(x,FH-3,-6.8),V(x,FH-.6,-9.3),.1,rigColors.darkSteel,F));
-// Realistic raised substructure: intermediate columns, longitudinal beams and X-bracing under the deck.
-// The centre well/BOP corridor remains unobstructed; the bracing sits in the outer support bays.
-const subZ=[-6.8,-2.8,1.2,6.8],subY0=.65,subY1=FH-.78,subDark=mat(0x3c444c,.72,.62),subSteel=mat(0x626c75,.68,.58);
-[-8,8].forEach(x=>{
-  [-2.8].forEach(z=>B(F,.5,subY1-subY0,.5,subDark,x,(subY0+subY1)/2,z,.7,.6));
-  for(let i=0;i<1;i++){ // single X-braced bay at the rear of each side face only
-    const za=subZ[i],zb=subZ[i+1],ya=subY0+.15,yb=subY1-.15;
-    strut(V(x,ya,za),V(x,yb,zb),.105,subSteel,F);
-    strut(V(x,ya,zb),V(x,yb,za),.105,subSteel,F);
-    B(F,.44,.18,.36,subDark,x,ya,za,.7,.6);B(F,.44,.18,.36,subDark,x,yb,zb,.7,.6);
-  }
-});
-// End bays (front and back) are left open on purpose: only the corner columns and the top girders carry the deck there.
-// Heavy perimeter girders and bolted seat plates make the deck-to-substructure load path legible.
-[-6.8,6.8].forEach(z=>B(F,17,.42,.5,subDark,0,FH-1.0,z,.7,.6));
-[-8,8].forEach(x=>B(F,.5,.42,13.6,subDark,x,FH-1.0,0,.7,.6));
 // Route across the front of the drawworks and along the clear stair approach.
 const wl=(w,d,x,z)=>B(F,w,.03,d,rl,x,FH+.02,z);
 // Inner boundary of the rectangular lane, open at the V-door.
@@ -99,7 +106,6 @@ for(const z of [-4.2,-1.7,.8,3.3,5.8]){
 wa(7.1,-7.7,0,-1);wa(7.2,8.45,0,1);
 // Conceptual mast seats on transverse members. Keep the well axis and the open face fixed.
 for(const z of [-4.5,4.5]){
- B(F,16.5,.46,.62,subSteel,0,FH-.83,z);
  for(const x of [-4.5,4.5]){
    // Bearing pedestal down to the top flange of the existing transverse beam.
    B(D,.74,.6,.56,subSteel,x,-.3,z);
