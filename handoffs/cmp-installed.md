@@ -1,0 +1,1 @@
+User approved CMP-1600 exterior with red vessel. Reused pump-shape-hse and triplex-hse. Both stations installed using pump/cmp1600.js, mud-pump.js, pump-manifold.js and flow-paths.js. pump/view.js switches from the approved assembled view to existing illustrative triplex internals. Test station alignment, selection and exterior color. Browser review by parent.

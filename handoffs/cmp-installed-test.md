@@ -1,0 +1,3 @@
+Stage 4 passed in Node with bundled Three.js, actual site layout, CMP model, baking and mud-pump builder. Stubbed rig helpers captured pipe paths. Both stations at X 19.2, Z -27 and -30.2 have finite geometry and transforms, disjoint bounds, and red #d51e22 baked vessels. Rays hit each vessel and resolved to its pumps parent with unit 1 or 2. Suction, discharge and relief coordinates match transformed ports at rest. Suction joins the header and discharge reaches the matching manifold branch. Stopping vibration restores both body heights to 0.2.
+
+No issues found in scope. Full rig rendering and UI selection remain with the orchestrator.

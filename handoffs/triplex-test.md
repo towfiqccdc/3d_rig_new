@@ -1,0 +1,3 @@
+Stage 4 independent review passed in tools/headless.cjs on the built index page. Both numbered pumps have working selection highlights, correct study links and Inspect Mud Pump button destinations for units 1 and 2, and the key 6 hint. Toggling mud flow with bM and calling MS.drive at 0, 1, 2 and 3 seconds verified both bodies move while running and return to y=0.2 when stopped. No pump defects found. The harness stubs rendering and DOM events. Browser visuals and physical keyboard interaction remain separate checks.
+
+Cutaway retest passed. node tests/triplex.cjs passed. An independent 0-360 degree sweep at one-degree intervals verified that all 150 particles across all 13 paths moved between consecutive visible frames and stayed on their respective line segments.

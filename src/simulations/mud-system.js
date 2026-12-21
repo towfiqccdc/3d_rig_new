@@ -71,7 +71,7 @@ const vibrateScreen=buildDesilter(solids);
 buildCentrifuge(solids);
 buildHopper(kit);
 buildMudEyewash(kit);
-buildMudPumps(kit);
+const drivePumps=buildMudPumps(kit);
 const pumpFeed=[tankPoint([14.5,.9,-22]),mudFeedBend,mudFeedInlet];
 buildPumpManifold({...kit,fixed,pumpFeed});
 // fire extinguishers as on the plan
@@ -89,4 +89,4 @@ extinguisher(26,7.2,'tank1');extinguisher(21,-22,'tank5');
 buildDisposalPit(solids);
 const tick = buildFlarePit(kit);
 buildMudFlowPaths({...solids,fixed,tankPoint,pumpFeed,chokeInlet});
-return{FL,LB,shM,upd,tick,on:false,pvt,drive(t){fittings.drive(t);vibrateScreen(t);driveShakers(this.on)},cutaway:fittings.cutaway}})(G,MR);
+return{FL,LB,shM,upd,tick,on:false,pvt,drive(t){fittings.drive(t);vibrateScreen(t);driveShakers(this.on);drivePumps(t,this.on)},cutaway:fittings.cutaway}})(G,MR);

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triplex mud pump | Rig HSE</title>
+<link rel="stylesheet" href="pump/view.css">
+</head>
+<body>
+<header>
+  <small>Rig HSE &nbsp; / &nbsp; Mud circulation</small>
+  <h1>Cameron CMP-1600</h1><span id="unit"></span>
+  <a href="index.html">&larr; Back to rig</a>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="model" aria-label="Rotatable triplex mud pump. Use the component list to select parts by keyboard."></canvas>
+    <div id="state" role="status">Running</div>
+    <div id="camera">
+      <button id="minus" aria-label="Zoom out">&minus;</button>
+      <button id="plus" aria-label="Zoom in">+</button>
+      <button id="reset">Reset view</button>
+    </div>
+    <div id="key">
+      <div id="hint">Drag to orbit &nbsp; &middot; &nbsp; Scroll or pinch to zoom &nbsp; &middot; &nbsp; Select a part to inspect</div>
+      <div id="legend">
+        <span style="--dot:#009f99">Intake</span><span style="--dot:#945734">Chamber</span>
+        <span style="--dot:#ef7222">Discharge</span><span style="--dot:#efc521">Oil</span>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <section>
+      <div class="row"><h2>Simulation</h2><label for="vibration"><input type="checkbox" id="vibration" checked> Vibration</label></div>
+      <button id="start">Stop pump</button>
+      <div class="sliders">
+        <div><label for="rpm">Crank RPM <output for="rpm" id="rpmValue"></output></label>
+        <input type="range" id="rpm" min="5" max="120" value="35" step="1"></div>
+        <div><label for="speed">Playback <output for="speed" id="speedValue"></output></label>
+        <input type="range" id="speed" min=".1" max="2" value=".5" step=".1"></div>
+      </div>
+      <div id="cylinders">
+        <div>Cylinder 1<b></b></div><div>Cylinder 2<b></b></div><div>Cylinder 3<b></b></div>
+      </div>
+      <p class="note">Illustrative timing. Both valves seat at each reversal.</p>
+    </section>
+    <section>
+      <h2>Model view</h2>
+      <div id="views">
+        <button data-mode="assembled">Assembled</button><button data-mode="cutaway">Cutaway</button>
+        <button data-mode="power">Power end</button><button data-mode="fluid">Fluid end</button>
+        <button data-mode="exploded">Exploded</button><button data-mode="transparent">Transparent</button>
+      </div>
+    </section>
+    <section id="inspect">
+      <h2><label for="parts">Inspect a part</label></h2>
+      <select id="parts"><option value="">Pump overview</option></select>
+      <div aria-live="polite">
+        <h3 id="title"></h3>
+        <div id="location"></div>
+        <p id="description"></p>
+      </div>
+    </section>
+    <footer>CMP-1600 exterior with illustrative triplex internals and speeds. Use the rig's approved manual for operating limits and procedures.</footer>
+  </aside>
+</main>
+<script src="three.min.js"></script>
+<script src="pump/core.js"></script>
+<script src="pump/power.js"></script>
+<script src="pump/fluid.js"></script>
+<script src="pump/suction.js"></script>
+<script src="pump/discharge.js"></script>
+<script src="pump/lubrication.js"></script>
+<script src="pump/animation.js"></script>
+<script src="pump/cmp1600.js"></script>
+<script src="pump/view.js"></script>
+</body>
+</html>

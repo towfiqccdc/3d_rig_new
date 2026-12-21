@@ -275,7 +275,7 @@
   [
     "pumps",
     "Mud pumps (2 triplex) and suction manifold",
-    "Two triplex reciprocating pumps with electric drive, west of the left tank stack beside tank 5. The suction manifold on the tank wall feeds both pumps through butterfly valves. The pumps pressurise clean mud and send it to the pump manifold, then to the standpipe, kelly hose and top drive. Each has a pulsation dampener (blue sphere) and a relief or pop-off valve (red). Typical class: 1,300-1,600 hp and up to about 5,000 psi.",
+    "Two Cameron CMP-1600 triplex reciprocating pumps with electric drive, west of the left tank stack beside tank 5. The suction manifold on the tank wall feeds both pumps through butterfly valves. The pumps pressurise clean mud and send it to the pump manifold, then to the standpipe, kelly hose and top drive. Each has a red pulsation dampener and a separate relief branch upstream of the discharge isolation valve. Inspect either unit to explore its three piston strokes.",
     "High-pressure leaks (injection injury); pipe whip; pulsation; rotating coupling; noise; hot surfaces; electrical.",
     "Relief valve set below the rating of the weakest component and piped to the tank; dampener pre-charge checked; guarded couplings; lock-out and bleed pressure before work; pressure-test lines; exclusion zone while pumping."
   ],

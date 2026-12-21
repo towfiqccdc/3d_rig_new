@@ -1,0 +1,1 @@
+Stage 1 complete. Review the six sourced points in research/triplex.md. Use 120° throws, paired checks, separate oil and liner coolant circuits and an unobstructed discharge relief branch. Dead-center seating is an animation assumption. No pressure settings or dimensions proposed. Next step is independent HSE review.

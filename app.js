@@ -3496,33 +3496,44 @@ function buildMudEyewash({G}) {
 }
 
 // src/equipment/mud/mud-pump.js
+// Tank-local coordinates. Each station stores the skid centre and the adjacent discharge lane.
+function triplexPorts(z,branch){
+ const scale=.4/.638,point=(x,y,d)=>[siteLayout.pumpX+scale*x,.2+scale*y,z+scale*d];
+ const inlet=point(3.297,.638,0),out=point(2.006,2.16,1.94),ret=point(2.006,2.16,-1.493);
+ return {scale,inlet:[[22.02,.6,z],inlet],
+  outlet:[out,[out[0],out[1],branch],[out[0],.9,branch],[16.2,.9,branch]],
+  relief:[ret,[ret[0],ret[1],z-1.12],[22.65,ret[1],z-1.12]]};
+}
 function buildMudPumps({G, PC, ST, HR, pipe, valve, label}) {
-  // ---- 2 triplex mud pumps beside the active tank (tank 5), suction manifold on the tank wall, discharge manifold on the west ----
-  // triplex mud pump = Meshy AI industrial blue pump (embedded GLB, 90k triangles, mirrored so the fluid end faces west), deep blue like the reference photo with a red pulsation dampener
-  let PGEO=null;
-  function mudPump(zp,zn){const g=G('pumps',siteLayout.pumpX,0,zp);
-  if(!PGEO){
-  const HD=meshSpecs["mud-pump"];
-  const {geometry:gg,p,ix}=decodeRigMesh("mud-pump",HD);
-
-  const cl=new Float32Array(HD.n*3),c=new THREE.Color(),cd=new THREE.Color(0x072a52),cs=new THREE.Color(0xa8d4f4),[c1,c2]=tdCurv(p,ix,gg.attributes.normal.array,HD.n,2,9);
-  for(let i=0;i<HD.n;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2];let h=0x2a82cc;
-  if(y<-.38)h=0x1d6aae;
-  if(Math.hypot(x-.44,z-.07)<.17&&y>-.03&&y<.35)h=0xcc231a;
-  c.setHex(h);const cv=c1[i]/.0016+c2[i]/.012;c.lerp(cd,Math.max(0,Math.min(1,cv*.5))*.8).lerp(cs,Math.max(0,Math.min(1,-cv*.3))*.08);cl[i*3]=c.r;cl[i*3+1]=c.g;cl[i*3+2]=c.b}
-  gg.setAttribute('color',new THREE.BufferAttribute(cl,3));gg.computeBoundingBox();gg.computeBoundingSphere();PGEO=gg}
-  const pm=new THREE.Mesh(PGEO,new THREE.MeshLambertMaterial({color:rigColors.white,vertexColors:true}));pm.scale.set(-2.42,2.42,2.42);pm.rotation.y=Math.PI;pm.position.set(0,.5254*2.42-.02,0);pm.castShadow=pm.receiveShadow=true;
-  g.add(pm);
-  pipe(g,[[1.4,.92,-.96],[1.4,.92,-1.25],[-3,.92,-1.25],[-3,.9,-1.1]],.14,HR);
-  const wp=G('pumps');pipe(wp,[[22.02,.6,zn],[21.09,.6,zn],[21.09,.404,zn],[21.09,.404,zp+.88]],.15,PC);butter(wp,21.2,.6,zn);return g}
-  function butter(g,x,y,z){C(g,.2,.2,.08,ST,x,y,z,14,.6).rotation.z=Math.PI/2;C(g,.17,.17,.12,rigColors.frameSteel,x,y,z,14,.6).rotation.z=Math.PI/2;B(g,.06,.5,.06,rigColors.yellow,x,y+.32,z);B(g,.18,.05,.05,rigColors.charcoal,x,y+.58,z)}
-  siteLayout.pumpStations.forEach(point => mudPump(...point));
-  const sm=G('pumps');pipe(sm,[[22.48,.6,-27.05],[22.02,.6,-27.05]],.15,PC);pipe(sm,[[22.02,.6,-25.45],[22.02,.6,-28.65]],.17,PC);valve(sm,22.02,.6,-27.05);
-  for(const z of [-25.45,-27.05,-28.65]){
-    for(const offset of [-.16,.16])C(sm,.217,.217,.047,ST,22.02,.6,z+offset,16,.6).rotation.x=Math.PI/2;
-    C(sm,.192,.192,.055,ST,z===-27.05?22.28:21.68,.6,z,16,.6).rotation.z=Math.PI/2;
-  }
-  label('2 TRIPLEX MUD PUMPS + SUCTION MANIFOLD',19.2,5.2,-28.6,'#be123c');
+ const prototype=Triplex.cmp1600(true).root;
+ const bodies=siteLayout.pumpStations.map(([z,branch],i)=>{
+  const g=G('pumps',siteLayout.pumpX,0,z),ports=triplexPorts(z,branch);
+  g.userData.unit=i+1;
+  const body=prototype.clone();body.position.y=.2;
+  body.scale.setScalar(ports.scale);g.add(body);
+  for(const side of [-1,1])B(g,5.05,.2,.32,ST,-.08,.1,side*1.14*ports.scale);
+  const local=path=>path.map(([x,y,d])=>[x-siteLayout.pumpX,y,d-z]);
+  pipe(g,local(ports.inlet),.112,PC);pipe(g,local(ports.outlet),.105,HR);
+  pipe(g,local(ports.relief),.055,ST);
+  const [, ,rz]=ports.relief[1],ry=ports.relief[1][1];
+  C(g,.117,.117,.31,HR,1.58,ry,rz-z,16,.55).rotation.z=Math.PI/2;
+  C(g,.084,.084,.17,rigColors.yellow,1.58,ry+.145,rz-z,12,.5);
+  const x=21.64-siteLayout.pumpX;
+  C(g,.17,.17,.075,ST,x,.6,0,16,.55).rotation.z=Math.PI/2;
+  B(g,.038,.27,.038,rigColors.yellow,x,.873,0);
+  B(g,.048,.044,.205,rigColors.charcoal,x,1.014,0);
+  return body;
+ });
+ const sm=G('pumps'),[[first],[last]]=siteLayout.pumpStations;
+ pipe(sm,[[22.48,.6,-27.05],[22.02,.6,-27.05]],.15,PC);
+ pipe(sm,[[22.02,.6,first],[22.02,.6,last]],.17,PC);
+ valve(sm,22.27,.6,-27.05);
+ for(const [z] of siteLayout.pumpStations){
+  C(sm,.217,.217,.047,ST,22.02,.6,z+Math.sign(last+first-2*z)*.23,16,.6).rotation.x=Math.PI/2;
+  C(sm,.192,.192,.055,ST,21.43,.6,z,16,.6).rotation.z=Math.PI/2;
+ }
+ label('2 CAMERON CMP-1600 PUMPS + SUCTION MANIFOLD',19.2,5.2,-28.6,'#be123c');
+ return (t,on)=>bodies.forEach((body,i)=>{body.position.y=.2+(on?.003*Math.sin(t*22+i):0)});
 }
 
 // src/equipment/mud/pump-manifold.js
@@ -3530,7 +3541,7 @@ function buildPumpManifold({G, PC, BL, ST, DK, HR, pipe, valve, gate, dial, labe
   // pump manifold: check and plug valve on each pump branch, common header, pressure transducer and gauge, relief valve and bleed-off line to the tank, union to the line to the standpipe
   const pm=G('pumpmanifold');[14.1,14.9].forEach(x=>B(pm,.25,.18,11,DK,x,.09,-27.6,.6));[-32,-29,-26,-23].forEach(z=>B(pm,2.2,.14,.3,rigColors.frameSteel,14.5,.07,z,.6));
   pipe(pm,[[14.5,.9,-32.4],[14.5,.9,-22]],.2,HR);pipe(fixed.G('pumpmanifold'),pumpFeed,.2,HR);
-  [-28.1,-31.3].forEach(z=>{pipe(pm,[[16.2,.9,z],[14.5,.9,z]],.14,HR);B(pm,.4,.34,.3,0x30363d,15.7,.9,z,.7,.4);B(pm,.1,.2,.2,rigColors.yellow,15.7,1.12,z);C(pm,.15,.15,.12,ST,15.45,.9,z,12,.6).rotation.z=Math.PI/2;gate(pm,15.0,.9,z,'x')});
+  siteLayout.pumpStations.forEach(([,z])=>{pipe(pm,[[16.2,.9,z],[14.5,.9,z]],.14,HR);B(pm,.4,.34,.3,0x30363d,15.7,.9,z,.7,.4);B(pm,.1,.2,.2,rigColors.yellow,15.7,1.12,z);C(pm,.15,.15,.12,ST,15.45,.9,z,12,.6).rotation.z=Math.PI/2;gate(pm,15.0,.9,z,'x')});
   [-32.4,-22,-26.6].forEach(z=>C(pm,.27,.27,.06,ST,14.5,.9,z,14,.6).rotation.x=Math.PI/2);
   pipe(pm,[[14.5,1.1,-26.6],[14.5,1.7,-26.6]],.04,ST);dial(pm,14.4,1.85,-26.6);C(pm,.07,.07,.5,BL,14.8,1.2,-26.2,8,.5);B(pm,.12,.12,.12,0x1f2328,14.8,1.5,-26.2);
   pipe(pm,[[14.5,.9,-25.2],[13.8,.9,-25.2]],.1,HR);B(pm,.4,.4,.4,HR,13.5,.9,-25.2,.5,.5);C(pm,.14,.14,.8,rigColors.red,13.5,1.5,-25.2,12,.5);add(pm,new THREE.SphereGeometry(.17,10,8),0x7a1313,13.5,1.95,-25.2,.5,.5);
@@ -3591,8 +3602,13 @@ function buildMudFlowPaths({E, W, flow, PIT_X, fixed, tankPoint, pumpFeed, choke
   const mixing=hopperLines(W);
   flow(mixing.mix,CLN,2);flow(mixing.guns,CLN,1.5,1);
   flow([[W,1.6,-23],[W,1.6,-27]],CLN,1.2,1.6);
-  siteLayout.pumpStations.forEach(q=>{flow([[23,.6,-27.05],[22.02,.6,-27.05],[22.02,.6,q[1]],[21.09,.6,q[1]],[21.09,.404,q[1]],[21.09,.404,q[0]+.88]],CLN,2,1.6)});
-  fixed.flow([ ...[[17.7,1.75,-28.1],[16.2,1.75,-28.1],[16.2,.9,-28.1],[14.5,.9,-28.1]].map(tankPoint),...pumpFeed,[mudFeedInlet[0],FH+mudTreeLayout.level,mudFeedInlet[2]],[mudFeedInlet[0],FH+mudTreeLayout.level,.5],[mudFeedInlet[0],40.5,.5],[9.72,40.83,.5],[9.34,40.85,.5],[9.12,40.32,.5]],CLN,3.5,3);flow([[17.7,1.75,-31.3],[16.2,1.75,-31.3],[16.2,.9,-31.3],[14.5,.9,-31.3],[14.5,.9,-28.1]],CLN,3.5,3);
+  siteLayout.pumpStations.forEach(([z,branch])=>{
+    const ports=triplexPorts(z,branch);
+    flow([[23,.6,-27.05],[22.02,.6,-27.05],...ports.inlet],CLN,2,1.6);
+    flow([...ports.outlet,[14.5,.9,branch]],CLN,3,1.2);
+  });
+  flow(siteLayout.pumpStations.map(([,branch])=>[14.5,.9,branch]).reverse(),CLN,3.5,2);
+  fixed.flow([tankPoint([14.5,.9,siteLayout.pumpStations[0][1]]),...pumpFeed,[mudFeedInlet[0],FH+mudTreeLayout.level,mudFeedInlet[2]],[mudFeedInlet[0],FH+mudTreeLayout.level,.5],[mudFeedInlet[0],40.5,.5],[9.72,40.83,.5],[9.34,40.85,.5],[9.12,40.32,.5]],CLN,3.5,3);
   flow([[W,1,-19.5],[W,1,-17.5]],CLN,.6,2);
 }
 
@@ -3670,7 +3686,7 @@ const vibrateScreen=buildDesilter(solids);
 buildCentrifuge(solids);
 buildHopper(kit);
 buildMudEyewash(kit);
-buildMudPumps(kit);
+const drivePumps=buildMudPumps(kit);
 const pumpFeed=[tankPoint([14.5,.9,-22]),mudFeedBend,mudFeedInlet];
 buildPumpManifold({...kit,fixed,pumpFeed});
 // fire extinguishers as on the plan
@@ -3688,15 +3704,15 @@ extinguisher(26,7.2,'tank1');extinguisher(21,-22,'tank5');
 buildDisposalPit(solids);
 const tick = buildFlarePit(kit);
 buildMudFlowPaths({...solids,fixed,tankPoint,pumpFeed,chokeInlet});
-return{FL,LB,shM,upd,tick,on:false,pvt,drive(t){fittings.drive(t);vibrateScreen(t);driveShakers(this.on)},cutaway:fittings.cutaway}})(G,MR);
+return{FL,LB,shM,upd,tick,on:false,pvt,drive(t){fittings.drive(t);vibrateScreen(t);driveShakers(this.on);drivePumps(t,this.on)},cutaway:fittings.cutaway}})(G,MR);
 
 // src/ui/selection-and-orbit.js
 const hl=new THREE.Box3Helper(new THREE.Box3(),0x22d3ee);hl.visible=false;scene.add(hl);
 let th=.49,ph=1.295,di=innerWidth<560?112:91,di2=di;const tg=new THREE.Vector3(0,26,0),tg2=tg.clone(),bx=new THREE.Box3();
 let sgs=null;
 function sel(id,focus,grp){leaveStudy();trackPart=false;sid=id;info.hidden=false;$('side').scrollTop=0;sgs=grp?[grp]:null;[...list.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
-$('bopStudy').hidden=id!=='bop'&&id!=='gasbuster'&&id!=='shaker';
-$('bopStudy').textContent=id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
+$('bopStudy').hidden=id!=='bop'&&id!=='gasbuster'&&id!=='shaker'&&id!=='pumps';
+$('bopStudy').textContent=id==='pumps'?'Inspect Mud Pump':id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
 if(!id){hl.visible=false;info.innerHTML='<h2>Pick any equipment</h2><p style="color:var(--mut)">Tap a component on the rig site to see what it does, its hazards and the controls that apply.</p>';return}
 const d=DATA.find(x=>x[0]===id);
 const card=inspectionViews[id];
@@ -3706,6 +3722,10 @@ info.innerHTML='<small>'+escapeInfo(card.viewId+' · '+card.category)+'</small><
  '<b>Hazards</b><p class="h">'+escapeInfo(d[3])+'</p><b>Controls</b><p class="c">'+escapeInfo(d[4])+'</p>'+
  '<small>Training example · Confirm the equipment and controls against the approved site procedure.</small>';
 if(id==='pvt')info.innerHTML+=MS.pvt;
+if(id==='pumps'){
+ const unit=grp?.userData.unit||1;
+ info.innerHTML+='<p><a style="color:inherit" href="pump.html?unit='+unit+'" target="_blank" rel="noopener">Inspect mud pump '+unit+' and trace the triplex cycle</a></p>';
+}
 if(id==='shaker')info.innerHTML+='<p><a style="color:inherit;text-decoration:underline" href="shaker.html" target="_blank" rel="noopener">Inspect Shale Shaker and play the mud separation animation</a></p>';
 if(id==='gasbuster')info.innerHTML+='<p><a style="color:inherit;text-decoration:underline" href="poorboy.html" target="_blank" rel="noopener">Inspect Poor Boy and play the separation animation</a></p>';
 if(id==='bop'){

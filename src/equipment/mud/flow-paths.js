@@ -18,7 +18,12 @@ function buildMudFlowPaths({E, W, flow, PIT_X, fixed, tankPoint, pumpFeed, choke
   const mixing=hopperLines(W);
   flow(mixing.mix,CLN,2);flow(mixing.guns,CLN,1.5,1);
   flow([[W,1.6,-23],[W,1.6,-27]],CLN,1.2,1.6);
-  siteLayout.pumpStations.forEach(q=>{flow([[23,.6,-27.05],[22.02,.6,-27.05],[22.02,.6,q[1]],[21.09,.6,q[1]],[21.09,.404,q[1]],[21.09,.404,q[0]+.88]],CLN,2,1.6)});
-  fixed.flow([ ...[[17.7,1.75,-28.1],[16.2,1.75,-28.1],[16.2,.9,-28.1],[14.5,.9,-28.1]].map(tankPoint),...pumpFeed,[mudFeedInlet[0],FH+mudTreeLayout.level,mudFeedInlet[2]],[mudFeedInlet[0],FH+mudTreeLayout.level,.5],[mudFeedInlet[0],40.5,.5],[9.72,40.83,.5],[9.34,40.85,.5],[9.12,40.32,.5]],CLN,3.5,3);flow([[17.7,1.75,-31.3],[16.2,1.75,-31.3],[16.2,.9,-31.3],[14.5,.9,-31.3],[14.5,.9,-28.1]],CLN,3.5,3);
+  siteLayout.pumpStations.forEach(([z,branch])=>{
+    const ports=triplexPorts(z,branch);
+    flow([[23,.6,-27.05],[22.02,.6,-27.05],...ports.inlet],CLN,2,1.6);
+    flow([...ports.outlet,[14.5,.9,branch]],CLN,3,1.2);
+  });
+  flow(siteLayout.pumpStations.map(([,branch])=>[14.5,.9,branch]).reverse(),CLN,3.5,2);
+  fixed.flow([tankPoint([14.5,.9,siteLayout.pumpStations[0][1]]),...pumpFeed,[mudFeedInlet[0],FH+mudTreeLayout.level,mudFeedInlet[2]],[mudFeedInlet[0],FH+mudTreeLayout.level,.5],[mudFeedInlet[0],40.5,.5],[9.72,40.83,.5],[9.34,40.85,.5],[9.12,40.32,.5]],CLN,3.5,3);
   flow([[W,1,-19.5],[W,1,-17.5]],CLN,.6,2);
 }

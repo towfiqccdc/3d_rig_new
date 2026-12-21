@@ -1,0 +1,1 @@
+Stage 3 exterior approval preview in pump/cmp1600.html with cmp1600.js and cmp-view.js. Uses pump-shape-hse.md findings. Thirteen selectable groups and five camera positions. Estimated proportions. No old GLB or change to live rig yet. Check standalone rendering, picking and controls before user approval. Internal study and installation follow approval.
