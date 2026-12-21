@@ -71,8 +71,8 @@
   ],
   [
     "drawworks",
-    "Drawworks (1,200 kW class)",
-    "Main hoisting winch on the rig floor behind the rotary table. The drum spools the drilling line over the crown block to lift and lower the block and top drive; the brake holds and controls the load.",
+    "JC70D electric drawworks",
+    "Twin DC motors turn a grooved hoisting drum through an enclosed transmission. Twelve supporting line parts suspend the travelling block. Hydraulic disc brakes stop and hold the drum. A water-cooled eddy-current brake assists lowering. The study uses an illustrative gear train and compressed tower height.",
     "Brake failure or overspeed; line breakage; entanglement at the drum; noise; over-hoisting if limits fail.",
     "Brake and auxiliary-brake tests each shift; crown-saver and weight-indicator checks; drilling-line slip-and-cut; fixed guards; driller stays at the brake while the load moves."
   ],

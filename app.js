@@ -352,7 +352,7 @@ const bp=new THREE.Shape();bp.moveTo(-.2,-1.35);bp.lineTo(.2,-1.35);bp.bezierCur
 const bpg=new THREE.ExtrudeGeometry(bp,{depth:.1,bevelEnabled:false});bpg.translate(0,0,-.05);
 [-.85,.85].forEach(z=>{const m=new THREE.Mesh(bpg,bsm);m.position.z=z;m.castShadow=true;BG.add(m);C(BG,.26,.26,.1,0x1f2328,0,.15,z*1.08,14,.5).rotation.x=Math.PI/2;
 [[-.62,.4],[.62,.55],[-.12,-.95],[.25,-.55]].forEach(q=>C(BG,.05,.05,.04,0x1f2328,q[0],q[1],z*1.07,8,.5).rotation.x=Math.PI/2)});
-SX.forEach(z=>{C(BG,.78,.78,.22,rigColors.grey,0,.15,z,28,.7).rotation.x=Math.PI/2;C(BG,.2,.2,.26,0x1f2328,0,.15,z,12,.5).rotation.x=Math.PI/2});
+SX.forEach(z=>{const wrap=add(BG,new THREE.TorusGeometry(.78,.026,6,32,Math.PI),0x20252b,0,.15,z);wrap.rotation.z=Math.PI;C(BG,.755,.755,.22,rigColors.grey,0,.15,z,28,.7).rotation.x=Math.PI/2;C(BG,.2,.2,.26,0x1f2328,0,.15,z,12,.5).rotation.x=Math.PI/2});
 C(BG,.12,.12,1.9,0x374151,0,.15,0,10,.5).rotation.x=Math.PI/2;
 const cvg=new THREE.CylinderGeometry(.9,.9,1.6,24,1,true,0,Math.PI);cvg.rotateX(Math.PI/2);cvg.rotateZ(Math.PI/2);const cvm=new THREE.Mesh(cvg,new THREE.MeshStandardMaterial({color:0xf5c518,roughness:.5,side:THREE.DoubleSide}));cvm.position.set(0,.15,0);cvm.castShadow=true;BG.add(cvm);
 [-.6,-.3,0,.3,.6].forEach(z=>add(BG,new THREE.TorusGeometry(.93,.035,6,24,Math.PI),0xe2b50f,0,.15,z,.5,.5));
@@ -1617,28 +1617,29 @@ const musterBounds = [musterX, musterX + musterWidth, musterZ, musterZ + musterD
 const musterCenter = [musterX + musterWidth / 2, musterZ + musterDepth / 2];
 
 // src/equipment/drawworks.js
-// drawworks behind the rotary table: skid, housing, drum, flanges, two AC motors; fast line runs up to the crown
-
-const dwScale=.8;
-const DW=G('drawworks',siteLayout.drawworks[0],FH,siteLayout.drawworks[1]);
+// The tower uses floor-relative coordinates. Scale the package to the existing bay.
+const dwScale=.76,DW=G('drawworks',siteLayout.drawworks[0],FH,siteLayout.drawworks[1]);
 DW.scale.setScalar(dwScale);
-{
-const HD=meshSpecs["drawworks"];
-const {geometry:gg,p,ix}=decodeRigMesh("drawworks",HD);
-
-const cl=new Float32Array(HD.n*3),c=new THREE.Color(),cd=new THREE.Color(0x030a1c),cs=new THREE.Color(0x7fa6e8),[c1,c2]=tdCurv(p,ix,gg.attributes.normal.array,HD.n,2,9);
-for(let i=0;i<HD.n;i++){const x=Math.abs(p[i*3]),y=p[i*3+1],z=p[i*3+2];let h=0x2459b8;
-if(y<-.46)h=rigColors.darkSteel;else if(x<.205&&Math.hypot(y+.08,z)<.19)h=0x8a8f98;
-c.setHex(h);const cv=c1[i]/.0016+c2[i]/.012;c.lerp(cd,Math.max(0,Math.min(1,cv*.5))*.8).lerp(cs,Math.max(0,Math.min(1,-cv*.3))*.1);cl[i*3]=c.r;cl[i*3+1]=c.g;cl[i*3+2]=c.b}
-gg.setAttribute('color',new THREE.BufferAttribute(cl,3));gg.computeBoundingBox();gg.computeBoundingSphere();
-const dm=new THREE.Mesh(gg,new THREE.MeshLambertMaterial({color:rigColors.white,vertexColors:true}));dm.scale.setScalar(3.4);dm.position.set(0,-HD.mn[1]*3.4,0);dm.castShadow=dm.receiveShadow=true;DW.add(dm)}
-// wire rope wound on the drum in two layers
-{const WG=new THREE.Group();WG.scale.setScalar(.81);DW.add(WG);const DY=2.0,DR=.95,wm=new THREE.MeshStandardMaterial({color:0x3b4048,roughness:.45,metalness:.7});
-for(let k=0;k<17;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(DR,.05,6,28),wm);t.rotation.y=Math.PI/2;t.position.set(-.8+k*.1,DY,0);t.castShadow=true;t.userData.nocol=1;WG.add(t)}
-for(let k=0;k<15;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(DR+.085,.045,6,28),wm);t.rotation.y=Math.PI/2;t.position.set(-.75+k*.1,DY,0);t.castShadow=true;t.userData.nocol=1;WG.add(t)}}
-strut(new THREE.Vector3(siteLayout.drawworks[0]+.54*dwScale,1.62*dwScale,siteLayout.drawworks[1]+.84*dwScale),new THREE.Vector3(ropeR,47.814,-1.5),.026,0x20252b,D);
-
-strut(new THREE.Vector3(wAt(2.35/5)-.868,2.35,-wAt(2.35/5)+.49),new THREE.Vector3(ropeR,crownY,SX[0]),.026,0x232831,D);
+const updateDrawworks=(()=>{
+ const unit=Drawworks.build(true),v=(...xyz)=>new THREE.Vector3(...xyz);
+ DW.add(unit.root);
+ const winding=Drawworks.drumLine(unit.frame,unit.Y,true);
+ const fastGroup=new THREE.Group();fastGroup.userData.nocol=1;D.add(fastGroup);
+ const lead=Drawworks.span(fastGroup,.026,new THREE.MeshStandardMaterial({color:0x20252b}));
+ const start=v(),end=v(ropeR,47.814,-1.5);
+ strut(v(wAt(2.35/5)-.868,2.35,-wAt(2.35/5)+.49),v(ropeR,crownY,SX[SX.length-1]),.026,0x232831,D);
+ let previous,level=20;
+ return time=>{
+  if(time===previous)return level;
+  previous=time;
+  const n=Drawworks.turns(180+96*Math.sin(time*.32)/dwScale),q=Drawworks.winding(n);
+  level=20+(q.length-180)*dwScale/12;
+  unit.spindle.rotation.x=n*Math.PI*2;winding(n);
+  start.set(DW.position.x+dwScale*q.x,unit.Y*dwScale,DW.position.z+q.radius*dwScale);
+  lead(start,end);
+  return level;
+ };
+})();
 
 // src/equipment/monkey-board.js
 // ===== MONKEY BOARD (racking board / fingerboard), rebuilt from the PetroMind reference photos =====
@@ -3711,8 +3712,8 @@ const hl=new THREE.Box3Helper(new THREE.Box3(),0x22d3ee);hl.visible=false;scene.
 let th=.49,ph=1.295,di=innerWidth<560?112:91,di2=di;const tg=new THREE.Vector3(0,26,0),tg2=tg.clone(),bx=new THREE.Box3();
 let sgs=null;
 function sel(id,focus,grp){leaveStudy();trackPart=false;sid=id;info.hidden=false;$('side').scrollTop=0;sgs=grp?[grp]:null;[...list.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
-$('bopStudy').hidden=id!=='bop'&&id!=='gasbuster'&&id!=='shaker'&&id!=='pumps';
-$('bopStudy').textContent=id==='pumps'?'Inspect Mud Pump':id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
+$('bopStudy').hidden=id!=='bop'&&id!=='gasbuster'&&id!=='shaker'&&id!=='pumps'&&id!=='drawworks';
+$('bopStudy').textContent=id==='drawworks'?'Inspect Drawworks':id==='pumps'?'Inspect Mud Pump':id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
 if(!id){hl.visible=false;info.innerHTML='<h2>Pick any equipment</h2><p style="color:var(--mut)">Tap a component on the rig site to see what it does, its hazards and the controls that apply.</p>';return}
 const d=DATA.find(x=>x[0]===id);
 const card=inspectionViews[id];
@@ -3722,6 +3723,7 @@ info.innerHTML='<small>'+escapeInfo(card.viewId+' · '+card.category)+'</small><
  '<b>Hazards</b><p class="h">'+escapeInfo(d[3])+'</p><b>Controls</b><p class="c">'+escapeInfo(d[4])+'</p>'+
  '<small>Training example · Confirm the equipment and controls against the approved site procedure.</small>';
 if(id==='pvt')info.innerHTML+=MS.pvt;
+if(id==='drawworks')info.innerHTML+='<p><a style="color:inherit" href="drawworks.html" target="_blank" rel="noopener">Inspect JC70D and trace the drilling line</a></p>';
 if(id==='pumps'){
  const unit=grp?.userData.unit||1;
  info.innerHTML+='<p><a style="color:inherit" href="pump.html?unit='+unit+'" target="_blank" rel="noopener">Inspect mud pump '+unit+' and trace the triplex cycle</a></p>';
@@ -4925,11 +4927,18 @@ LB.children.forEach(s=>{const t=s.userData.tip;if(!t)return;const d=t.distanceTo
 // src/core/render-loop.js
 const world=upgradeSite();let runTime=0;
 function loop(){const dt=Math.min(.1,clock.getDelta()),t=clock.elapsedTime;
-if(op){runTime+=Math.min(dt,.1);by=20+8*Math.sin(runTime*.32);pipe.rotation.y=QS.rotation.y=runTime*2.2}
-BG.position.y=by;{const yb=by+.15,yt=crownY;LN.forEach(l=>{
- const dx=Math.sign(l.position.x)*(ropeR-.78);
- l.scale.y=Math.hypot(yt-yb,dx);l.rotation.z=-Math.atan2(dx,yt-yb);l.position.y=(yt+yb)/2;
-})}
+if(op){runTime+=Math.min(dt,.1);pipe.rotation.y=QS.rotation.y=runTime*2.2}
+by=updateDrawworks(runTime);
+BG.position.y=by;
+LN.forEach((l,j)=>{
+ const z=SX[Math.floor(j/2)],right=j%2===1,sign=right?1:-1;
+ const high=right&&j===1;
+ const yt=high?47.814:crownY,zt=high?-.04:right?SX[(j-3)/2]:z;
+ const delta=l.userData.span||(l.userData.span=new THREE.Vector3());
+ delta.set(sign*(ropeR-.78),yt-by-.15,zt-z);
+ l.scale.y=delta.length();l.quaternion.setFromUnitVectors(l.up,delta.normalize());
+ l.position.set(sign*(.78+ropeR)/2,(yt+by+.15)/2,(zt+z)/2);
+});
 const pb=by-8.1;pipe.scale.y=pb+5;pipe.position.y=(pb-5)/2;
 if(!hose.geometry.attributes.position||!MOB||PF.n%3===0||!op)followRotaryHose(by);
 MS.tick(t);MS.drive(runTime);MEET.tick(t,dt);DMK.tick(t);SDS.tick(t);CWT.tick(t,dt);

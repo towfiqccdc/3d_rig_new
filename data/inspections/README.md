@@ -14,7 +14,7 @@ Open a card to edit it. Keep its ID and equipment key unchanged. Each quoted ent
 | [INS-008](mast-and-hoisting/INS-008-ladder.json) | Left mast ladder (derrickman) | Mast And Hoisting |
 | [INS-009](mast-and-hoisting/INS-009-block.json) | Traveling block and hook | Mast And Hoisting |
 | [INS-010](mast-and-hoisting/INS-010-topdrive.json) | Top drive (AC, 500-ton class) | Mast And Hoisting |
-| [INS-011](mast-and-hoisting/INS-011-drawworks.json) | Drawworks (1,200 kW class) | Mast And Hoisting |
+| [INS-011](mast-and-hoisting/INS-011-drawworks.json) | JC70D electric drawworks | Mast And Hoisting |
 | [INS-012](rig-floor/INS-012-floor.json) | Rig floor and substructure | Rig Floor |
 | [INS-013](drillers-cabin/INS-013-cabin.json) | Driller's cabin | Drillers Cabin |
 | [INS-014](drillers-cabin/INS-014-dcchair.json) | Driller's chair and joysticks | Drillers Cabin |

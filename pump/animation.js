@@ -96,7 +96,7 @@
    if(!o.isMesh)return;
    if(!batches.has(o.material))batches.set(o.material,{pos:[],nor:[],idx:[],uv:[]});
    const {pos,nor,idx,uv}=batches.get(o.material),v=k.V(),g=o.geometry,b=pos.length/3;
-   if(o.material.alphaMap)uv.push(...g.attributes.uv.array);
+   if(o.material.alphaMap||o.material.map)uv.push(...g.attributes.uv.array);
    const normalMatrix=new THREE.Matrix3().getNormalMatrix(o.matrixWorld);
    for(let i=0;i<g.attributes.position.count;i++){
     v.fromBufferAttribute(g.attributes.position,i).applyMatrix4(o.matrixWorld);pos.push(v.x,v.y,v.z);

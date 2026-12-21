@@ -1,10 +1,17 @@
 const world=upgradeSite();let runTime=0;
 function loop(){const dt=Math.min(.1,clock.getDelta()),t=clock.elapsedTime;
-if(op){runTime+=Math.min(dt,.1);by=20+8*Math.sin(runTime*.32);pipe.rotation.y=QS.rotation.y=runTime*2.2}
-BG.position.y=by;{const yb=by+.15,yt=crownY;LN.forEach(l=>{
- const dx=Math.sign(l.position.x)*(ropeR-.78);
- l.scale.y=Math.hypot(yt-yb,dx);l.rotation.z=-Math.atan2(dx,yt-yb);l.position.y=(yt+yb)/2;
-})}
+if(op){runTime+=Math.min(dt,.1);pipe.rotation.y=QS.rotation.y=runTime*2.2}
+by=updateDrawworks(runTime);
+BG.position.y=by;
+LN.forEach((l,j)=>{
+ const z=SX[Math.floor(j/2)],right=j%2===1,sign=right?1:-1;
+ const high=right&&j===1;
+ const yt=high?47.814:crownY,zt=high?-.04:right?SX[(j-3)/2]:z;
+ const delta=l.userData.span||(l.userData.span=new THREE.Vector3());
+ delta.set(sign*(ropeR-.78),yt-by-.15,zt-z);
+ l.scale.y=delta.length();l.quaternion.setFromUnitVectors(l.up,delta.normalize());
+ l.position.set(sign*(.78+ropeR)/2,(yt+by+.15)/2,(zt+z)/2);
+});
 const pb=by-8.1;pipe.scale.y=pb+5;pipe.position.y=(pb-5)/2;
 if(!hose.geometry.attributes.position||!MOB||PF.n%3===0||!op)followRotaryHose(by);
 MS.tick(t);MS.drive(runTime);MEET.tick(t,dt);DMK.tick(t);SDS.tick(t);CWT.tick(t,dt);

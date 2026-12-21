@@ -2,8 +2,8 @@ const hl=new THREE.Box3Helper(new THREE.Box3(),0x22d3ee);hl.visible=false;scene.
 let th=.49,ph=1.295,di=innerWidth<560?112:91,di2=di;const tg=new THREE.Vector3(0,26,0),tg2=tg.clone(),bx=new THREE.Box3();
 let sgs=null;
 function sel(id,focus,grp){leaveStudy();trackPart=false;sid=id;info.hidden=false;$('side').scrollTop=0;sgs=grp?[grp]:null;[...list.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
-$('bopStudy').hidden=id!=='bop'&&id!=='gasbuster'&&id!=='shaker'&&id!=='pumps';
-$('bopStudy').textContent=id==='pumps'?'Inspect Mud Pump':id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
+$('bopStudy').hidden=id!=='bop'&&id!=='gasbuster'&&id!=='shaker'&&id!=='pumps'&&id!=='drawworks';
+$('bopStudy').textContent=id==='drawworks'?'Inspect Drawworks':id==='pumps'?'Inspect Mud Pump':id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
 if(!id){hl.visible=false;info.innerHTML='<h2>Pick any equipment</h2><p style="color:var(--mut)">Tap a component on the rig site to see what it does, its hazards and the controls that apply.</p>';return}
 const d=DATA.find(x=>x[0]===id);
 const card=inspectionViews[id];
@@ -13,6 +13,7 @@ info.innerHTML='<small>'+escapeInfo(card.viewId+' · '+card.category)+'</small><
  '<b>Hazards</b><p class="h">'+escapeInfo(d[3])+'</p><b>Controls</b><p class="c">'+escapeInfo(d[4])+'</p>'+
  '<small>Training example · Confirm the equipment and controls against the approved site procedure.</small>';
 if(id==='pvt')info.innerHTML+=MS.pvt;
+if(id==='drawworks')info.innerHTML+='<p><a style="color:inherit" href="drawworks.html" target="_blank" rel="noopener">Inspect JC70D and trace the drilling line</a></p>';
 if(id==='pumps'){
  const unit=grp?.userData.unit||1;
  info.innerHTML+='<p><a style="color:inherit" href="pump.html?unit='+unit+'" target="_blank" rel="noopener">Inspect mud pump '+unit+' and trace the triplex cycle</a></p>';

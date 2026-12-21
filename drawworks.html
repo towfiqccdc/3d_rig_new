@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JC70D drawworks | Rig HSE</title>
+<link rel="stylesheet" href="drawworks/view.css">
+<header><strong>RIG HSE</strong><span>Hoisting systems</span><a href="index.html">← Back to rig</a></header>
+<main><section id="stage"><canvas id="model" aria-label="Rotatable drawworks model"></canvas>
+<div id="head"><small>JC70D &nbsp; / &nbsp; 12 PART LINE</small><h1>Drawworks</h1></div>
+<div id="camera"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div>
+<div id="hint">Drag to rotate · Scroll to zoom · Select a component</div></section>
+<aside><small>INSPECTION VIEW</small><nav id="views"><button data-view="assembly">Assembly</button><button data-view="drive">Drive</button><button data-view="drum">Drum</button><button data-view="brakes">Brakes</button><button data-view="gears">Transmission</button><button data-view="line">Drilling line</button><button data-view="explode">Exploded</button><button data-view="clear">Transparent</button><button data-view="hse">HSE inspection</button></nav>
+<section id="panel"><small>DRILLER CONTROLS</small>
+<div class="row"><button id="hoist">↑ Hoist</button><button id="lower">↓ Lower</button><button id="stop">Stop</button><button id="estop">Emergency stop</button></div>
+<div id="readings" aria-live="off"></div>
+<label>Playback <input type="range" id="rate" min=".25" max="2" step=".25" value="1"><output id="speed">1×</output></label>
+<label><button id="cycle">Cycle travel</button><span><input id="flow" type="checkbox" checked> Show flow markers</span></label></section><section id="info"></section>
+<footer>JC70D reference configuration · Estimated geometry and transmission. Motion illustrates the mechanism. It does not predict load capacity or stopping distance.</footer></aside></main>
+<script src="three.min.js"></script><script src="pump/core.js"></script>
+<script src="drawworks/machine.js"></script>
+<script src="drawworks/details.js"></script>
+<script src="drawworks/line.js"></script>
+<script src="drawworks/motion.js"></script>
+<script src="drawworks/inspect.js"></script>
+<script src="drawworks/view.js"></script></html>
