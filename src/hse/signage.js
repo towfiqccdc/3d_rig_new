@@ -51,7 +51,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
  const place=(id,title,type,x,y,z,ry,h,maxW,slots)=>{const s=G(null,x,y===0?Y0:y,z,g);s.rotation.y=ry;let parts=[],tex=null;
   const pressureBoard=id==='mud_pump_back_placeholder_1'||id==='choke_manifold_placeholder_1';
   const sub=pressureBoard?'Overpressure · Mechanical injury · Keep clear of the high-pressure area · Do not tamper with valves':'Safety signs';
-  const sg={title,sub,tex:null,id};s.userData.sign=sg;
+  const sg={title:`${title} · img/boards/${id}`,sub,tex:null,id};s.userData.sign=sg;
   const P={id,slots,set:o=>{const k=Object.keys(o||{}).filter(k=>/^slot\d+$/.test(k)).sort((a,b)=>a.slice(4)-b.slice(4));if(k.length){P.slots=k.map(q=>o[q]||'');build()}}};PLACES[id]=P;
   const build=()=>{const sl=P.slots,rs=sl.map(pt=>pt?getImg(pt,build):null);
    const CH=640,gp=type==='post'?0:22,ws=type==='post'?sl.map(()=>.845):rs.map(r=>r&&r.ok?r.img.width/r.img.height:1);
