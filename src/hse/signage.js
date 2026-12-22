@@ -48,7 +48,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
   if(!(r.ok||r.fail))r.cbs.add(cb);
   return r;
  }
- const place=(id,title,type,x,y,z,ry,h,maxW,slots)=>{const s=G(null,x,y===0?Y0:y,z,g);s.rotation.y=ry;let parts=[],tex=null;
+ const place=(id,title,type,x,y,z,ry,h,maxW,slots,blank=false)=>{const s=G(null,x,y===0?Y0:y,z,g);s.rotation.y=ry;let parts=[],tex=null;
   const pressureBoard=id==='mud_pump_back_placeholder_1'||id==='choke_manifold_placeholder_1';
   const sub=pressureBoard?'Overpressure · Mechanical injury · Keep clear of the high-pressure area · Do not tamper with valves':'Safety signs';
   const sg={title:`${title} · img/boards/${id}`,sub,tex:null,id};s.userData.sign=sg;
@@ -64,7 +64,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
       const w=r.img.width*scale,h=r.img.height*scale;
       q.drawImage(r.img,xx+(cw[i]-w)/2,gp+(CH-h)/2,w,h);
     }
-    else{const mid=xx+cw[i]/2;q.textAlign='center';q.fillStyle=i%2?'#126271':'#aa2f23';q.fillRect(xx,gp,cw[i],118);q.fillStyle='white';q.font='bold 52px Arial';q.fillText('HSE    /    0'+(i+1),mid,gp+79);
+    else if(!blank){const mid=xx+cw[i]/2;q.textAlign='center';q.fillStyle=i%2?'#126271':'#aa2f23';q.fillRect(xx,gp,cw[i],118);q.fillStyle='white';q.font='bold 52px Arial';q.fillText('HSE    /    0'+(i+1),mid,gp+79);
     q.fillStyle='#152d39';fit(title,54,cw[i]*.91,1);q.fillText(title,mid,gp+266);const cue=['Identify hazards','Check controls','Know the exit','Report hazards'][i%4];fit(cue,56,cw[i]*.9,1);q.fillText(cue,mid,gp+398);q.fillStyle='#54707c';q.font='32px Arial';q.fillText('TRAINING BOARD',mid,gp+554)}
 
 
@@ -89,6 +89,8 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
    else{parts.push(B(s,bw+.04,bh+.04,.025,BLK,0,0,0,.2,.6),plane(s,bw,bh,tex,0,0,.016,0),plane(s,bw,bh,tex,0,0,-.016,Math.PI));[-1,1].forEach(u=>parts.push(B(s,.04,.1,.05,STE,u*(bw/2-.1),bh/2+.05,0,.6,.4)))}};
   build();return P};
  // boards.json can override the default picture slots below.
+ place("bop_placeholder_1","BOP safety board","stand",-6.65,0,9.1,0,.45,1.4,["img/boards/bop_placeholder_1/slot1.png","img/boards/bop_placeholder_1/slot2.png","img/boards/bop_placeholder_1/slot3.png"],true);
+ place("generator_room_placeholder_1","Generator room safety board","stand",siteLayout.powerhouse[0]+.3,0,-18.45,0,.45,1.4,["img/boards/generator_room_placeholder_1/slot1.png","img/boards/generator_room_placeholder_1/slot2.png","img/boards/generator_room_placeholder_1/slot3.png","img/boards/generator_room_placeholder_1/slot4.png"],true);
  place("mud_pump_back_placeholder_1","Mud pumps (back side)","stand",9.8,0,-28.5+tankShiftZ,-Math.PI/2,0.45,1.26,["img/boards/mud_pump_back_placeholder_1/slot1.png", "img/boards/mud_pump_back_placeholder_1/slot2.png", "img/boards/mud_pump_back_placeholder_1/slot3.png", "img/boards/mud_pump_back_placeholder_1/slot4.png"]);
  place("choke_manifold_placeholder_1","Choke manifold","stand",20.4+siteLayout.mudOffsetX,0,7.15+tankShiftZ,0,0.45,1.26,["img/boards/choke_manifold_placeholder_1/slot1.png", "img/boards/choke_manifold_placeholder_1/slot2.png", "img/boards/choke_manifold_placeholder_1/slot3.png", "img/boards/choke_manifold_placeholder_1/slot4.png"]);
  place("crane_area_placeholder_1","Crane / lifting area","stand",-14.7,0,31.2,0,0.45,1.26,["img/boards/crane_area_placeholder_1/slot1.png", "img/boards/crane_area_placeholder_1/slot2.png", "img/boards/crane_area_placeholder_1/slot3.png", "img/boards/crane_area_placeholder_1/slot4.png"]);

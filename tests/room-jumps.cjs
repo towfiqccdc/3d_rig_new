@@ -21,7 +21,7 @@ function checkRooms(){
   ['doghouseR',10.9,-2.125,FH+.02,1.9,3.225,'-x',-1.5,.55],
   ['workshopA',...siteLayout.workshopA,.38,2.5,4.5,'+x',siteLayout.workshopA[1]+3.4,.55],
   ['workshopB',...siteLayout.workshopB,.38,2.5,4.5,'+x',siteLayout.workshopB[1]-3.4,.55],
-  ...window.__ROOMS().map(r=>[r.id,r.g.position.x,r.g.position.z,.36,r.hz,r.hx])
+  ...window.__ROOMS().map(r=>{const swapped=Math.abs(Math.sin(r.g.rotation.y))>.5;return [r.id,r.g.position.x,r.g.position.z,.36,swapped?r.hz:r.hx,swapped?r.hx:r.hz]})
  ];
  for(const [name,cx,cz,y,w,d,door,mid,half] of rooms){
   counts[name]=0;

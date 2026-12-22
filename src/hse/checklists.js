@@ -20,9 +20,9 @@ window.HSEStops=(()=>{
   'HSE-015':[16.5,0.2,-23.3], // Weighting house
   'HSE-016':[-50,0.2,-34], // Mud material house
   'HSE-017':[14.6,0.2,-15.6], // Reserve tanks
-  'HSE-018':[0,0.2,-26.2], // Generator house
+  'HSE-018':[siteLayout.powerhouse[0]+2.4,0.2,-17.6], // Generator house
   'HSE-019':[5.8,0.2,-26.2], // R/RCC/MCC
-  'HSE-020':[-0.2,0.2,-30.4], // Air supply
+  'HSE-020':[siteLayout.powerhouse[0]+4.6,0.2,-30.6], // Air supply
   'HSE-021':[-9,0.2,-34], // Oil basket house
   'HSE-022':[8,0.2,49.4], // Sub basket house
   'HSE-023':[-11,0.2,45], // Fire sand

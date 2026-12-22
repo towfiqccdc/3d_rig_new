@@ -22,7 +22,7 @@ const run=(s,f)=>vm.runInContext(s,env,{filename:f});
 run('let seed=42;Math.random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);','seed');
 for(const [,file] of read(page).matchAll(/<script src="([^"]+)"/g)){
  if(file==='local.js')run(read('packed.js'),'packed.js');
- run(read(file),file);
+ run(read(file.split('?')[0]),file);
  if(file==='three.min.js')env.THREE.WebGLRenderer=function(){return proxy({domElement:find('c'),shadowMap:{},capabilities:{getMaxAnisotropy:()=>8},getDrawingBufferSize:v=>v.set(840,600),render:s=>s.updateMatrixWorld()})}
 }
   return {run,env};

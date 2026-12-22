@@ -1567,7 +1567,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
   if(!(r.ok||r.fail))r.cbs.add(cb);
   return r;
  }
- const place=(id,title,type,x,y,z,ry,h,maxW,slots)=>{const s=G(null,x,y===0?Y0:y,z,g);s.rotation.y=ry;let parts=[],tex=null;
+ const place=(id,title,type,x,y,z,ry,h,maxW,slots,blank=false)=>{const s=G(null,x,y===0?Y0:y,z,g);s.rotation.y=ry;let parts=[],tex=null;
   const pressureBoard=id==='mud_pump_back_placeholder_1'||id==='choke_manifold_placeholder_1';
   const sub=pressureBoard?'Overpressure · Mechanical injury · Keep clear of the high-pressure area · Do not tamper with valves':'Safety signs';
   const sg={title:`${title} · img/boards/${id}`,sub,tex:null,id};s.userData.sign=sg;
@@ -1583,7 +1583,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
       const w=r.img.width*scale,h=r.img.height*scale;
       q.drawImage(r.img,xx+(cw[i]-w)/2,gp+(CH-h)/2,w,h);
     }
-    else{const mid=xx+cw[i]/2;q.textAlign='center';q.fillStyle=i%2?'#126271':'#aa2f23';q.fillRect(xx,gp,cw[i],118);q.fillStyle='white';q.font='bold 52px Arial';q.fillText('HSE    /    0'+(i+1),mid,gp+79);
+    else if(!blank){const mid=xx+cw[i]/2;q.textAlign='center';q.fillStyle=i%2?'#126271':'#aa2f23';q.fillRect(xx,gp,cw[i],118);q.fillStyle='white';q.font='bold 52px Arial';q.fillText('HSE    /    0'+(i+1),mid,gp+79);
     q.fillStyle='#152d39';fit(title,54,cw[i]*.91,1);q.fillText(title,mid,gp+266);const cue=['Identify hazards','Check controls','Know the exit','Report hazards'][i%4];fit(cue,56,cw[i]*.9,1);q.fillText(cue,mid,gp+398);q.fillStyle='#54707c';q.font='32px Arial';q.fillText('TRAINING BOARD',mid,gp+554)}
 
 
@@ -1608,6 +1608,8 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
    else{parts.push(B(s,bw+.04,bh+.04,.025,BLK,0,0,0,.2,.6),plane(s,bw,bh,tex,0,0,.016,0),plane(s,bw,bh,tex,0,0,-.016,Math.PI));[-1,1].forEach(u=>parts.push(B(s,.04,.1,.05,STE,u*(bw/2-.1),bh/2+.05,0,.6,.4)))}};
   build();return P};
  // boards.json can override the default picture slots below.
+ place("bop_placeholder_1","BOP safety board","stand",-6.65,0,9.1,0,.45,1.4,["img/boards/bop_placeholder_1/slot1.png","img/boards/bop_placeholder_1/slot2.png","img/boards/bop_placeholder_1/slot3.png"],true);
+ place("generator_room_placeholder_1","Generator room safety board","stand",siteLayout.powerhouse[0]+.3,0,-18.45,0,.45,1.4,["img/boards/generator_room_placeholder_1/slot1.png","img/boards/generator_room_placeholder_1/slot2.png","img/boards/generator_room_placeholder_1/slot3.png","img/boards/generator_room_placeholder_1/slot4.png"],true);
  place("mud_pump_back_placeholder_1","Mud pumps (back side)","stand",9.8,0,-28.5+tankShiftZ,-Math.PI/2,0.45,1.26,["img/boards/mud_pump_back_placeholder_1/slot1.png", "img/boards/mud_pump_back_placeholder_1/slot2.png", "img/boards/mud_pump_back_placeholder_1/slot3.png", "img/boards/mud_pump_back_placeholder_1/slot4.png"]);
  place("choke_manifold_placeholder_1","Choke manifold","stand",20.4+siteLayout.mudOffsetX,0,7.15+tankShiftZ,0,0.45,1.26,["img/boards/choke_manifold_placeholder_1/slot1.png", "img/boards/choke_manifold_placeholder_1/slot2.png", "img/boards/choke_manifold_placeholder_1/slot3.png", "img/boards/choke_manifold_placeholder_1/slot4.png"]);
  place("crane_area_placeholder_1","Crane / lifting area","stand",-14.7,0,31.2,0,0.45,1.26,["img/boards/crane_area_placeholder_1/slot1.png", "img/boards/crane_area_placeholder_1/slot2.png", "img/boards/crane_area_placeholder_1/slot3.png", "img/boards/crane_area_placeholder_1/slot4.png"]);
@@ -2588,9 +2590,9 @@ function buildKoomey({DK, ST, MB, shell, louver, sign, dial, ext, steps}) {
 function buildGeneratorRoom({YL, ST, MB, V3, shell, louver, sign, dial, ext, steps, SK2, CUc, LAMP, exitDoor, roomLight, pp, bv}) {
   // ---------------- POWER HOUSE: ONE building for the 2 diesel generator sets AND the air compressor plant (red-box area, behind the rig) ----------------
   const g=G('powerhouse',siteLayout.powerhouse[0],0,siteLayout.powerhouse[1]),w=15.6,d=8.4,h=4.4,Y0=.36,RT=4.85,hz=d/2,hx=w/2,TR=rigColors.alloy;
-  shell(g,w,d,h,0xd9d3c4);g.rotation.y=Math.PI/2;
+  shell(g,w,d,h,0xd9d3c4);g.rotation.y=0;
   // ---- one diesel generator set: skid + fuel base tank, in-line 6 engine with turbo, alternator, radiator + fan, control panel, roof exhaust, monorail hoist ----
-  function gen(cx,cz,tx){
+  function gen(cx,cz,trayZ){
   B(g,6.5,.18,2.3,SK2,cx,Y0+.09,cz,.6,.5);[-.95,.95].forEach(s=>B(g,6.5,.12,.16,0x1b1e22,cx,Y0+.24,cz+s,.6,.5));
   B(g,5.7,.42,1.95,rigColors.blackSteel,cx-.1,.75,cz,.6,.5);B(g,.08,.4,.05,rigColors.offWhite,cx+1.7,.7,cz-1.0);B(g,.3,.1,.3,SK2,cx-1.0,1.01,cz+.6,.6,.5);
   B(g,2.5,.28,1.15,0x1b1e22,cx-.55,1.1,cz,.6,.5);B(g,2.8,1,1.35,YL,cx-.55,1.74,cz,.4,.5);
@@ -2614,8 +2616,10 @@ function buildGeneratorRoom({YL, ST, MB, V3, shell, louver, sign, dial, ext, ste
   C(g,.5,.5,.12,0x1b1e22,cx+3.0,1.75,cz,20,.6).rotation.z=Math.PI/2;
   B(g,.75,.5,.85,SK2,cx+2.1,2.57,cz,.5,.5);B(g,.77,.04,.87,rigColors.frameSteel,cx+2.1,2.84,cz,.5,.5);
   [-.2,0,.2].forEach(u=>{C(g,.05,.05,.12,rigColors.ink,cx+2.1+u,2.5,cz+.47,8,.8).rotation.x=Math.PI/2;strut(V3(cx+2.1+u,2.5,cz+.53),V3(cx+2.1+u,.45,cz+1.45),.04,rigColors.ink,g)});
-  // floor trench (checker plate) to the north wall gland plate
-  const hx0=cx+2.1,tz=cz+1.55;if(Math.abs(tx-hx0)>.01)B(g,Math.abs(tx-hx0)+.5,.03,.5,TR,(tx+hx0)/2,Y0+.016,tz,.6,.5);B(g,.5,.03,hz-tz,TR,tx,Y0+.016,(hz+tz)/2,.6,.5);
+  // Keep the trench and gland plate aligned with the VFD trays on the east wall.
+  const hx0=cx+2.1,tz=cz+1.55;
+  B(g,.5,.03,Math.abs(trayZ-tz)+.5,TR,hx0,Y0+.016,(tz+trayZ)/2,.6,.5);
+  B(g,hx-hx0,.03,.5,TR,(hx+hx0)/2,Y0+.016,trayZ,.6,.5);
   // radiator with fan, top tank, hoses and duct to the west wall louvres
   const rx=cx-3.0;B(g,.4,1.9,2.05,rigColors.blackSteel,rx,1.4,cz,.6,.5);B(g,.05,1.7,1.9,SK2,rx-.2,1.4,cz,.5,.5);for(let k=0;k<10;k++)B(g,.06,.02,1.9,ST,rx-.2,.62+k*.17,cz,.7,.4);
   B(g,.45,.18,2.05,ST,rx,2.45,cz,.7,.4);C(g,.1,.1,.1,rigColors.red,rx,2.6,cz+.6,10,.5);
@@ -2630,7 +2634,7 @@ function buildGeneratorRoom({YL, ST, MB, V3, shell, louver, sign, dial, ext, ste
   // monorail beam with chain hoist for engine parts (I-beam on hangers)
   B(g,7.2,.06,.2,rigColors.frameSteel,cx-.2,4.45,cz,.5,.5);B(g,7.2,.06,.2,rigColors.frameSteel,cx-.2,4.15,cz,.5,.5);B(g,7.2,.3,.05,rigColors.frameSteel,cx-.2,4.3,cz,.5,.5);[-3,0,3].forEach(u=>B(g,.06,.25,.06,rigColors.frameSteel,cx-.2+u,4.58,cz));
   B(g,.5,.3,.4,YL,cx-.8,3.95,cz,.4,.5);C(g,.015,.015,.8,SK2,cx-.8,3.4,cz,6,.6);add(g,new THREE.TorusGeometry(.07,.02,6,12,Math.PI*1.5),rigColors.steel,cx-.8,2.95,cz,.7,.4)}
-  gen(-3.6,-2.25,.5);gen(-3.6,1.45,-1.5);
+  gen(-3.6,-2.25,-.5);gen(-3.6,1.45,1.5);
   // ---- air compressor bay (east end): two screw compressors, refrigerated dryer, two receivers outside the south wall ----
   const zc=-2.7;
   [2.9,5.5].forEach(x=>{B(g,2.3,.16,1.4,SK2,x,Y0+.08,zc,.6,.5);C(g,.36,.36,.9,MB,x-.55,Y0+.7,zc,18,.5).rotation.z=Math.PI/2;[-.8,-.65,-.5,-.35,-.2].forEach(u=>add(g,new THREE.TorusGeometry(.365,.015,6,18),0x1c4fa0,x+u,Y0+.7,zc,.5,.5).rotation.y=Math.PI/2);
@@ -2661,7 +2665,8 @@ function buildGeneratorRoom({YL, ST, MB, V3, shell, louver, sign, dial, ext, ste
   B(g,1.4,.06,.9,0x55688a,2.4,2.55,hz+.5,.4,.5).rotation.x=-.1;[-1,1].forEach(s=>C(g,.04,.04,1.5,0x4b5563,2.4+s*.65,1.8,hz+.9,6,.6));
   C(g,.08,.08,.12,0xf97316,2.4,3.2,hz+.15,10,.4);B(g,.2,.14,.06,rigColors.frameSteel,2.4,3.1,hz+.1);
   B(g,.2,.3,.1,YL,3.4,1.4,hz+.1);C(g,.05,.05,.04,rigColors.red,3.4,1.4,hz+.17,10,.4).rotation.x=Math.PI/2;
-  [[-1.5,.9,4],[.5,.9,4],[-3.1,.6,3]].forEach(q=>{B(g,q[1],.5,.12,rigColors.frameSteel,q[0],.75,hz+.1,.6,.5);for(let k=0;k<q[2];k++)C(g,.05,.05,.1,rigColors.ink,q[0]-(q[2]-1)*.1+k*.2,.75,hz+.17,8,.9).rotation.x=Math.PI/2;B(g,.06,.08,.06,CUc,q[0]+q[1]/2-.07,.55,hz+.17)});
+  const glands=G(null,hx,0,0,g);glands.rotation.y=Math.PI/2;
+  [[-1.5,.9,4],[.5,.9,4],[-3.1,.6,3]].forEach(q=>{B(glands,q[1],.5,.12,rigColors.frameSteel,q[0],.75,.1,.6,.5);for(let k=0;k<q[2];k++)C(glands,.05,.05,.1,rigColors.ink,q[0]-(q[2]-1)*.1+k*.2,.75,.17,8,.9).rotation.x=Math.PI/2;B(glands,.06,.08,.06,CUc,q[0]+q[1]/2-.07,.55,.17)});
   [[-1,-1],[1,1]].forEach(q=>{const s=q[1],gz=s*(hz+.2),cz2=s<0?-2.25:1.45;pp(g,[[-6.0,.8,cz2+s*.98],[-6.0,.8,s*hz]],.04,rigColors.blackSteel);B(g,.5,.55,.2,SK2,-6.0,.95,gz,.5,.5);C(g,.05,.05,.12,0xaab2ba,-6.0,.95,gz+s*.12,10,.6).rotation.x=Math.PI/2;C(g,.07,.07,.03,rigColors.red,-6.0,.95,gz+s*.19,10,.5).rotation.x=Math.PI/2;B(g,.05,.05,.05,CUc,-5.8,.8,gz+s*.11)});
   sign(g,'DIESEL FILL POINT','Engine off - earth the tanker',-6.0,2.2,-hz-.1,Math.PI,'#b91c1c');sign(g,'POWER HOUSE','Noise - exhaust - hot surfaces',-.4,2.4,hz+.1,0,'#b91c1c');
   B(g,.14,.22,.1,0xf59e0b,-1.2,3.5,-hz-.12);B(g,.14,.22,.1,0xf59e0b,-4.3,3.5,hz+.12);
@@ -4718,9 +4723,9 @@ window.HSEStops=(()=>{
   'HSE-015':[16.5,0.2,-23.3], // Weighting house
   'HSE-016':[-50,0.2,-34], // Mud material house
   'HSE-017':[14.6,0.2,-15.6], // Reserve tanks
-  'HSE-018':[0,0.2,-26.2], // Generator house
+  'HSE-018':[siteLayout.powerhouse[0]+2.4,0.2,-17.6], // Generator house
   'HSE-019':[5.8,0.2,-26.2], // R/RCC/MCC
-  'HSE-020':[-0.2,0.2,-30.4], // Air supply
+  'HSE-020':[siteLayout.powerhouse[0]+4.6,0.2,-30.6], // Air supply
   'HSE-021':[-9,0.2,-34], // Oil basket house
   'HSE-022':[8,0.2,49.4], // Sub basket house
   'HSE-023':[-11,0.2,45], // Fire sand
