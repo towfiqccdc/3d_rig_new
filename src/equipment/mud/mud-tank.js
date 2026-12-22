@@ -28,7 +28,7 @@ function buildMudTanks({fittings, G, E, W, shM, YL, TL, TH, TB, TP, P3, PC, MB, 
   if(o.n=='stair')stair(0,hz,0,1,o.xo||0,o.xo?1.2:0);if(o.s=='stair')stair(0,-hz,0,-1);if(o.w)stair(-1.6,0,-1,0);
   label(nm,cx,TP+4.4+(n%2)*1.6,zc,'#0f766e')}
   const D1=0x7a5a3a,D2=0x80623f,D3=0x8a6a45,D4=0x92724b,D5=0x9d7d52,D6=0xa9895a,D7=0xb3935f,D8=0xb99b66,D9=0xbfa06b;
-  tank(1,E,0,'TANK 1 - SHAKER TANK',[[6,-.5,1.95,D1,[]],[-.5,-3.2,1.9,D2,[[E+1,-1.85]]],[-3.2,-6,1.85,D3,[[E+1,-4.6]]]],{n:'stair',nE:1,s:'open',gE:[[5.9,-5.9]],gW:[[5.02,4.58],[3.3,2.7]],xo:4});
+  tank(1,E,0,'TANK 1 - SHAKER TANK',[[6,-.5,1.95,D1,[]],[-.5,-3.2,1.9,D2,[[E+1,-1.85]]],[-3.2,-6,1.85,D3,[[E+1,-4.6]]]],{n:'stair',nE:1,s:'open',gE:[[5.95,-5.9]],gW:[[5.02,4.58],[3.3,2.7]],xo:4});
   // ---- walkway extensions: pit-side deck along tanks 1-3 (right stack), cross bridges, and an aisle deck between the stacks that serves tanks 4-5 (left stack) ----
   // All decks are flush with the tank roofs. Shaker, desander, desilter and centrifuge chutes drop just outside the tank wall and run under the deck.
   {const w=G('tank1'),X0=30,X1=32,ZP=6.9,ZS=-31.2,DY=2.59,TOP=2.64,SD=0x6b737b,BM=rigColors.darkSteel,P3b=(x,y,z)=>new THREE.Vector3(x,y,z);
