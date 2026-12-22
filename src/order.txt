@@ -19,6 +19,8 @@ equipment/tongs.js
 equipment/diesel-yard.js
 core/assets.js
 equipment/workshops.js
+equipment/workshop-cages.js
+equipment/workshop-shade.js
 equipment/escape-slide.js
 environment/security-and-storage.js
 environment/entrance.js

@@ -1,8 +1,8 @@
 // Preserve scene insertion order for picking and walk collision.
 escapeSlide();
 window.__slipsLater&&window.__slipsLater();
-workshop('workshopa',...siteLayout.workshopA,true);
-workshop('workshopb',...siteLayout.workshopB,false);
+workshop('workshopa',...siteLayout.workshopA);
+buildWorkshopShade();
 entrance();
 musterArea(...siteLayout.muster);
 chemStore(...siteLayout.chemicalStore);

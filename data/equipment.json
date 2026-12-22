@@ -498,10 +498,10 @@
   ],
   [
     "workshopb",
-    "Workshop 2 (welding and gas container)",
-    "A grey corrugated container workshop on timber sleepers with a roof exhaust chimney, a personnel door, a rack of gas cylinders beside the door, a waste bin, an electrical box on the end wall, and roof and wall air conditioners.",
+    "Welding and gas cutting shelter",
+    "An open-sided shelter attached to Workshop 1 contains a steel welding and cutting table. The arrows show the modeled gaps between edges. The two stores are 5 m apart with a solid divider, and each is 6 m from the table. These are layout dimensions only. Verify local requirements and barrier ratings before using a real site.",
     "Cylinder fire and explosion; leaks of gas; welding fumes and arc flash; shock; heavy cylinders falling; noise.",
-    "Cylinders upright; chained and capped; flashback arrestors and hoses checked; flammable and oxygen kept apart; fume extraction through the chimney; hot-work permit; welding PPE; extinguisher at the door."
+    "Check the hot-work permit, protective equipment and fire-watch requirements; Check ventilation and fume controls; Shield nearby areas from sparks and slag; Keep stored cylinders upright, restrained, capped and identified by their labels; Verify gas segregation and the fire rating of the divider; Keep access paths clear."
   ],
   [
     "chemstore",

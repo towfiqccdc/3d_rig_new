@@ -75,7 +75,7 @@ Open a card to edit it. Keep its ID and equipment key unchanged. Each quoted ent
 | [INS-069](workshops/INS-069-wsbench.json) | Workshop bench (hand tools, vice, pegboard) | Workshops |
 | [INS-070](workshops/INS-070-wsdrill.json) | Drill press (workshop) | Workshops |
 | [INS-071](workshops/INS-071-wsgrinder.json) | Bench grinder (workshop) | Workshops |
-| [INS-072](workshops/INS-072-workshopb.json) | Workshop 2 (welding and gas container) | Workshops |
+| [INS-072](workshops/INS-072-workshopb.json) | Welding and gas cutting shelter | Workshops |
 | [INS-073](materials-and-lifting/INS-073-chemstore.json) | Chemical storage area | Materials And Lifting |
 | [INS-074](access-and-security/INS-074-secpost0.json) | Security post 1 (corner) | Access And Security |
 | [INS-075](access-and-security/INS-075-secpost1.json) | Security post 2 (corner) | Access And Security |

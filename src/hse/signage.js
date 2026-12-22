@@ -89,6 +89,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
    else{parts.push(B(s,bw+.04,bh+.04,.025,BLK,0,0,0,.2,.6),plane(s,bw,bh,tex,0,0,.016,0),plane(s,bw,bh,tex,0,0,-.016,Math.PI));[-1,1].forEach(u=>parts.push(B(s,.04,.1,.05,STE,u*(bw/2-.1),bh/2+.05,0,.6,.4)))}};
   build();return P};
  // boards.json can override the default picture slots below.
+ place("workshop_placeholder_1","Workshop 1 safety board","stand",siteLayout.workshopA[0]+3.45,0,siteLayout.workshopA[1]-3.0,Math.PI/2,.45,1.4,["img/boards/workshop_placeholder_1/slot1.png", "img/boards/workshop_placeholder_1/slot2.png", "img/boards/workshop_placeholder_1/slot3.png"],true);
  place("bop_placeholder_1","BOP safety board","stand",-6.65,0,9.1,0,.45,1.4,["img/boards/bop_placeholder_1/slot1.png","img/boards/bop_placeholder_1/slot2.png","img/boards/bop_placeholder_1/slot3.png"],true);
  place("vfd_placeholder_1","VFD room safety board","stand",siteLayout.vfd[0]+1.35,0,siteLayout.vfd[1]+3.05,0,.45,1.4,["img/boards/vfd_placeholder_1/slot1.png","img/boards/vfd_placeholder_1/slot2.png","img/boards/vfd_placeholder_1/slot3.png"],true);
  place("generator_room_placeholder_1","Generator room safety board","stand",siteLayout.powerhouse[0]+.3,0,-18.45,0,.45,1.4,["img/boards/generator_room_placeholder_1/slot1.png","img/boards/generator_room_placeholder_1/slot2.png","img/boards/generator_room_placeholder_1/slot3.png","img/boards/generator_room_placeholder_1/slot4.png"],true);

@@ -1,0 +1,1 @@
+Stage 1 complete. See research/workshop-shade.md for references, gas identification and protective barriers. Distances are illustrative only. Local approval remains unverified. Next step is independent HSE review.

@@ -1,5 +1,5 @@
-function workshop(id,cx,cz,A){const g=G(id,cx,0,cz),W=9,D=5.0,H=2.8,y0=.3,T=.12,fy=y0+.06,col=A?0xe6d9b8:rigColors.alloy,rib=A?0xd3c49b:0x7a8188,roofc=A?0x8a8f94:0x666c72,BR=0x5a3a22,RD=rigColors.red,WH=0xeceff2,IN=0xf1eee4,
-DX=A?-3.4:3.4,DW=1.1,DH=2.05,WTOP=y0+H+.06;g.rotation.y=Math.PI/2;
+function workshop(id,cx,cz){const g=G(id,cx,0,cz),W=9,D=5.0,H=2.8,y0=.3,T=.12,fy=y0+.06,col=0xe6d9b8,rib=0xd3c49b,roofc=0x8a8f94,BR=0x5a3a22,RD=rigColors.red,WH=0xeceff2,IN=0xf1eee4,
+DX=-3.4,DW=1.1,DH=2.05,WTOP=y0+H+.06;g.rotation.y=Math.PI/2;
 [-3.7,-1.3,1.3,3.7].forEach(x=>B(g,.22,.3,D+.4,0x6b4423,x,.15,0,.1,.9));B(g,W+.1,.12,D+.1,0x3a3f45,0,y0,0,.5,.6);
 // floor finish and walls: outer skin in the container colour, inner lining light so the room reads as a room
 B(g,W-.2,.02,D-.2,0x7d848b,0,fy+.01,0,.2,.8);
@@ -20,26 +20,20 @@ const ra=(x,z)=>{B(g,1.2,.6,.9,WH,x,y0+H+.45,z,.4,.5);C(g,.32,.32,.03,rigColors.
 [-2.8,-.6,1.6,3.5].forEach(x=>{B(g,.95,.3,.22,WH,x,y0+2.35,-D/2-.14,.3,.5);B(g,.8,.04,.02,rigColors.grey,x,y0+2.27,-D/2-.26);strut(V3w(x+.5,y0+2.3,-D/2-.12),V3w(x+.5,y0+.5,-D/2-.12),.02,0xb87333,g)});
 // personnel door: dark frame, leaf standing open (hinged on the end side), canopy and lamp
 const door=()=>{[-1,1].forEach(u=>B(g,.07,DH,T+.04,rigColors.charcoal,DX+u*(DW/2+.035),fy+DH/2,D/2-T/2));B(g,DW+.14,.07,T+.04,rigColors.charcoal,DX,fy+DH+.035,D/2-T/2);
-const hx=DX+(A?-1:1)*(DW/2+.02),lf=B(g,.05,DH-.04,DW-.04,A?0xa56a2c:0x5f666d,hx,fy+DH/2,D/2+.05+(DW-.04)/2,.4,.6);B(g,.08,.1,.05,0xd1d5db,hx+(A?.05:-.05),fy+1.0,D/2+DW-.2);
+const hx=DX-(DW/2+.02),lf=B(g,.05,DH-.04,DW-.04,0xa56a2c,hx,fy+DH/2,D/2+.05+(DW-.04)/2,.4,.6);B(g,.08,.1,.05,0xd1d5db,hx+.05,fy+1.0,D/2+DW-.2);
 B(g,DW+.2,.06,.55,BR,DX,fy+DH+.2,D/2+.3,.3,.6);B(g,.3,.25,.1,0xf5f5f5,DX,fy+DH+.45,D/2+.1);B(g,.1,.1,.1,0xfff3b0,DX,fy+DH+.57,D/2+.15)};
 const stepP=x=>{B(g,1.7,.12,.6,rigColors.frameSteel,x,.14,D/2+.5,.5,.6);B(g,1.7,.06,.6,rigColors.charcoal,x,.2,D/2+.5)};
 const extg=(x,z)=>{C(g,.09,.09,.45,RD,x,y0+1.0,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,y0+1.28,z,6,.5);B(g,.04,.05,.04,rigColors.ink,x+.05,y0+1.25,z)};
 const bin=(x,z,c)=>{C(g,.28,.24,.8,c,x,.4,z,14,.3,.7);C(g,.3,.3,.05,0x1f2937,x,.82,z,14,.4)};
 // inside: fire extinguisher by the door (both)
-{const x=DX+(A?1.25:-1.25),z=D/2-T-.1;C(g,.09,.09,.45,RD,x,fy+.55,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,fy+.83,z,6,.5)}
+{const x=DX+1.25,z=D/2-T-.1;C(g,.09,.09,.45,RD,x,fy+.55,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,fy+.83,z,6,.5)}
 door();stepP(DX);
-if(A){ra(-2.2,.2);
+ra(-2.2,.2);
 B(g,3.2,2.25,.06,0x3a3f45,.6,y0+1.17,D/2+.02);for(let k=0;k<14;k++)B(g,3.1,.05,.04,0xa0a6ad,.6,y0+.2+k*.15,D/2+.07,.7,.4);B(g,3.4,.18,.8,BR,.6,y0+2.4,D/2+.45,.3,.6);B(g,3.4,.5,.06,BR,.6,y0+2.55,D/2+.85,.3,.6);[-1.6,1.6].forEach(u=>B(g,.06,.06,.7,rigColors.graphite,.6+u,y0+2.2,D/2+.45));
 B(g,3.2,2.25,.03,0x3a3f45,.6,y0+1.17,D/2-T-.02);   // shutter seen from inside
 extg(-2.55-.3,D/2+.1);bin(-2.4-.2,D/2+.7,0x2563eb);B(g,.45,.35,.2,rigColors.paleGrey,3.9,y0+1.6,D/2+.02);
 B(g,.25,.18,.1,0xfff3b0,-3.4,y0+2.78,D/2+.12);
-workshopKit(g,fy,D,T)}
-else{ra(1.3,-.1);B(g,.5,.5,.5,rigColors.grey,-3.5,y0+H+.35,.1,.5,.5);C(g,.12,.12,.9,rigColors.frameSteel,-3.5,y0+H+.95,.1,12,.7);C(g,.18,.18,.06,rigColors.graphite,-3.5,y0+H+1.45,.1,12,.5);
-// gas cylinder rack beside the door
-const rx=1.0,rz=D/2+.5;B(g,2.2,.12,.7,rigColors.frameSteel,rx,.12,rz,.5,.6);B(g,2.2,.06,.06,rigColors.charcoal,rx,1.0,rz+.33);B(g,2.2,.06,.06,rigColors.charcoal,rx,1.0,rz-.33);[-1.05,1.05].forEach(u=>B(g,.06,1.3,.7,rigColors.charcoal,rx+u,.7,rz));
-for(let k=0;k<6;k++){const c=[rigColors.blue,rigColors.blue,rigColors.red,rigColors.red,rigColors.blue,0x15803d][k];C(g,.11,.11,1.2,c,rx-.85+k*.34,.78,rz-.15+(k%2)*.3,12,.4);C(g,.04,.05,.1,0xb8bcc2,rx-.85+k*.34,1.43,rz-.15+(k%2)*.3,8,.7)}
-bin(2.9,D/2+.7,0x15803d);extg(2.55-.3,D/2+.1);B(g,.6,.5,.2,0x9ca3af,W/2+.05,y0+1.3,0,.5,.5);B(g,.5,.4,.04,rigColors.yellow,W/2+.17,y0+1.3,0);
-[-1.9,-.2].forEach(x=>{B(g,.9,.9,.08,0x1e293b,x,y0+1.45,D/2+.06);B(g,.82,.82,.02,0x7aa7c7,x,y0+1.45,D/2+.1,.8,.2)})}
+workshopKit(g,fy,D,T)
 }
 // Workshop 1 fit-out: workbench (pegboard, tools, vice, lamp, blue-door cabinet, toolbox), bench grinder on a stand, drill press
 function workshopKit(g,fy,D,T){const zb=-D/2+T,sol=(w,h,d,x,y,z)=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({visible:false}));p.position.set(x,y,z);g.add(p);return p};

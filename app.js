@@ -1119,8 +1119,8 @@ const PC=(window.__glbC=window.__glbC||{});PC[file]=PC[file]||window.__loadGLB('
 const b=new THREE.Box3().setFromObject(m),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),s=o.h?o.h/sz.y:o.w/sz.x;m.scale.setScalar(s);m.position.set(-c.x*s,-b.min.y*s,-c.z*s);w.add(m)}).catch(e=>console.warn(file+' not loaded',e));return w}
 
 // src/equipment/workshops.js
-function workshop(id,cx,cz,A){const g=G(id,cx,0,cz),W=9,D=5.0,H=2.8,y0=.3,T=.12,fy=y0+.06,col=A?0xe6d9b8:rigColors.alloy,rib=A?0xd3c49b:0x7a8188,roofc=A?0x8a8f94:0x666c72,BR=0x5a3a22,RD=rigColors.red,WH=0xeceff2,IN=0xf1eee4,
-DX=A?-3.4:3.4,DW=1.1,DH=2.05,WTOP=y0+H+.06;g.rotation.y=Math.PI/2;
+function workshop(id,cx,cz){const g=G(id,cx,0,cz),W=9,D=5.0,H=2.8,y0=.3,T=.12,fy=y0+.06,col=0xe6d9b8,rib=0xd3c49b,roofc=0x8a8f94,BR=0x5a3a22,RD=rigColors.red,WH=0xeceff2,IN=0xf1eee4,
+DX=-3.4,DW=1.1,DH=2.05,WTOP=y0+H+.06;g.rotation.y=Math.PI/2;
 [-3.7,-1.3,1.3,3.7].forEach(x=>B(g,.22,.3,D+.4,0x6b4423,x,.15,0,.1,.9));B(g,W+.1,.12,D+.1,0x3a3f45,0,y0,0,.5,.6);
 // floor finish and walls: outer skin in the container colour, inner lining light so the room reads as a room
 B(g,W-.2,.02,D-.2,0x7d848b,0,fy+.01,0,.2,.8);
@@ -1141,26 +1141,20 @@ const ra=(x,z)=>{B(g,1.2,.6,.9,WH,x,y0+H+.45,z,.4,.5);C(g,.32,.32,.03,rigColors.
 [-2.8,-.6,1.6,3.5].forEach(x=>{B(g,.95,.3,.22,WH,x,y0+2.35,-D/2-.14,.3,.5);B(g,.8,.04,.02,rigColors.grey,x,y0+2.27,-D/2-.26);strut(V3w(x+.5,y0+2.3,-D/2-.12),V3w(x+.5,y0+.5,-D/2-.12),.02,0xb87333,g)});
 // personnel door: dark frame, leaf standing open (hinged on the end side), canopy and lamp
 const door=()=>{[-1,1].forEach(u=>B(g,.07,DH,T+.04,rigColors.charcoal,DX+u*(DW/2+.035),fy+DH/2,D/2-T/2));B(g,DW+.14,.07,T+.04,rigColors.charcoal,DX,fy+DH+.035,D/2-T/2);
-const hx=DX+(A?-1:1)*(DW/2+.02),lf=B(g,.05,DH-.04,DW-.04,A?0xa56a2c:0x5f666d,hx,fy+DH/2,D/2+.05+(DW-.04)/2,.4,.6);B(g,.08,.1,.05,0xd1d5db,hx+(A?.05:-.05),fy+1.0,D/2+DW-.2);
+const hx=DX-(DW/2+.02),lf=B(g,.05,DH-.04,DW-.04,0xa56a2c,hx,fy+DH/2,D/2+.05+(DW-.04)/2,.4,.6);B(g,.08,.1,.05,0xd1d5db,hx+.05,fy+1.0,D/2+DW-.2);
 B(g,DW+.2,.06,.55,BR,DX,fy+DH+.2,D/2+.3,.3,.6);B(g,.3,.25,.1,0xf5f5f5,DX,fy+DH+.45,D/2+.1);B(g,.1,.1,.1,0xfff3b0,DX,fy+DH+.57,D/2+.15)};
 const stepP=x=>{B(g,1.7,.12,.6,rigColors.frameSteel,x,.14,D/2+.5,.5,.6);B(g,1.7,.06,.6,rigColors.charcoal,x,.2,D/2+.5)};
 const extg=(x,z)=>{C(g,.09,.09,.45,RD,x,y0+1.0,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,y0+1.28,z,6,.5);B(g,.04,.05,.04,rigColors.ink,x+.05,y0+1.25,z)};
 const bin=(x,z,c)=>{C(g,.28,.24,.8,c,x,.4,z,14,.3,.7);C(g,.3,.3,.05,0x1f2937,x,.82,z,14,.4)};
 // inside: fire extinguisher by the door (both)
-{const x=DX+(A?1.25:-1.25),z=D/2-T-.1;C(g,.09,.09,.45,RD,x,fy+.55,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,fy+.83,z,6,.5)}
+{const x=DX+1.25,z=D/2-T-.1;C(g,.09,.09,.45,RD,x,fy+.55,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,fy+.83,z,6,.5)}
 door();stepP(DX);
-if(A){ra(-2.2,.2);
+ra(-2.2,.2);
 B(g,3.2,2.25,.06,0x3a3f45,.6,y0+1.17,D/2+.02);for(let k=0;k<14;k++)B(g,3.1,.05,.04,0xa0a6ad,.6,y0+.2+k*.15,D/2+.07,.7,.4);B(g,3.4,.18,.8,BR,.6,y0+2.4,D/2+.45,.3,.6);B(g,3.4,.5,.06,BR,.6,y0+2.55,D/2+.85,.3,.6);[-1.6,1.6].forEach(u=>B(g,.06,.06,.7,rigColors.graphite,.6+u,y0+2.2,D/2+.45));
 B(g,3.2,2.25,.03,0x3a3f45,.6,y0+1.17,D/2-T-.02);   // shutter seen from inside
 extg(-2.55-.3,D/2+.1);bin(-2.4-.2,D/2+.7,0x2563eb);B(g,.45,.35,.2,rigColors.paleGrey,3.9,y0+1.6,D/2+.02);
 B(g,.25,.18,.1,0xfff3b0,-3.4,y0+2.78,D/2+.12);
-workshopKit(g,fy,D,T)}
-else{ra(1.3,-.1);B(g,.5,.5,.5,rigColors.grey,-3.5,y0+H+.35,.1,.5,.5);C(g,.12,.12,.9,rigColors.frameSteel,-3.5,y0+H+.95,.1,12,.7);C(g,.18,.18,.06,rigColors.graphite,-3.5,y0+H+1.45,.1,12,.5);
-// gas cylinder rack beside the door
-const rx=1.0,rz=D/2+.5;B(g,2.2,.12,.7,rigColors.frameSteel,rx,.12,rz,.5,.6);B(g,2.2,.06,.06,rigColors.charcoal,rx,1.0,rz+.33);B(g,2.2,.06,.06,rigColors.charcoal,rx,1.0,rz-.33);[-1.05,1.05].forEach(u=>B(g,.06,1.3,.7,rigColors.charcoal,rx+u,.7,rz));
-for(let k=0;k<6;k++){const c=[rigColors.blue,rigColors.blue,rigColors.red,rigColors.red,rigColors.blue,0x15803d][k];C(g,.11,.11,1.2,c,rx-.85+k*.34,.78,rz-.15+(k%2)*.3,12,.4);C(g,.04,.05,.1,0xb8bcc2,rx-.85+k*.34,1.43,rz-.15+(k%2)*.3,8,.7)}
-bin(2.9,D/2+.7,0x15803d);extg(2.55-.3,D/2+.1);B(g,.6,.5,.2,0x9ca3af,W/2+.05,y0+1.3,0,.5,.5);B(g,.5,.4,.04,rigColors.yellow,W/2+.17,y0+1.3,0);
-[-1.9,-.2].forEach(x=>{B(g,.9,.9,.08,0x1e293b,x,y0+1.45,D/2+.06);B(g,.82,.82,.02,0x7aa7c7,x,y0+1.45,D/2+.1,.8,.2)})}
+workshopKit(g,fy,D,T)
 }
 // Workshop 1 fit-out: workbench (pegboard, tools, vice, lamp, blue-door cabinet, toolbox), bench grinder on a stand, drill press
 function workshopKit(g,fy,D,T){const zb=-D/2+T,sol=(w,h,d,x,y,z)=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({visible:false}));p.position.set(x,y,z);g.add(p);return p};
@@ -1193,6 +1187,211 @@ g=G('wsgrinder',0,0,0,R0);const gx=1.6,gz=zb+.45,SH=.9,GP=0x4e6232;B(g,.6,.04,.5
 loadAsset('grinder.glb',g,{x:gx,y:fy+SH+.05,z:gz,w:.72,ry:0,tint:{siyahvida:GP,base:GP,boyalivida:GP}});
 // drill press (floor standing), facing the room
 g=G('wsdrill',0,0,0,R0);sol(.6,1.6,.6,3.5,fy+.8,zb+.5);loadAsset('drill_press.glb',g,{x:3.5,y:fy,z:zb+.5,h:1.6,ry:0})}
+
+// src/equipment/workshop-cages.js
+// Workshop storage. Coordinates are metres from the middle of the cage pad.
+function buildWorkshopCage(parent,gas,x,z){
+  const g=G(null,x,0,z,parent),oxygen=gas==='oxygen';
+  g.name=gas+' storage';
+  const frame=0x364756,steel=0x97a5ad,trim=oxygen?0xf6c434:0xc8272d;
+  const paint=oxygen?0x171b23:0x821f3c;
+  const radius=oxygen?.115:.151,shoulder=oxygen?1.29:1.02;
+  const deck=.14;
+  // A single reusable label texture identifies each bottle as well as the cage.
+  const card=document.createElement('canvas');
+  card.width=768;card.height=256;
+  const q=card.getContext('2d');
+  q.fillStyle='#162534';q.fillRect(0,0,768,256);
+  q.fillStyle='white';q.fillRect(8,8,752,240);
+  q.fillStyle=oxygen?'#ffcf35':'#c8272d';q.fillRect(8,151,752,97);
+  q.textAlign='center';q.fillStyle='#162534';q.font='900 116px Arial';
+  q.fillText(gas.toUpperCase(),384,122,730);
+  q.fillStyle=oxygen?'#162534':'white';q.font='bold 80px Arial';
+  q.fillText(oxygen?'OXIDIZER':'FLAMMABLE',384,228,720);
+  const labelMap=new THREE.CanvasTexture(card);
+  labelMap.anisotropy=4;
+  const labelMat=new THREE.MeshBasicMaterial({map:labelMap,toneMapped:false});
+  function placard(width,px,py,pz,yaw){
+    const panel=add(g,new THREE.PlaneGeometry(width,width/3),labelMat,px,py,pz);
+    panel.rotation.y=yaw;panel.castShadow=false;
+  }
+  // Repeated wire texture keeps the tall mesh visible without modelling each wire.
+  const tile=document.createElement('canvas');
+  tile.width=tile.height=64;
+  const c=tile.getContext('2d');
+  c.fillStyle='#455969';c.fillRect(0,0,64,3);c.fillRect(0,0,3,64);
+  const wire=new THREE.CanvasTexture(tile);
+  wire.wrapS=wire.wrapT=THREE.RepeatWrapping;
+  wire.anisotropy=4;
+  const mesh=new THREE.MeshBasicMaterial({map:wire,side:THREE.DoubleSide,transparent:true,depthWrite:false});
+  function grille(width,px,pz,yaw){
+    const geo=new THREE.PlaneGeometry(width,1.82),uv=geo.attributes.uv;
+    for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*Math.round(width/.085),uv.getY(k)*21);
+    const panel=add(g,geo,mesh,px,1.07,pz);
+    panel.rotation.y=yaw;panel.castShadow=false;
+  }
+  // Exact 2.20 x 1.40 m envelope, including the roof and its hems.
+  B(g,2.2,deck,1.4,0x939897,0,deck/2,0);
+  B(g,2.2,.065,1.4,steel,0,2.38,0,.5,.45);
+  for(let i=-7;i<=7;i++)B(g,.035,.028,1.38,steel,.14*i,2.423,0,.55,.4);
+  for(const s of [-1,1]){
+    for(const t of [-1,1])B(g,.067,2.22,.067,frame,s*1.015,1.25,t*.60);
+    for(const y of [.175,1.98,2.32]){
+      B(g,2.04,.06,.05,frame,0,y,s*.60);
+      B(g,.05,.06,1.19,frame,1.015*s,y,0);
+    }
+    grille(1.2,1.015*s,0,Math.PI/2);
+    grille(.99,s*.5,.60,0);
+    B(g,.035,1.8,.035,frame,s*.026,1.08,.618);
+    for(const y of [.38,1.72])C(g,.025,.025,.13,steel,s*.98,y,.638,12,.6,.5);
+    B(g,2.08,.30,.03,frame,0,2.15,s*.6);
+    B(g,.03,.30,1.18,frame,s*1.015,2.15,0);
+  }
+  grille(2.03,0,-.6,0);
+  B(g,.19,.065,.03,steel,0,.97,.648,.65,.38);
+  B(g,.067,.08,.037,0xe5af37,.033,.934,.673);
+  B(g,2.06,.05,.04,trim,0,.184,.628);
+  placard(1.17,0,2.15,.62,0);
+  placard(1.12,1.038,2.15,0,Math.PI/2);
+  // Each cylinder is restrained individually to the two horizontal rack rails.
+  const heights=[.34,shoulder*.70];
+  for(const h of heights)B(g,2.01,.075,.065,steel,0,deck+h,-.22-radius-.035,.6,.38);
+  for(const s of [-1,1])B(g,.058,1.12,.065,frame,s*.974,deck+.56,-.22-radius-.035);
+  const lathe=profile=>new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),28);
+  const R=radius,H=shoulder;
+  const bottleGeo=lathe([[0,.012],[R*.76,.012],[R*.94,.037],[R,.075],[R,H],
+    [R*.988,H+.028],[R*.94,H+.061],[R*.84,H+.089],[R*.69,H+.113],
+    [.056,H+.138],[.049,H+.147],[.049,H+.18],[0,H+.18]]);
+  const capGeo=lathe([[.064,0],[.064,.018],[.056,.022],[.056,.143],
+    [.052,.164],[.042,.178],[.026,.188],[0,.192]]);
+  const restraint=new THREE.CylinderGeometry(R+.009,R+.009,.035,24,1,true,-Math.PI/2,Math.PI);
+  const bottleLabel=new THREE.CylinderGeometry(R+.001,R+.001,R*.72,24,1,true,-1.08,2.16);
+  for(const offset of [-.735,-.245,.245,.735]){
+    const p=G(null,offset,deck,-.22,g);
+    p.name=gas+' cylinder';
+    add(p,bottleGeo,paint,0,0,0,.32,.33);
+    C(p,R+.004,R+.004,.051,frame,0,.028,0,24,.55,.4);
+    C(p,.065,.065,.028,steel,0,H+.16,0,24,.66,.34);
+    add(p,capGeo,paint,0,H+.174,0,.4,.34);
+    C(p,.016,.016,.122,0x0e1215,0,H+.269,0,12).rotation.x=Math.PI/2;
+    add(p,bottleLabel,labelMat,0,H-.118,0).castShadow=false;
+    for(const h of heights){
+      add(p,restraint,steel,0,h,0,.6,.42);
+      for(const s of [-1,1])B(p,.015,.035,R+.012,steel,s*(R+.009),h,-R/2,.6,.42);
+    }
+  }
+  return g;
+}
+
+// src/equipment/workshop-shade.js
+// The bench centre is the local origin. +X faces the yard, +Z faces Workshop 1.
+function buildWorkshopShade(){
+ const [cx,az]=siteLayout.workshopA,cz=az-9.5;
+ const g=G('workshopb',cx,.2,cz),V=(...a)=>new THREE.Vector3(...a);
+ const blue=0x204b70,steel=0x657586,dark=0x29343f,zinc=0xb2bec5,amber=0xffbd27;
+ const box=(w,h,d,c,x,y,z)=>B(g,w,h,d,c,x,y,z,.48,.49);
+ const beam=(a,b,width,height,c)=>{
+  const delta=b.clone().sub(a),m=a.clone().lerp(b,.5);
+  const o=box(width,height,delta.length(),c,m.x,m.y,m.z);
+  o.quaternion.setFromUnitVectors(V(0,0,1),delta.normalize());
+ };
+ function panel(label,w,h,x,y,z,yaw,color='#153550',floor=false){
+  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=Math.round(768*h/w);
+  const ctx=canvas.getContext('2d');ctx.fillStyle=color;ctx.fillRect(0,0,768,canvas.height);
+  ctx.fillStyle='#ffffff';ctx.font='bold '+Math.floor(canvas.height*.6)+'px Arial';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,384,canvas.height*.52,722);
+  const tex=new THREE.CanvasTexture(canvas);tex.anisotropy=8;
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+  o.position.set(x,y,z);o.rotation.order='YXZ';o.rotation.y=yaw;if(floor)o.rotation.x=-Math.PI/2;
+  o.userData.nocol=true;g.add(o);
+ }
+ // Low edge at the back, high fascia toward the yard. The flashing meets the end wall.
+ const pitch=.065,roofY=x=>3.17+x*pitch;
+ box(5,.09,8,0xb3afa5,0,-.005,1);
+ for(const z of [-2.84,1.52,4.83]){
+  for(const s of [-1,1]){
+   const x=s*2.34,h=roofY(x)-.18;
+   box(.34,.055,.34,dark,x,.066,z);
+   box(.135,h,.135,blue,x,h/2,z);
+   for(const i of [-.12,.12])for(const j of [-.12,.12])C(g,.022,.022,.035,zinc,x+i,.106,z+j,8);
+   beam(V(x,h-.63,z),V(x-s*.6,h-s*.04,z),.085,.095,blue);
+  }
+  box(5.15,.17,.11,blue,0,3.06,z).rotation.z=Math.atan(pitch);
+ }
+ for(let i=-2;i<=2;i++)box(.08,.09,8.12,steel,i*1.2,roofY(i*1.2),.95);
+ box(5.38,.045,8.22,0x8199ad,0,3.235,.91).rotation.z=Math.atan(pitch);
+ for(let i=0;i<36;i++)box(5.38,.035,.043,zinc,0,3.27,-3.14+i*.23).rotation.z=Math.atan(pitch);
+ for(const s of [-1,1])box(.08,.17,8.24,blue,s*2.67,roofY(s*2.67),.91);
+ box(5.32,.16,.1,steel,0,3.2,4.975).rotation.z=Math.atan(pitch);
+ box(.09,.43,3.65,blue,2.53,2.94,.45);
+ panel('WELDING  /  GAS CUTTING',3.54,.36,2.58,2.94,.45,Math.PI/2);
+ // Steel bench, 2.4 x 1.2 m including the removable cutting grate.
+ const table=G(null,0,.04,0,g);table.name='Welding and cutting table';
+ const tb=(w,h,d,c,x,y,z)=>B(table,w,h,d,c,x,y,z,.58,.44);
+ for(const s of [-1,1]){
+  for(const t of [-1,1]){
+   tb(.08,.88,.08,dark,s*1.12,.44,t*.52);
+   tb(.15,.025,.15,steel,s*1.12,.014,t*.52);
+  }
+  tb(2.4,.11,.06,steel,0,.81,s*.57);
+  tb(.06,.11,1.08,steel,s*1.17,.81,0);
+  tb(.06,.06,1.06,blue,s*1.12,.22,0);
+ }
+ tb(2.26,.07,.06,blue,0,.22,-.52);
+ tb(1.46,.06,1.2,0x737e85,-.47,.89,0);
+ for(let i=0;i<12;i++)tb(.022,.09,1.08,steel,.295+i*.077,.875,0);
+ tb(.86,.04,1.02,dark,.72,.66,0);
+ tb(.66,.035,.38,0x424b52,-.17,.94,.14);
+ tb(.6,.16,.025,0x596773,-.17,1.035,.15);
+ // Vice with steel jaws and tommy bar.
+ tb(.33,.09,.22,blue,-.93,.965,.34);
+ for(const x of [-1.04,-.85]){tb(.09,.18,.19,blue,x,1.06,.34);tb(.09,.04,.2,zinc,x,1.16,.34)}
+ strut(V(-1.18,1.04,.34),V(-.75,1.04,.34),.024,zinc,table);
+ strut(V(-.76,.936,.34),V(-.76,1.16,.34),.013,zinc,table);
+ // Idle torch with paired tubes and angled tip, no connected gas supply.
+ const rod=(a,b,r,c)=>strut(V(...a),V(...b),r,c,table);
+ rod([-.78,.96,-.35],[-.46,.96,-.35],.042,dark);
+ for(const dz of [-.022,.022])rod([-.47,.96,-.35+dz],[.15,.96,-.35+dz],.014,0xc7954d);
+ rod([.14,.96,-.35],[.24,.98,-.29],.032,0xb77847);
+ rod([-.35,.98,-.35],[-.6,1.03,-.35],.012,zinc);
+ for(const s of [-1,1])C(table,.025,.025,.04,s<0?0xb92b1f:0x16845e,-.47,1,-.35+s*.035,12);
+ // Welding power source, face vents, dial and stowed electrode lead.
+ box(.62,.46,.46,0xce4625,-1.72,.33,.72);
+ box(.025,.4,.42,dark,-1.4,.33,.72);
+ box(.27,.045,.065,dark,-1.72,.583,.72);
+ for(let i=0;i<5;i++)box(.03,.014,.2,zinc,-1.38,.22+i*.043,.8);
+ C(g,.052,.052,.043,zinc,-1.365,.4,.59,20).rotation.z=Math.PI/2;
+ const cable=new THREE.CatmullRomCurve3([V(-1.37,.21,.6),V(-1.29,.095,.8),V(-.98,.12,.93),V(-.69,.59,.82),V(-.53,.965,.55)]);
+ add(g,new THREE.TubeGeometry(cable,24,.018,8,false),0x191d20,0,0,0);
+ strut(V(-.53,.969,.55),V(-.21,.969,.55),.032,dark,g);
+ // Fixed spark screen on the storage side.
+ box(4.32,2.28,.06,0x465762,0,1.18,-1.88);
+ for(const x of [-2.16,0,2.16])box(.065,2.32,.08,dark,x,1.2,-1.88);
+ box(4.4,.065,.08,amber,0,2.35,-1.88);
+ // Nearest corners determine the two true horizontal clearance dimensions.
+ const gap=5,reach=6,inner=gap/2,front=-.6-Math.sqrt(reach**2-(inner-1.2)**2);
+ const center=front-.7;
+ buildWorkshopCage(g,'oxygen',-inner-1.1,center);
+ buildWorkshopCage(g,'acetylene',inner+1.1,center);
+ const divider=box(.16,2.5,2.3,0xaaa69c,0,1.25,center);divider.name='Storage divider';
+ box(.2,.06,2.34,steel,0,2.51,center);
+ function measure(x1,z1,x2,z2){
+  const len=Math.hypot(x2-x1,z2-z1),yaw=Math.atan2(z1-z2,x2-x1);
+  const m=G(null,(x1+x2)/2,.062,(z1+z2)/2,g);m.rotation.y=yaw;m.userData.nocol=true;
+  m.name='Clearance '+len.toFixed(1)+' m';m.userData.metres=len;
+  const ink=new THREE.MeshBasicMaterial({color:amber});
+  B(m,len-.32,.009,.056,ink,0,0,0);
+  for(const s of [-1,1]){
+   const arrow=C(m,0,.16,.34,ink,s*(len/2-.17),0,0,12);
+   arrow.rotation.z=-s*Math.PI/2;arrow.scale.z=1;arrow.scale.x=.04;
+  }
+  panel(len.toFixed(0)+' m',1.02,.46,m.position.x,.077,m.position.z,Math.PI/2,'#172c40',true);
+ }
+ for(const s of [-1,1])measure(s*1.2,-.6,s*inner,front);
+ const dz=front+1.05;
+ measure(-inner,dz,inner,dz);
+ for(const s of [-1,1]){const line=box(.032,.008,1.14,amber,s*inner,.059,front+.57);line.userData.nocol=true}
+}
 
 // src/equipment/escape-slide.js
 let slideChain;
@@ -1608,6 +1807,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
    else{parts.push(B(s,bw+.04,bh+.04,.025,BLK,0,0,0,.2,.6),plane(s,bw,bh,tex,0,0,.016,0),plane(s,bw,bh,tex,0,0,-.016,Math.PI));[-1,1].forEach(u=>parts.push(B(s,.04,.1,.05,STE,u*(bw/2-.1),bh/2+.05,0,.6,.4)))}};
   build();return P};
  // boards.json can override the default picture slots below.
+ place("workshop_placeholder_1","Workshop 1 safety board","stand",siteLayout.workshopA[0]+3.45,0,siteLayout.workshopA[1]-3.0,Math.PI/2,.45,1.4,["img/boards/workshop_placeholder_1/slot1.png", "img/boards/workshop_placeholder_1/slot2.png", "img/boards/workshop_placeholder_1/slot3.png"],true);
  place("bop_placeholder_1","BOP safety board","stand",-6.65,0,9.1,0,.45,1.4,["img/boards/bop_placeholder_1/slot1.png","img/boards/bop_placeholder_1/slot2.png","img/boards/bop_placeholder_1/slot3.png"],true);
  place("vfd_placeholder_1","VFD room safety board","stand",siteLayout.vfd[0]+1.35,0,siteLayout.vfd[1]+3.05,0,.45,1.4,["img/boards/vfd_placeholder_1/slot1.png","img/boards/vfd_placeholder_1/slot2.png","img/boards/vfd_placeholder_1/slot3.png"],true);
  place("generator_room_placeholder_1","Generator room safety board","stand",siteLayout.powerhouse[0]+.3,0,-18.45,0,.45,1.4,["img/boards/generator_room_placeholder_1/slot1.png","img/boards/generator_room_placeholder_1/slot2.png","img/boards/generator_room_placeholder_1/slot3.png","img/boards/generator_room_placeholder_1/slot4.png"],true);
@@ -1648,8 +1848,8 @@ const sx=mx,sz=z0+1.2;C(g,.05,.05,2.6,rigColors.grey,sx,1.3,sz,8,.5);B(g,.6,.3,.
 // Preserve scene insertion order for picking and walk collision.
 escapeSlide();
 window.__slipsLater&&window.__slipsLater();
-workshop('workshopa',...siteLayout.workshopA,true);
-workshop('workshopb',...siteLayout.workshopB,false);
+workshop('workshopa',...siteLayout.workshopA);
+buildWorkshopShade();
 entrance();
 musterArea(...siteLayout.muster);
 chemStore(...siteLayout.chemicalStore);
