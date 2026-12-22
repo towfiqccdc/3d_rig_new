@@ -34,3 +34,5 @@ findings, open issues, next step. Pass that note on, not the full history.
 
 Stop after 2 failed reviews of the same item and ask me.
 Ask me before deleting files or making big layout changes.
+
+After completing and verifying requested project changes, publish them to towfiqccdc/3d_rig_new on main without asking again unless the user says otherwise. Preserve unrelated work and never force-push.
