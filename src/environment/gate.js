@@ -1,6 +1,6 @@
 // ===================== STANDARD WELL SITE GATE + "FIVE SIGNS AND ONE MAP" (after the Standardized Drilling Site Demonstration Atlas, pp. 05-08) =====================
 // Gate: two 0.7 m lattice columns (3.5 m with the base) on yellow/black hazard bases, 6.0 m clear opening (min 4.5 m), red/white boom barrier with STOP sign, sign boards on both faces.
-// Beside the road, in order from outside to inside: entry registration desk, the six boards (stainless frames, 1.0 m x 1.5 m panels, 2.0 m overall), emergency assembly point sign, hand-crank alarm.
+// Beside the road, in order from outside to inside: entry registration desk, the five boards (stainless frames, 1.0 m x 1.5 m panels, 2.0 m overall), emergency assembly point sign, hand-crank alarm.
 var GATE={arm:null,p:0,open:0,go:0,leaf:null,gw:7.5};
 function gate(){const g=G('gate',0,0,0),GZ=61.5,GX=-41,SP=3.35,Y=.2,K=rigColors.graphite,STE=0xb9c1c9,RDc=rigColors.red,WHc=0xf1f5f9,YE=rigColors.yellow,V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext&&c.getContext('2d');if(!q)return null;fn(q,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t};
@@ -37,7 +37,7 @@ const X0=-46.6,entryBoards=G('fivesigns',0,0,0,g);{const z=52.7,dk=new THREE.Mes
  B(entryBoards,.5,.7,1.1,dk,X0,Y+.4,z);B(entryBoards,.56,.04,1.16,0xe2e6ea,X0,Y+.77,z,.3,.6);
  pl(entryBoards,.9,.55,mk(512,320,(q,w,h)=>{q.fillStyle='#f4f6f8';q.fillRect(0,0,w,h);logo(q,w/2,100,70);q.fillStyle='#b3121c';q.font='bold 54px Arial';q.textAlign='center';q.fillText('CCDC',w/2,225);q.font='bold 30px Arial';q.fillText('Entry Registration Desk',w/2,282)}),X0+.255,Y+.42,z,Math.PI/2);
  C(entryBoards,.015,.015,2.3,rigColors.pipeGrey,X0,Y+1.15+.4,z,6,.5);const um=new THREE.Mesh(new THREE.ConeGeometry(1.0,.3,12,1,true),new THREE.MeshLambertMaterial({map:mk(256,64,(q,w,h)=>{for(let i=0;i<12;i++){q.fillStyle=i%2?'#ffffff':'#16a34a';q.fillRect(i*w/12,0,w/12+1,h)}}),side:2}));um.position.set(X0,Y+2.55,z);um.raycast=()=>{};entryBoards.add(um)}
-// ---------- Five Signs and One Map: six boards in a line, facing the road ----------
+// ---------- Five entrance boards in a line, facing the road ----------
 const T=(q,t,x,y,s,col,al)=>{q.fillStyle=col||'#111';q.font=s+'px Arial';q.textAlign=al||'left';q.fillText(t,x,y)};
 const boards=[
 ['Construction Notice',(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);head(q,w);T(q,'Construction Notice',w/2,w*.26,w*.06,'#c1121f','center');q.font=w*.03+'px Arial';q.fillStyle='#111';q.textAlign='left';let y=w*.34;
@@ -62,15 +62,12 @@ const boards=[
 ['Anti-Violation Prohibitions',(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);head(q,w);T(q,'Anti-Violation Prohibitions',w/2,w*.25,w*.05,'#c1121f','center');q.fillStyle='#111';q.textAlign='left';q.font=w*.029+'px Arial';let y=w*.31;
  ['1. Never work without a valid permit for hot work, confined space, work at height or lifting.','2. Never operate with safety devices bypassed or switched off.','3. Never carry out hazardous work without gas detection and a safe escape route.','4. Never work at height without fall protection tied off.','5. Never enter the exclusion zone or stand under a load.','6. Never drive off the marked roads or ignore the site speed limit.','7. Never use a phone, smoke or bring ignition sources onto the pad.','8. Never start work after drinking or when too tired.'].forEach(t=>{y=wrap(q,t,w*.06,y,w*.88,w*.04)+4});
  y+=w*.02;q.fillStyle='#b3121c';q.font='bold '+w*.034+'px Arial';q.fillText('Life-Saving Clauses',w*.06,y);y+=w*.045;q.fillStyle='#111';q.font=w*.028+'px Arial';
- ['Wear the required PPE. Know the wind direction and the muster point. Stop work when you are not sure. Anyone who breaks these rules is removed from the site.'].forEach(t=>{y=wrap(q,t,w*.06,y,w*.88,w*.04)})}],
-['Well Site Personnel Assembly Card',(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);head(q,w);T(q,'Well Site Personnel Assembly Card',w/2,w*.245,w*.046,'#c1121f','center');
- const rows=[['Team Personnel','#d4141f',13],['External Personnel','#1d3a8a',13],['Temporary Worker','#ea580c',13],['Visitor','#0f766e',13]];let y=w*.3;
- rows.forEach(r=>{q.fillStyle='#d9dde2';q.fillRect(w*.04,y,w*.92,w*.2);q.fillStyle=r[1];q.font='bold '+w*.03+'px Arial';q.textAlign='left';q.fillText(r[0],w*.05,y+w*.035);for(let i=0;i<r[2];i++){const cx=w*.05+i*(w*.9/13),cw=w*.9/13-3;q.fillStyle='#fff';q.fillRect(cx,y+w*.05,cw,w*.1);q.fillStyle=r[1];q.fillRect(cx,y+w*.12,cw,w*.03);q.fillStyle='#111';q.font=w*.022+'px Arial';q.textAlign='center';q.fillText(String(i+1),cx+cw/2,y+w*.185)}y+=w*.235});
- q.fillStyle='#111';q.textAlign='left';q.font=w*.028+'px Arial';y+=w*.02;['Put your Safety Assembly Card on the board when you enter the well site.','Turn it to the back (Left Site) when you leave.','Red card: team personnel. Blue card: external personnel.','At the muster point the headcount is checked against this board.'].forEach(t=>{y=wrap(q,t,w*.05,y,w*.9,w*.04)+3})}]];
+ ['Wear the required PPE. Know the wind direction and the muster point. Stop work when you are not sure. Anyone who breaks these rules is removed from the site.'].forEach(t=>{y=wrap(q,t,w*.06,y,w*.88,w*.04)})}]
+];
 // Pictures cut from the atlas (folder img/). IMGS (img/images.js, base64) lets it work from file://; otherwise the png files are loaded by path.
 const bookTex=(name,w,h,fit)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const q=cv.getContext('2d');q.fillStyle='#e9e9e7';q.fillRect(0,0,w,h);const t=new THREE.CanvasTexture(cv);t.anisotropy=8;
  const im=new Image();im.onload=()=>{const sc=fit==='w'?w/im.width:Math.min(w/im.width,h/im.height),iw=im.width*sc,ih=im.height*sc;q.fillStyle='#fff';q.fillRect(0,0,w,h);q.drawImage(im,(w-iw)/2,(h-ih)/2,iw,ih);t.needsUpdate=true};
- im.onerror=()=>{if(/^board[1-6]$/.test(name)){boards[+name.slice(-1)-1][1](q,w,h);t.needsUpdate=true;return}q.fillStyle='#f1f1ef';q.fillRect(0,0,w,h);q.strokeStyle='#c1121f';q.lineWidth=8;q.strokeRect(12,12,w-24,h-24);q.fillStyle='#c1121f';q.textAlign='center';q.font='bold '+w*.06+'px Arial';q.fillText('MUSTER POINT',w/2,h*.45);q.fillStyle='#333';q.font=w*.045+'px Arial';q.fillText('Report for headcount',w/2,h*.53);t.needsUpdate=true};
+ im.onerror=()=>{if(/^board[1-5]$/.test(name)){boards[+name.slice(-1)-1][1](q,w,h);t.needsUpdate=true;return}q.fillStyle='#f1f1ef';q.fillRect(0,0,w,h);q.strokeStyle='#c1121f';q.lineWidth=8;q.strokeRect(12,12,w-24,h-24);q.fillStyle='#c1121f';q.textAlign='center';q.font='bold '+w*.06+'px Arial';q.fillText('MUSTER POINT',w/2,h*.45);q.fillStyle='#333';q.font=w*.045+'px Arial';q.fillText('Report for headcount',w/2,h*.53);t.needsUpdate=true};
  if(!sitePhotos)im.onerror();else im.src='img/'+name+'.png';return t};
 boards.forEach((b,k)=>{const z=50.7-k*1.4,gp=new THREE.Group();gp.position.set(X0,0,z);entryBoards.add(gp);
  const tex=bookTex('board'+(k+1),768,1152);gp.userData.sign={title:'Safety board '+(k+1),sub:'Safety board '+(k+1)+' (img/board'+(k+1)+'.png)',tex};B(gp,.04,1.54,1.04,0x8d959c,0,Y+1.25,0,.35,.75).castShadow=true;pl(gp,1.0,1.5,tex,.025,Y+1.25,0,Math.PI/2);

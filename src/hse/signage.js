@@ -54,7 +54,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
   const sg={title,sub,tex:null,id};s.userData.sign=sg;
   const P={id,slots,set:o=>{const k=Object.keys(o||{}).filter(k=>/^slot\d+$/.test(k)).sort((a,b)=>a.slice(4)-b.slice(4));if(k.length){P.slots=k.map(q=>o[q]||'');build()}}};PLACES[id]=P;
   const build=()=>{const sl=P.slots,rs=sl.map(pt=>pt?getImg(pt,build):null);
-   const CH=640,gp=22,ws=rs.map(r=>r&&r.ok?r.img.width/r.img.height:1);
+   const CH=640,gp=type==='post'?0:22,ws=type==='post'?sl.map(()=>.845):rs.map(r=>r&&r.ok?r.img.width/r.img.height:1);
    const cw=ws.map(a=>Math.round(a*CH)),CW=cw.reduce((a,b)=>a+b,0)+gp*(sl.length+1),CHt=CH+2*gp;
    const cv=document.createElement('canvas');cv.width=Math.min(CW,4096);cv.height=Math.round(CHt*cv.width/CW);const q=cv.getContext('2d');q.scale(cv.width/CW,cv.height/CHt);q.imageSmoothingQuality='high';q.fillStyle='#111';q.fillRect(0,0,CW,CHt);
    let xx=gp;const fit=(t,sz,wd,bold)=>{while(sz>10){q.font=(bold?'bold ':'')+sz+'px Arial';if(q.measureText(t).width<=wd)break;sz-=2}};
@@ -73,7 +73,13 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
      if (part.geometry && !sharedPrimitives.has(part.geometry)) part.geometry.dispose();
    }
    parts=[];
-   if(type==='stand'){const cy=1.1-bh/2;
+   if(type==='post'){
+     // 500 x 300 mm panel above a metre-high single post.
+     parts.push(C(s,.15,.15,.025,STE,0,.0125,0,32,.65,.35),
+       C(s,.017,.017,1,STE,0,.5,0,20,.65,.35),
+       B(s,maxW,h,.022,STE,0,1+h/2,0,.4,.55),
+       plane(s,maxW-.01,h-.01,tex,0,1+h/2,.012,0));
+   }else if(type==='stand'){const cy=1.1-bh/2;
     [-1,1].forEach(u=>{const lx=u*(bw/2-.03);parts.push(C(s,.022,.022,1.1,STE,lx,.55,0,8,.7,.35),B(s,.05,.04,.62,STE,lx,.02,.1,.6,.4),strut(new THREE.Vector3(lx,.9,0),new THREE.Vector3(lx,.03,-.32),.014,STE,s))});
     parts.push(B(s,bw+.06,bh+.06,.03,BLK,0,cy,0,.2,.6),plane(s,bw,bh,tex,0,cy,.02,0),plane(s,bw,bh,tex,0,cy,-.02,Math.PI))}
    else{parts.push(B(s,bw+.04,bh+.04,.025,BLK,0,0,0,.2,.6),plane(s,bw,bh,tex,0,0,.016,0),plane(s,bw,bh,tex,0,0,-.016,Math.PI));[-1,1].forEach(u=>parts.push(B(s,.04,.1,.05,STE,u*(bw/2-.1),bh/2+.05,0,.6,.4)))}};
@@ -84,12 +90,11 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
  place("choke_manifold_placeholder_1","Choke manifold","stand",10.8,0,7.6+tankShiftZ,0,0.45,1.26,["img/boards/choke_manifold_placeholder_1/slot1.png", "img/boards/choke_manifold_placeholder_1/slot2.png", "img/boards/choke_manifold_placeholder_1/slot3.png", "img/boards/choke_manifold_placeholder_1/slot4.png"]);
  place("crane_area_placeholder_1","Crane / lifting area","stand",-14.7,0,31.2,0,0.45,1.26,["img/boards/crane_area_placeholder_1/slot1.png", "img/boards/crane_area_placeholder_1/slot2.png", "img/boards/crane_area_placeholder_1/slot3.png", "img/boards/crane_area_placeholder_1/slot4.png"]);
  place("mud_pit_placeholder_1","Mud pit, first aid and eye wash","stand",19.2,0,11.4+tankShiftZ,0,0.45,1.26,["img/boards/mud_pit_placeholder_1/slot1.png", "img/boards/mud_pit_placeholder_1/slot2.png", "img/boards/mud_pit_placeholder_1/slot3.png", "img/boards/mud_pit_placeholder_1/slot4.png"]);
- place("rig_floor_placeholder_1","Rig floor board 1 (back rail)","hung",-6,FH+.55,-9.36,0,0.5,1.4,["img/boards/rig_floor_placeholder_1/slot1.png", "img/boards/rig_floor_placeholder_1/slot2.png", "img/boards/rig_floor_placeholder_1/slot3.png", "img/boards/rig_floor_placeholder_1/slot4.png"]);
- place("rig_floor_placeholder_2","Rig floor board 2 (left rail)","hung",-8.86,FH+.55,-7,Math.PI/2,0.5,1.4,["img/boards/rig_floor_placeholder_2/slot1.png", "img/boards/rig_floor_placeholder_2/slot2.png", "img/boards/rig_floor_placeholder_2/slot3.png", "img/boards/rig_floor_placeholder_2/slot4.png"]);
- place("rig_floor_placeholder_3","Rig floor board 3 (right rail)","hung",8.86,FH+.55,4.5,-Math.PI/2,0.5,1.4,["img/boards/rig_floor_placeholder_3/slot1.png", "img/boards/rig_floor_placeholder_3/slot2.png", "img/boards/rig_floor_placeholder_3/slot3.png", "img/boards/rig_floor_placeholder_3/slot4.png"]);
- place("rig_floor_placeholder_4","Rig floor board 4 (right of the V-door)","hung",3.8,FH+.55,9.36,Math.PI,0.5,3.3,["img/boards/rig_floor_placeholder_4/slot1.png", "img/boards/rig_floor_placeholder_4/slot2.png", "img/boards/rig_floor_placeholder_4/slot3.png"]);
+ place("rig_floor_placeholder_4","Rig floor board 4 (V-door rail)","hung",-5.35,FH+.55,9.36,Math.PI,0.5,3.3,["img/boards/rig_floor_placeholder_4/slot1.png", "img/boards/rig_floor_placeholder_4/slot2.png", "img/boards/rig_floor_placeholder_4/slot3.png"]);
  place("shaker_deck_placeholder_2","Mud tank notice board","hung",22.1,2.64+.62,-3.5+tankShiftZ,-Math.PI/2,0.62,1.8,["img/boards/shaker_deck_placeholder_2/slot1.png", "img/boards/shaker_deck_placeholder_2/slot2.png", "img/boards/shaker_deck_placeholder_2/slot3.png"]);
  place("mud_tank_placeholder_1","Mud tank board (beside the hopper)","hung",17.99,3.24,-25.1+tankShiftZ,Math.PI/2,0.5,2.0,["img/boards/mud_tank_placeholder_1/slot1.png", "img/boards/mud_tank_placeholder_1/slot2.png", "img/boards/mud_tank_placeholder_1/slot3.png"]);
+ // Left of the discharge unit when approaching from the marker.
+ place("static_discharge_placeholder_1","Explosion warning and static discharge","post",9.3,0,19.4,0,.3,.5,["img/boards/static_discharge_placeholder_1/slot1.png","img/boards/static_discharge_placeholder_1/slot2.png"]);
  try{(window.localBoards?Promise.resolve(window.localBoards):fetch('boards.json').then(r=>r.ok?r.json():null)).then(j=>{if(j){window.BCFG=j;Object.keys(j).forEach(k=>{if(PLACES[k])PLACES[k].set(j[k])});(window.BCFGH||[]).forEach(f=>f(j))}}).catch(()=>{})}catch(_){}
  // --- yellow floor lines around the pump and choke manifold areas, with yellow/black collision bollards at the corners ---
  const yl=new THREE.MeshBasicMaterial({color:0xf2c200,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});

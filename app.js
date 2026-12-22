@@ -1377,7 +1377,7 @@ gate();fence();signage()}
 // src/environment/gate.js
 // ===================== STANDARD WELL SITE GATE + "FIVE SIGNS AND ONE MAP" (after the Standardized Drilling Site Demonstration Atlas, pp. 05-08) =====================
 // Gate: two 0.7 m lattice columns (3.5 m with the base) on yellow/black hazard bases, 6.0 m clear opening (min 4.5 m), red/white boom barrier with STOP sign, sign boards on both faces.
-// Beside the road, in order from outside to inside: entry registration desk, the six boards (stainless frames, 1.0 m x 1.5 m panels, 2.0 m overall), emergency assembly point sign, hand-crank alarm.
+// Beside the road, in order from outside to inside: entry registration desk, the five boards (stainless frames, 1.0 m x 1.5 m panels, 2.0 m overall), emergency assembly point sign, hand-crank alarm.
 var GATE={arm:null,p:0,open:0,go:0,leaf:null,gw:7.5};
 function gate(){const g=G('gate',0,0,0),GZ=61.5,GX=-41,SP=3.35,Y=.2,K=rigColors.graphite,STE=0xb9c1c9,RDc=rigColors.red,WHc=0xf1f5f9,YE=rigColors.yellow,V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext&&c.getContext('2d');if(!q)return null;fn(q,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t};
@@ -1414,7 +1414,7 @@ const X0=-46.6,entryBoards=G('fivesigns',0,0,0,g);{const z=52.7,dk=new THREE.Mes
  B(entryBoards,.5,.7,1.1,dk,X0,Y+.4,z);B(entryBoards,.56,.04,1.16,0xe2e6ea,X0,Y+.77,z,.3,.6);
  pl(entryBoards,.9,.55,mk(512,320,(q,w,h)=>{q.fillStyle='#f4f6f8';q.fillRect(0,0,w,h);logo(q,w/2,100,70);q.fillStyle='#b3121c';q.font='bold 54px Arial';q.textAlign='center';q.fillText('CCDC',w/2,225);q.font='bold 30px Arial';q.fillText('Entry Registration Desk',w/2,282)}),X0+.255,Y+.42,z,Math.PI/2);
  C(entryBoards,.015,.015,2.3,rigColors.pipeGrey,X0,Y+1.15+.4,z,6,.5);const um=new THREE.Mesh(new THREE.ConeGeometry(1.0,.3,12,1,true),new THREE.MeshLambertMaterial({map:mk(256,64,(q,w,h)=>{for(let i=0;i<12;i++){q.fillStyle=i%2?'#ffffff':'#16a34a';q.fillRect(i*w/12,0,w/12+1,h)}}),side:2}));um.position.set(X0,Y+2.55,z);um.raycast=()=>{};entryBoards.add(um)}
-// ---------- Five Signs and One Map: six boards in a line, facing the road ----------
+// ---------- Five entrance boards in a line, facing the road ----------
 const T=(q,t,x,y,s,col,al)=>{q.fillStyle=col||'#111';q.font=s+'px Arial';q.textAlign=al||'left';q.fillText(t,x,y)};
 const boards=[
 ['Construction Notice',(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);head(q,w);T(q,'Construction Notice',w/2,w*.26,w*.06,'#c1121f','center');q.font=w*.03+'px Arial';q.fillStyle='#111';q.textAlign='left';let y=w*.34;
@@ -1439,15 +1439,12 @@ const boards=[
 ['Anti-Violation Prohibitions',(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);head(q,w);T(q,'Anti-Violation Prohibitions',w/2,w*.25,w*.05,'#c1121f','center');q.fillStyle='#111';q.textAlign='left';q.font=w*.029+'px Arial';let y=w*.31;
  ['1. Never work without a valid permit for hot work, confined space, work at height or lifting.','2. Never operate with safety devices bypassed or switched off.','3. Never carry out hazardous work without gas detection and a safe escape route.','4. Never work at height without fall protection tied off.','5. Never enter the exclusion zone or stand under a load.','6. Never drive off the marked roads or ignore the site speed limit.','7. Never use a phone, smoke or bring ignition sources onto the pad.','8. Never start work after drinking or when too tired.'].forEach(t=>{y=wrap(q,t,w*.06,y,w*.88,w*.04)+4});
  y+=w*.02;q.fillStyle='#b3121c';q.font='bold '+w*.034+'px Arial';q.fillText('Life-Saving Clauses',w*.06,y);y+=w*.045;q.fillStyle='#111';q.font=w*.028+'px Arial';
- ['Wear the required PPE. Know the wind direction and the muster point. Stop work when you are not sure. Anyone who breaks these rules is removed from the site.'].forEach(t=>{y=wrap(q,t,w*.06,y,w*.88,w*.04)})}],
-['Well Site Personnel Assembly Card',(q,w,h)=>{q.fillStyle='#fff';q.fillRect(0,0,w,h);head(q,w);T(q,'Well Site Personnel Assembly Card',w/2,w*.245,w*.046,'#c1121f','center');
- const rows=[['Team Personnel','#d4141f',13],['External Personnel','#1d3a8a',13],['Temporary Worker','#ea580c',13],['Visitor','#0f766e',13]];let y=w*.3;
- rows.forEach(r=>{q.fillStyle='#d9dde2';q.fillRect(w*.04,y,w*.92,w*.2);q.fillStyle=r[1];q.font='bold '+w*.03+'px Arial';q.textAlign='left';q.fillText(r[0],w*.05,y+w*.035);for(let i=0;i<r[2];i++){const cx=w*.05+i*(w*.9/13),cw=w*.9/13-3;q.fillStyle='#fff';q.fillRect(cx,y+w*.05,cw,w*.1);q.fillStyle=r[1];q.fillRect(cx,y+w*.12,cw,w*.03);q.fillStyle='#111';q.font=w*.022+'px Arial';q.textAlign='center';q.fillText(String(i+1),cx+cw/2,y+w*.185)}y+=w*.235});
- q.fillStyle='#111';q.textAlign='left';q.font=w*.028+'px Arial';y+=w*.02;['Put your Safety Assembly Card on the board when you enter the well site.','Turn it to the back (Left Site) when you leave.','Red card: team personnel. Blue card: external personnel.','At the muster point the headcount is checked against this board.'].forEach(t=>{y=wrap(q,t,w*.05,y,w*.9,w*.04)+3})}]];
+ ['Wear the required PPE. Know the wind direction and the muster point. Stop work when you are not sure. Anyone who breaks these rules is removed from the site.'].forEach(t=>{y=wrap(q,t,w*.06,y,w*.88,w*.04)})}]
+];
 // Pictures cut from the atlas (folder img/). IMGS (img/images.js, base64) lets it work from file://; otherwise the png files are loaded by path.
 const bookTex=(name,w,h,fit)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const q=cv.getContext('2d');q.fillStyle='#e9e9e7';q.fillRect(0,0,w,h);const t=new THREE.CanvasTexture(cv);t.anisotropy=8;
  const im=new Image();im.onload=()=>{const sc=fit==='w'?w/im.width:Math.min(w/im.width,h/im.height),iw=im.width*sc,ih=im.height*sc;q.fillStyle='#fff';q.fillRect(0,0,w,h);q.drawImage(im,(w-iw)/2,(h-ih)/2,iw,ih);t.needsUpdate=true};
- im.onerror=()=>{if(/^board[1-6]$/.test(name)){boards[+name.slice(-1)-1][1](q,w,h);t.needsUpdate=true;return}q.fillStyle='#f1f1ef';q.fillRect(0,0,w,h);q.strokeStyle='#c1121f';q.lineWidth=8;q.strokeRect(12,12,w-24,h-24);q.fillStyle='#c1121f';q.textAlign='center';q.font='bold '+w*.06+'px Arial';q.fillText('MUSTER POINT',w/2,h*.45);q.fillStyle='#333';q.font=w*.045+'px Arial';q.fillText('Report for headcount',w/2,h*.53);t.needsUpdate=true};
+ im.onerror=()=>{if(/^board[1-5]$/.test(name)){boards[+name.slice(-1)-1][1](q,w,h);t.needsUpdate=true;return}q.fillStyle='#f1f1ef';q.fillRect(0,0,w,h);q.strokeStyle='#c1121f';q.lineWidth=8;q.strokeRect(12,12,w-24,h-24);q.fillStyle='#c1121f';q.textAlign='center';q.font='bold '+w*.06+'px Arial';q.fillText('MUSTER POINT',w/2,h*.45);q.fillStyle='#333';q.font=w*.045+'px Arial';q.fillText('Report for headcount',w/2,h*.53);t.needsUpdate=true};
  if(!sitePhotos)im.onerror();else im.src='img/'+name+'.png';return t};
 boards.forEach((b,k)=>{const z=50.7-k*1.4,gp=new THREE.Group();gp.position.set(X0,0,z);entryBoards.add(gp);
  const tex=bookTex('board'+(k+1),768,1152);gp.userData.sign={title:'Safety board '+(k+1),sub:'Safety board '+(k+1)+' (img/board'+(k+1)+'.png)',tex};B(gp,.04,1.54,1.04,0x8d959c,0,Y+1.25,0,.35,.75).castShadow=true;pl(gp,1.0,1.5,tex,.025,Y+1.25,0,Math.PI/2);
@@ -1576,7 +1573,7 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
   const sg={title,sub,tex:null,id};s.userData.sign=sg;
   const P={id,slots,set:o=>{const k=Object.keys(o||{}).filter(k=>/^slot\d+$/.test(k)).sort((a,b)=>a.slice(4)-b.slice(4));if(k.length){P.slots=k.map(q=>o[q]||'');build()}}};PLACES[id]=P;
   const build=()=>{const sl=P.slots,rs=sl.map(pt=>pt?getImg(pt,build):null);
-   const CH=640,gp=22,ws=rs.map(r=>r&&r.ok?r.img.width/r.img.height:1);
+   const CH=640,gp=type==='post'?0:22,ws=type==='post'?sl.map(()=>.845):rs.map(r=>r&&r.ok?r.img.width/r.img.height:1);
    const cw=ws.map(a=>Math.round(a*CH)),CW=cw.reduce((a,b)=>a+b,0)+gp*(sl.length+1),CHt=CH+2*gp;
    const cv=document.createElement('canvas');cv.width=Math.min(CW,4096);cv.height=Math.round(CHt*cv.width/CW);const q=cv.getContext('2d');q.scale(cv.width/CW,cv.height/CHt);q.imageSmoothingQuality='high';q.fillStyle='#111';q.fillRect(0,0,CW,CHt);
    let xx=gp;const fit=(t,sz,wd,bold)=>{while(sz>10){q.font=(bold?'bold ':'')+sz+'px Arial';if(q.measureText(t).width<=wd)break;sz-=2}};
@@ -1595,7 +1592,13 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
      if (part.geometry && !sharedPrimitives.has(part.geometry)) part.geometry.dispose();
    }
    parts=[];
-   if(type==='stand'){const cy=1.1-bh/2;
+   if(type==='post'){
+     // 500 x 300 mm panel above a metre-high single post.
+     parts.push(C(s,.15,.15,.025,STE,0,.0125,0,32,.65,.35),
+       C(s,.017,.017,1,STE,0,.5,0,20,.65,.35),
+       B(s,maxW,h,.022,STE,0,1+h/2,0,.4,.55),
+       plane(s,maxW-.01,h-.01,tex,0,1+h/2,.012,0));
+   }else if(type==='stand'){const cy=1.1-bh/2;
     [-1,1].forEach(u=>{const lx=u*(bw/2-.03);parts.push(C(s,.022,.022,1.1,STE,lx,.55,0,8,.7,.35),B(s,.05,.04,.62,STE,lx,.02,.1,.6,.4),strut(new THREE.Vector3(lx,.9,0),new THREE.Vector3(lx,.03,-.32),.014,STE,s))});
     parts.push(B(s,bw+.06,bh+.06,.03,BLK,0,cy,0,.2,.6),plane(s,bw,bh,tex,0,cy,.02,0),plane(s,bw,bh,tex,0,cy,-.02,Math.PI))}
    else{parts.push(B(s,bw+.04,bh+.04,.025,BLK,0,0,0,.2,.6),plane(s,bw,bh,tex,0,0,.016,0),plane(s,bw,bh,tex,0,0,-.016,Math.PI));[-1,1].forEach(u=>parts.push(B(s,.04,.1,.05,STE,u*(bw/2-.1),bh/2+.05,0,.6,.4)))}};
@@ -1606,12 +1609,11 @@ function signage(){const g=G('signs',0,0,0),Y0=.2;
  place("choke_manifold_placeholder_1","Choke manifold","stand",10.8,0,7.6+tankShiftZ,0,0.45,1.26,["img/boards/choke_manifold_placeholder_1/slot1.png", "img/boards/choke_manifold_placeholder_1/slot2.png", "img/boards/choke_manifold_placeholder_1/slot3.png", "img/boards/choke_manifold_placeholder_1/slot4.png"]);
  place("crane_area_placeholder_1","Crane / lifting area","stand",-14.7,0,31.2,0,0.45,1.26,["img/boards/crane_area_placeholder_1/slot1.png", "img/boards/crane_area_placeholder_1/slot2.png", "img/boards/crane_area_placeholder_1/slot3.png", "img/boards/crane_area_placeholder_1/slot4.png"]);
  place("mud_pit_placeholder_1","Mud pit, first aid and eye wash","stand",19.2,0,11.4+tankShiftZ,0,0.45,1.26,["img/boards/mud_pit_placeholder_1/slot1.png", "img/boards/mud_pit_placeholder_1/slot2.png", "img/boards/mud_pit_placeholder_1/slot3.png", "img/boards/mud_pit_placeholder_1/slot4.png"]);
- place("rig_floor_placeholder_1","Rig floor board 1 (back rail)","hung",-6,FH+.55,-9.36,0,0.5,1.4,["img/boards/rig_floor_placeholder_1/slot1.png", "img/boards/rig_floor_placeholder_1/slot2.png", "img/boards/rig_floor_placeholder_1/slot3.png", "img/boards/rig_floor_placeholder_1/slot4.png"]);
- place("rig_floor_placeholder_2","Rig floor board 2 (left rail)","hung",-8.86,FH+.55,-7,Math.PI/2,0.5,1.4,["img/boards/rig_floor_placeholder_2/slot1.png", "img/boards/rig_floor_placeholder_2/slot2.png", "img/boards/rig_floor_placeholder_2/slot3.png", "img/boards/rig_floor_placeholder_2/slot4.png"]);
- place("rig_floor_placeholder_3","Rig floor board 3 (right rail)","hung",8.86,FH+.55,4.5,-Math.PI/2,0.5,1.4,["img/boards/rig_floor_placeholder_3/slot1.png", "img/boards/rig_floor_placeholder_3/slot2.png", "img/boards/rig_floor_placeholder_3/slot3.png", "img/boards/rig_floor_placeholder_3/slot4.png"]);
- place("rig_floor_placeholder_4","Rig floor board 4 (right of the V-door)","hung",3.8,FH+.55,9.36,Math.PI,0.5,3.3,["img/boards/rig_floor_placeholder_4/slot1.png", "img/boards/rig_floor_placeholder_4/slot2.png", "img/boards/rig_floor_placeholder_4/slot3.png"]);
+ place("rig_floor_placeholder_4","Rig floor board 4 (V-door rail)","hung",-5.35,FH+.55,9.36,Math.PI,0.5,3.3,["img/boards/rig_floor_placeholder_4/slot1.png", "img/boards/rig_floor_placeholder_4/slot2.png", "img/boards/rig_floor_placeholder_4/slot3.png"]);
  place("shaker_deck_placeholder_2","Mud tank notice board","hung",22.1,2.64+.62,-3.5+tankShiftZ,-Math.PI/2,0.62,1.8,["img/boards/shaker_deck_placeholder_2/slot1.png", "img/boards/shaker_deck_placeholder_2/slot2.png", "img/boards/shaker_deck_placeholder_2/slot3.png"]);
  place("mud_tank_placeholder_1","Mud tank board (beside the hopper)","hung",17.99,3.24,-25.1+tankShiftZ,Math.PI/2,0.5,2.0,["img/boards/mud_tank_placeholder_1/slot1.png", "img/boards/mud_tank_placeholder_1/slot2.png", "img/boards/mud_tank_placeholder_1/slot3.png"]);
+ // Left of the discharge unit when approaching from the marker.
+ place("static_discharge_placeholder_1","Explosion warning and static discharge","post",9.3,0,19.4,0,.3,.5,["img/boards/static_discharge_placeholder_1/slot1.png","img/boards/static_discharge_placeholder_1/slot2.png"]);
  try{(window.localBoards?Promise.resolve(window.localBoards):fetch('boards.json').then(r=>r.ok?r.json():null)).then(j=>{if(j){window.BCFG=j;Object.keys(j).forEach(k=>{if(PLACES[k])PLACES[k].set(j[k])});(window.BCFGH||[]).forEach(f=>f(j))}}).catch(()=>{})}catch(_){}
  // --- yellow floor lines around the pump and choke manifold areas, with yellow/black collision bollards at the corners ---
  const yl=new THREE.MeshBasicMaterial({color:0xf2c200,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
