@@ -2,8 +2,8 @@
   "viewId": "INS-021",
   "equipment": "tongs",
   "title": "Manual tongs (make-up and break-out)",
-  "focus": "Trace the suspension wire to its counterweight. Distinguish the pull line from the backup line and its post.",
-  "description": "Two hanging tongs with a suspension wire, overhead sheaves and guided counterweights. Separate lines lead to the pullers and backup posts. The attachment layout is illustrative.",
+  "focus": "Find the green grips on the lug jaw and hanger. Locate the striped pinch points, toothed dies and retaining pins. Check that both tongs are hooked back clear of the rotating pipe.",
+  "description": "During drilling both manual tongs hang clear of the pipe, hooked back to the mast corners. Each has a counterweighted hanger and a separate restraint to an anchor post. The hydraulic catheads beside the drawworks are idle. Inspect Tongs opens a separate connection demonstration with no top-drive rotation.",
   "hazards": [
     "Caught-between and crush at the jaws and handle",
     "tong swing and recoil",
@@ -12,12 +12,11 @@
     "hand and finger injuries"
   ],
   "controls": [
-    "Keep hands off the jaws and handle path",
-    "never stand in line with the handle or snub line",
-    "inspect dies",
-    "latch",
-    "cables and snub line",
-    "use a dedicated tong operator",
-    "stop work if a tong slips"
+    "Use the green handholds for positioning. Keep fingers clear of hinges, the latch and closing jaws.",
+    "Release the grips and clear the swing and line paths before pulling.",
+    "Check dies for wear and inspect retaining pins, cotters and latch engagement.",
+    "Inspect pull cables, snub lines and anchor points.",
+    "Use a dedicated tong operator.",
+    "Stop work if a tong slips."
   ]
 }

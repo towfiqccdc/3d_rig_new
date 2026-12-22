@@ -34,6 +34,37 @@ setImmediate(()=>{
   }
   $('bM').onclick();
   BG.position.y=20;followRotaryHose(20);
+  const heads=[],leads=[];
+  for(const g of reg.tongs)g.traverse(o=>{
+   if(['Make-up cathead','Break-out cathead'].includes(o.name))heads.push(o.getWorldPosition(new THREE.Vector3()));
+   if(['Tong pull line','Backup restraint'].includes(o.name))leads.push(o);
+  });
+  const dw=new THREE.Box3().setFromObject(reg.drawworks[0]);
+  if(heads.length!==2||!heads.some(p=>p.x<dw.min.x)||!heads.some(p=>p.x>dw.max.x)||
+     heads.some(p=>Math.abs(p.z-siteLayout.drawworks[1])>.01)||leads.length!==4)throw Error('Tong layout');
+  for(const g of reg.tongs){
+   const lever=g.getObjectByName('Parked tong'),jaw=g.getObjectByName('Open tong jaw');
+   if(!lever||!jaw||Math.abs(jaw.rotation.y)<1||!g.getObjectByName('Corner hook-back'))throw Error('Unsecured tong');
+   for(const [name,n] of [['Jaw dies',5],['Die retainers',10],['Green handholds',2],['Diamond teeth',5]]){
+    let count=0;lever.traverse(o=>{if(o.name===name)count++});
+    if(count!==n)throw Error('Wrong count for '+name);
+   }
+   if(new THREE.Box3().setFromObject(lever).distanceToPoint(new THREE.Vector3(0,FH+1.12,0))<1.45)throw Error('Tong in rotary area');
+  }
+  for(const o of leads){
+   const path=o.geometry.parameters.path;
+   if(path.getPoint(.5).y>Math.min(path.getPoint(0).y,path.getPoint(1).y)-.25)throw Error('Taut line during drilling');
+   const points=path.getPoints(16).map(p=>o.localToWorld(p));
+   for(let i=1;i<points.length;i++){
+    const a=points[i-1],d=points[i].clone().sub(a);
+    const ray=new THREE.Raycaster(a,d.clone().normalize(),0,d.length());
+    for(const hit of ray.intersectObjects(scene.children,true)){
+     let owner=hit.object;
+     while(owner.parent&&!owner.userData.id)owner=owner.parent;
+     if(owner.userData.id!=='tongs')throw Error(o.name+' crosses '+owner.userData.id+' at '+hit.point.toArray());
+    }
+   }
+  }
   const tug=reg.tugger[0],handle=new THREE.Vector3();
   tug.getObjectByName('Standing throttle').getWorldPosition(handle);
   const stand=[handle.x,handle.z+.52];

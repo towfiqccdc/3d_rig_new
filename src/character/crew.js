@@ -8,4 +8,4 @@ function worker(x,y,z,angle){
  window.crewModels.push(m)
  }) }
 window.crewModels=[];
-worker(3.3,FH,1.4,-1.95);worker(-3.25,FH,1.6,2.03);worker(8,.2,13,-2.55);worker(-10,.2,2,1.75);
+worker(1.36,FH,3.15,-2.73);worker(-1.36,FH,3.15,2.73);worker(8,.2,13,-2.55);worker(-10,.2,2,1.75);

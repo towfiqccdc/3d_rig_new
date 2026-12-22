@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual tongs · Rig HSE</title><link rel="stylesheet" href="tong/view.css"></head>
+<body><header><b>RIG HSE</b><span> / </span>Drill floor <span> / </span> INS-021 <a href="index.html">← Back to rig</a></header>
+<main><section id="stage"><canvas id="model" aria-label="Interactive manual tongs and hydraulic catheads"></canvas>
+<div class="heading"><small>HYDRAULIC CATHEADS</small><h1>Manual tongs</h1></div>
+<div id="views"><button data-view="rig" class="on">Assembly</button><button data-view="plan">Overhead</button><button data-view="pull">Cathead</button><button data-view="jaw">Jaws</button><button data-view="dies">Dies</button></div>
+<div class="key" id="colorKey" hidden><span>Green grips</span><span>Pinch points</span> Select a part</div><div class="key" id="strokeKey"><span>● Active</span><span>● Backup</span> Drag to orbit · Scroll to zoom</div></section>
+<aside><div id="connection"><small>CONNECTION</small><div class="row"><button id="make" class="on">Make-up</button><button id="breakout">Break-out</button></div>
+<div id="dial"><svg viewBox="0 0 300 135" aria-hidden="true"><path id="track" d="M35 119 A115 115 0 0 1 265 119" fill="none" stroke="#dce6eb" stroke-width="12"/><use href="#track" id="meter" stroke-dasharray="0 362"/><g id="ticks"></g></svg>
+<div id="number">0.0</div><small>TORQUE · kN·m</small></div>
+<div class="stats"><div>Line pull<b id="force"></b></div><div>Lever arm<b>1.50 m</b></div><div>Pull angle<b id="angle"></b></div></div>
+<p class="math">Torque = line pull × arm × sin(angle)</p>
+<section id="motion"><small id="phase"></small><p id="caption"></p>
+<input id="time" type="range" min="0" max="1000" value="0" aria-label="Animation position">
+<div class="row"><button id="play">▶ Play stroke</button><button id="reset">Reset</button></div>
+<label><input id="hazard" type="checkbox"> Show swing and loaded lines</label></section>
+</div>
+<section id="dieGuide" hidden><small>OPEN JAW / HT-STYLE TONG</small>
+<h2>Five gripping dies</h2>
+<p>Rotate the tong and select an insert, pin or grip. Scroll to zoom in on the teeth.</p>
+<h3>Green handholds</h3><p>Find both grips on the lug jaw and hanger. Stand clear before tension is applied.</p>
+<h3>Pinch points</h3><p>Keep hands away from striped areas, closing jaws and moving links.</p>
+</section>
+<small>COMPONENT GUIDE</small>
+<select id="parts" aria-label="Choose a component"></select><p id="guide"></p>
+<footer>Illustrative YM-16II-style system. Geometry, loads and motion are examples. Use approved rig drawings and connection specifications for field work.</footer>
+</aside></main>
+<script src="three.min.js"></script><script src="pump/core.js"></script><script src="pump/animation.js"></script>
+<script src="drawworks/machine.js"></script><script src="drawworks/details.js"></script><script src="drawworks/line.js"></script>
+<script src="tong/hardware.js"></script><script src="tong/stroke.js"></script><script src="tong/view.js"></script></body></html>

@@ -1,0 +1,8 @@
+# Manual rotary tong torque
+
+1. In a conventional pair, a mechanical cathead pulls the active tong by a line at its lever arm. The cathead's clutched spool draws power from the drawworks. The jaws grip the pipe, so pulling the arm turns the joint. See SLB [tongs](https://glossary.slb.com/en/terms/t/tongs), [cathead](https://glossary.slb.com/en/terms/c/cathead) and [Varco HT manual, p. 21](https://worldpetroleumsupply.com/pdf/varco-ht-tong.pdf#page=21).
+2. The opposing backup tong restrains the other side of the joint via an anchored cable or chain. The makeup tong acts when tightening and the breakout tong acts when loosening. See SLB [tongs](https://glossary.slb.com/en/terms/t/tongs) and [breakout tongs](https://glossary.slb.com/en/terms/b/breakout_tongs).
+3. With a perpendicular pull, torque (lbf·ft) equals line tension (lbf) times effective arm length (ft). An oblique pull yields less torque for the same tension. A cylinder-driven cathead is another possible source of line pull. See [Varco HT, p. 21](https://worldpetroleumsupply.com/pdf/varco-ht-tong.pdf#page=21) and [Texas International, Fig. 3](https://www.texasinternational.com/wp-content/uploads/2024/12/OM010-Rev-D-TI-Operation-Manual-TI-CAThead.pdf#page=14).
+4. NOV's universal line-pull indicator uses a hydraulic load cell, hose and gauge. Its reading is force. Derive torque using the geometry above. See [Wagner Instrumentation, p. 12](https://assets.nov.com/NCP4N68N/at/gmmgj3n3z4qhcnwss2crj/Wagner_Instrumentation_Catalog.pdf#page=12).
+
+These references do not establish the specific rig's hardware, anchor locations or connection torque limits.

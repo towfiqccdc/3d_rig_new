@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>CCDC · Rig site HSE training</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="field.css"><link rel="stylesheet" href="hse-checklists.css">
 </head><body>
 <canvas id="c" aria-label="Interactive drilling site"></canvas>
 <header class="p" id="brand">
@@ -13,6 +13,7 @@
 <div class="p" id="bar">
 <button id="bOp" aria-pressed="true">Rig motion</button>
 <button id="bZ" aria-pressed="false">HSE zones</button>
+<button id="bInspect" aria-pressed="false">HSE Inspection</button>
 <button id="bM" aria-pressed="false">Mud flow</button>
 <button id="bC" aria-pressed="false">Cutaway</button>
 <button id="bR" title="Reset camera">Reset view</button></div>
@@ -39,9 +40,11 @@
 <script src="pump/lubrication.js"></script>
 <script src="pump/animation.js"></script>
 <script src="pump/cmp1600.js"></script>
+<script src="tong/hardware.js"></script>
+<script src="tong/stroke.js"></script>
 <script src="drawworks/machine.js"></script>
 <script src="drawworks/details.js"></script>
 <script src="drawworks/line.js"></script>
 <script src="shaker/core.js"></script><script src="shaker/skid.js"></script><script src="shaker/feed.js"></script><script src="shaker/basket.js"></script><script src="shaker/vibrator.js"></script><script src="shaker/flow.js"></script><script src="geometry.js"></script>
-<script src="checks.js"></script><script src="app.js"></script><script src="controls.js"></script>
+<script src="checks.js"></script><script src="data/hse-checklists.js"></script><script src="app.js"></script><script src="controls.js"></script>
 </body></html>

@@ -82,7 +82,7 @@ const rl=0xf5c518,rail=(w,d,x,z)=>[FH+1.05,FH+.55].forEach(y=>B(F,w,.07,d,rl,x,y
    floorOutrigger(-1,z,10.95);
  }
 }
-// Route across the front of the drawworks and along the clear stair approach.
+// The rear tong leads interrupt the marked lane in front of the drawworks.
 const wl=(w,d,x,z)=>B(F,w,.03,d,rl,x,FH+.02,z);
 // Inner boundary of the rectangular lane, open at the V-door.
 const laneLeft=-7.5,laneRight=7.7,laneRear=-5.15,laneFront=6.6;
@@ -96,8 +96,13 @@ const wS=new THREE.Shape();wS.moveTo(-.6,-.12);wS.lineTo(.1,-.12);wS.lineTo(.1,-
 const wg=new THREE.ShapeGeometry(wS);wg.rotateX(-Math.PI/2);const wm=new THREE.MeshBasicMaterial({color:0x16a34a});
 const wa=(x,z,dx,dz)=>{const m=new THREE.Mesh(wg,wm);m.position.set(x,FH+.05,z);m.rotation.y=Math.atan2(-dz,dx);m.raycast=()=>{};F.add(m)};
 for(const x of [-6.6,-4,-1.6,1.6,4,6.6]){
- wa(x,-5.7,1,0);
+ if(Math.abs(x)>4.5)wa(x,-5.7,Math.sign(x),0);
  wa(x,7.25,-1,0);
+}
+// Flat warning strips on either approach to the crossed portion of the lane.
+for(const side of [-1,1]){
+ B(F,.36,.012,1.22,0x202632,side*3.98,FH+.015,-5.78);
+ for(let i=0;i<5;i++)B(F,.34,.008,.115,rl,side*3.98,FH+.024,-6.21+i*.216).rotation.y=.28*side;
 }
 for(const z of [-4.2,-1.7,.8,3.3,5.8]){
  wa(-8.2,z,0,-1);

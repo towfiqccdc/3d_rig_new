@@ -14,7 +14,7 @@ LN.forEach((l,j)=>{
 });
 const pb=by-8.1;pipe.scale.y=pb+5;pipe.position.y=(pb-5)/2;
 if(!hose.geometry.attributes.position||!MOB||PF.n%3===0||!op)followRotaryHose(by);
-MS.tick(t);MS.drive(runTime);MEET.tick(t,dt);DMK.tick(t);SDS.tick(t);CWT.tick(t,dt);
+MS.tick(t);MS.drive(runTime);MEET.tick(t,dt);DMK.tick(t);HSEStops.tick(t);SDS.tick(t);CWT.tick(t,dt);
 if(WK.on&&!WK.S.orbit){if(!WK.S.inspecting)WK.step(dt)}else{const f=1-Math.exp(-6*Math.min(.1,dt));tg.lerp(tg2,f);di+=(di2-di)*f;
 camera.position.set(tg.x+di*Math.sin(ph)*Math.sin(th),tg.y+di*Math.cos(ph),tg.z+di*Math.sin(ph)*Math.cos(th));camera.lookAt(tg);camera.clearViewOffset();if(sid&&!$("side").classList.contains("closed")&&innerWidth>760)camera.setViewOffset(innerWidth,innerHeight,Math.min(178,innerWidth*.18),0,innerWidth,innerHeight)}
 if(sid&&(!hl.visible||["topdrive","block","rotary","standpipe","derrick"].includes(sid)||PF.n%24===0)){bx.makeEmpty();(sgs||reg[sid]||[]).forEach(g=>bx.expandByObject(g));hl.box.copy(bx)}

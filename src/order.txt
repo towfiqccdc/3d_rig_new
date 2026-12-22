@@ -77,6 +77,7 @@ equipment/meeting-room.js
 ui/induction.js
 ui/door-markers.js
 hse/inspection.js
+hse/checklists.js
 hse/crane.js
 hse/static-discharge.js
 hse/climb-assist.js

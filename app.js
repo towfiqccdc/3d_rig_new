@@ -668,7 +668,7 @@ const rl=0xf5c518,rail=(w,d,x,z)=>[FH+1.05,FH+.55].forEach(y=>B(F,w,.07,d,rl,x,y
    floorOutrigger(-1,z,10.95);
  }
 }
-// Route across the front of the drawworks and along the clear stair approach.
+// The rear tong leads interrupt the marked lane in front of the drawworks.
 const wl=(w,d,x,z)=>B(F,w,.03,d,rl,x,FH+.02,z);
 // Inner boundary of the rectangular lane, open at the V-door.
 const laneLeft=-7.5,laneRight=7.7,laneRear=-5.15,laneFront=6.6;
@@ -682,8 +682,13 @@ const wS=new THREE.Shape();wS.moveTo(-.6,-.12);wS.lineTo(.1,-.12);wS.lineTo(.1,-
 const wg=new THREE.ShapeGeometry(wS);wg.rotateX(-Math.PI/2);const wm=new THREE.MeshBasicMaterial({color:0x16a34a});
 const wa=(x,z,dx,dz)=>{const m=new THREE.Mesh(wg,wm);m.position.set(x,FH+.05,z);m.rotation.y=Math.atan2(-dz,dx);m.raycast=()=>{};F.add(m)};
 for(const x of [-6.6,-4,-1.6,1.6,4,6.6]){
- wa(x,-5.7,1,0);
+ if(Math.abs(x)>4.5)wa(x,-5.7,Math.sign(x),0);
  wa(x,7.25,-1,0);
+}
+// Flat warning strips on either approach to the crossed portion of the lane.
+for(const side of [-1,1]){
+ B(F,.36,.012,1.22,0x202632,side*3.98,FH+.015,-5.78);
+ for(let i=0;i<5;i++)B(F,.34,.008,.115,rl,side*3.98,FH+.024,-6.21+i*.216).rotation.y=.28*side;
 }
 for(const z of [-4.2,-1.7,.8,3.3,5.8]){
  wa(-8.2,z,0,-1);
@@ -904,64 +909,95 @@ B(g,.07,1.05,.07,rc,6.1,3.48,0);[4,3.5].forEach(y=>B(g,.07,.07,2.8,rc,6.1,y,0));
 [-.25,.25].forEach(zz=>C(g,.03,.03,2.7,rigColors.steel,-6.3,1.65,zz,8,.6));for(let k=0;k<8;k++)C(g,.025,.025,.5,rigColors.steel,-6.3,.7+k*.3,0,6,.6).rotation.x=Math.PI/2}
 
 // src/equipment/tongs.js
-// manual tong = Meshy AI hydraulic pipe clamp model (embedded GLB, 40k triangles, red): jaws toward the well, long handle outward, hanger eye on top where the cable from the sheave attaches
-let TGEO=null;
-function tong(s){const dx=s*Math.SQRT1_2,dz=Math.SQRT1_2,g=G('tongs',3*dx,FH+1,3*dz),rg=G('tongs');g.rotation.y=Math.atan2(-dz,dx);
-if(!TGEO){
-const HD=meshSpecs["tongs"];
-const {geometry:gg,p,ix}=decodeRigMesh("tongs",HD);
-
-const cl=new Float32Array(HD.n*3),c=new THREE.Color(),cd=new THREE.Color(0x14080a),cs=new THREE.Color(0xe0b8b8),[c1,c2]=tdCurv(p,ix,gg.attributes.normal.array,HD.n,2,9);
-for(let i=0;i<HD.n;i++){c.setHex(0xb01616);const cv=c1[i]/.0016+c2[i]/.012;c.lerp(cd,Math.max(0,Math.min(1,cv*.5))*.85).lerp(cs,Math.max(0,Math.min(1,-cv*.3))*.12);cl[i*3]=c.r;cl[i*3+1]=c.g;cl[i*3+2]=c.b}
-gg.setAttribute('color',new THREE.BufferAttribute(cl,3));gg.computeBoundingBox();gg.computeBoundingSphere();TGEO=gg}
-const sc=1.2,tm=new THREE.Mesh(TGEO,new THREE.MeshStandardMaterial({color:rigColors.white,vertexColors:true,roughness:.5,metalness:.35}));tm.scale.setScalar(sc);tm.position.set(-1.2+.5*sc,.43*sc,0);tm.castShadow=tm.receiveShadow=true;
-const bx=new THREE.Box3(),hv=new THREE.Vector3();tm.raycast=function(rc,hits){bx.copy(TGEO.boundingBox).applyMatrix4(this.matrixWorld);if(rc.ray.intersectBox(bx,hv))hits.push({distance:rc.ray.origin.distanceTo(hv),point:hv.clone(),object:this})};g.add(tm);
-// Inboard hanger and outboard return sheave sit below the first mast girt.
+// Local XY wheel plane. The cheeks tie the axle to the supporting steel.
+function rigLineBlock(parent,pos,r,start,arc,yaw=0){
+ const {ring,rod,steel,gold,iron}=floorKit,b=G(null,...pos,parent);
+ b.rotation.y=yaw;
+ rod(b,[0,0,-.045],[0,0,.045],r-.014,iron,28);
+ for(const t of [-1,1]){
+  ring(b,0,0,t*.041,r,.012,steel,'z');
+  B(b,.112,.39,.027,gold,0,.135,t*.076);
+ }
+ rod(b,[0,0,-.109],[0,0,.109],.039,steel);
+ add(b,new THREE.TorusGeometry(r,.012,8,32,arc),0x20252b,0,0,0).rotation.z=start;
+}
+// The live floor always represents drilling. Only the isolated connection
+// study engages the tongs, with no top drive turning the string.
+function tong(s){
 const {rod,ring,pad,steel,iron,gold,red,rubber}=floorKit;
-const frame=G(null,0,FH,0,rg),z=2.285*Math.SQRT1_2;
+const frame=G('tongs',0,FH,0),z=2.1-.715*Math.sin(.38);
 frame.scale.x=s;
 const bar=(a,b,r,c=iron)=>rod(frame,a,b,r,c);
-B(frame,2.77,.16,.19,0xe7e9e6,2.89,4.72,z,.46);
-B(frame,.13,.49,.42,steel,4.12,4.83,z);
-bar([4.12,4.9,z-.82],[2.63,4.72,z],.06,steel);
-bar([4.12,4.9,z+.82],[2.63,4.72,z],.06,steel);
-const r=.155,y=4.41,X=3.89;
-for(const x of [z+r,X-r]){
- bar([x,y,z-.074],[x,y,z+.074],r,iron);
- for(const t of [-1,1]){
-  ring(frame,x,y,z+t*.048,r,.014,steel,'z');
-  B(frame,.125,.38,.035,gold,x,y+.12,z+t*.095,.45);
+const layout=tongStroke.layout,h=1.12;
+const lever=TongKit.group(frame,2.56,h,1.91,'Parked tong');
+lever.rotation.y=-.52;
+const {pivot,latchPivot}=TongKit.lever(lever,1,.19,false);
+latchPivot.rotation.y=1.3;
+pivot.name='Open tong jaw';
+pivot.rotation.y=-1.52;
+const at=(u,v)=>TongKit.V(u,v,0).applyQuaternion(lever.quaternion).add(lever.position).toArray();
+const eye=at(.41,.51),end=at(layout.arm,0);
+const x=2.13,X=3.00,r=.155,y=14.51,seat=wAt(3);
+// Short braced hanger on the 15 m side girt, clear of the pipe setback.
+B(frame,seat-1.99,.22,.18,0xe7e9e6,(seat+1.99)/2,14.88,z);
+B(frame,.21,.32,.43,steel,seat,14.88,z);
+for(const t of [-1,1])bar([seat,14.88,z+t*.91],[2.23,14.88,z],.052,steel);
+rigLineBlock(frame,[x+r,y,z],r,Math.PI/2,Math.PI/2);
+rigLineBlock(frame,[X-r,y,z],r,0,Math.PI/2);
+bar(eye,[x,y,z],.012).name='Tong suspension';
+bar([x+r,y+r,z],[X-r,y+r,z],.012);
+bar([X,y,z],[X,6.5,z],.012);
+const toward=(a,b,t)=>a.map((u,i)=>u+(b[i]-u)*t);
+bar(toward(eye,[x,y,z],.003),toward(eye,[x,y,z],.014),.025,steel);
+// Guided basket carried on brackets from the 5 m and 10 m girts.
+for(const h of [5,10]){
+ const leg=wAt(h/5);
+ // Fork the upper bracket around the counterweight rope.
+ const sides=h===10?[-1,1]:[0];
+ for(const t of sides){
+  B(frame,leg-X+.18,.105,t?.18:.52,steel,(leg+X)/2,h-.11,z+t*.17);
+  B(frame,.41,.095,t?.125:.36,gold,X,h-.17,z+t*.12);
  }
- bar([x,y,z-.14],[x,y,z+.14],.045,steel)
 }
-bar([z,2.22,z],[z,y,z],.014);
-bar([z+r,y+r,z],[X-r,y+r,z],.014);
-bar([X,y,z],[X,3.57,z],.014);
-ring(frame,z,2.21,z,.05,.013,steel,'z');
-bar([z,2.27,z],[z,2.39,z],.028,steel);
-// Captive counterbalance with guide rails and bottom stop.
-for(const a of [-1,1]){
- B(frame,.042,2.44,.065,iron,X+a*.167,3.16,z);
- B(frame,.42,.07,.27,gold,X,3.16+a*1.19,z);
+for(const t of [-1,1])B(frame,.05,5,.06,iron,X,7.36,z+t*.161);
+bar([X,5.47,z],[X,6.39,z],.128,iron);
+for(const h of [5.48,5.65,6.19,6.39])bar([X,h-.04,z],[X,h+.04,z],.14,gold);
+bar([X,6.38,z],[X,6.52,z],.043,steel);
+// A short hook-back on the front mast leg holds the hanger away from well centre.
+const corner=wAt(1.56/5);
+B(frame,.35,.16,.35,steel,corner,1.56,corner);
+ring(frame,corner,1.56,corner-.205,.075,.016,gold,'x');
+const tie=[corner,1.56,corner-.25];
+bar(eye,tie,.014,rubber).name='Corner hook-back';
+bar(toward(eye,tie,.89),toward(eye,tie,.96),.025,steel);
+floorKit.line(frame,[toward(eye,tie,.96),[corner,1.51,corner-.24],
+ [corner,1.54,corner-.17],[corner,1.59,corner-.2]],.014,gold);
+// Three-dimensional unloaded leads. Place the ferrules on the same curves.
+function slackLine(name,a,b,sag,r){
+ const points=Array.from({length:9},(_,i)=>{
+  const t=i/8,p=toward(a,b,t);
+  p[1]-=4*sag*t*(1-t);
+  return p
+ });
+ const rope=floorKit.line(frame,points,r,rubber);
+ rope.name=name;
+ return t=>rope.geometry.parameters.path.getPoint(t).toArray()
 }
-bar([X,2.74,z],[X,3.5,z],.134,iron);
-for(const h of [2.82,3.43])bar([X,h-.045,z],[X,h+.045,z],.137,gold);
-bar([X,3.48,z],[X,3.61,z],.044,steel);
-// Separate reaction post and compact line puller. Lines stay inside the work area.
-const end=[3.55*Math.SQRT1_2,1,3.55*Math.SQRT1_2];
-pad(frame,4.08,0,2.82,.58,.52);
-B(frame,.19,1.12,.19,iron,4.08,.61,2.82,.65);
-B(frame,.22,.12,.22,gold,4.08,1.13,2.82);
-bar([4.08,.65,2.82],[4.3,.07,2.82],.055);
-bar(end,[4.02,.96,2.82],.02);
-for(const x of [2.54,3.94])bar([x,.985,2.51+(x-2.51)*.205],[x+.1,.985,2.53+(x-2.51)*.205],.037,steel);
-ring(frame,4,.96,2.82,.068,.018,steel,'z');
-pad(frame,3.65,0,.12,.55,.68);
-B(frame,.26,.93,.32,iron,3.65,.52,.12);
-bar([3.8,1,-.18],[3.48,1,.52],.125,red);
-bar([3.48,1,.52],[3.38,1,.72],.07,steel);
-bar([3.38,1,.72],end,.015,rubber);
-bar([3.38,1,.72],[3.34,1,.804],.034,steel);
+const [cx,cz]=siteLayout.drawworks;
+const headX=layout.x+s*cx,postX=layout.postX+s*cx,postZ=cz+layout.postZ-layout.z;
+const head=TongKit.cathead(frame,headX,cz,1.46);
+head.base.name=s<0?'Make-up cathead':'Break-out cathead';
+head.base.rotation.y=Math.atan2(end[0]-headX,end[2]-cz);
+const cable=slackLine('Tong pull line',[headX,1.46,cz],end,.54,.014);
+bar(cable(.285),cable(.315),.043,steel);
+bar(cable(.293),cable(.307),.051,gold);
+bar(cable(.974),cable(.993),.028,steel);
+pad(frame,postX,0,postZ,.46,.48);
+B(frame,.17,1.06,.17,iron,postX,.59,postZ);
+B(frame,.2,.08,.2,gold,postX,1.15,postZ);
+const anchor=[postX,1.06,postZ+.119];
+ring(frame,...anchor,.059,.014,steel,'z');
+slackLine('Backup restraint',anchor,at(layout.arm-.09,0),.47,.015);
 }
 // Single utility air tugger. The fall is parked beside the winch.
 {
@@ -1000,7 +1036,7 @@ bar([3.38,1,.72],[3.34,1,.804],.034,steel);
  ax(.52,.738,.63,0,.207,red);
  ring(g,.71,.63,0,.21,.019,iron,'x');
  for(let i=0;i<=9;i++){
-   const a=i*.26-.94;
+   const a=i*.21-.52;
    ax(-.426,.426,.63+.352*Math.cos(a),.352*Math.sin(a),.013,gold)
  }
  B(g,.23,.15,.23,iron,-.63,.82,.19);
@@ -1012,31 +1048,36 @@ bar([3.38,1,.72],[3.34,1,.804],.034,steel);
  for(const y of [.065,.22,.305])C(station,.04,.04,.05,0xc59743,-.52,y,.17);
  B(station,.09,.08,.09,steel,-.52,.26,.17);
  B(station,.16,.023,.04,red,-.47,.26,.232);
- // Lead block cantilevered from the front-right mast node and side girt.
- const h=4.36,lead=-.225*size,fall=lead+.4,mid=lead+.2;
- const root=[wAt(1)-station.position.x,4.89,wAt(1)-station.position.z];
- const end=[.12,4.72,mid];
- const beam=(a,b,width)=>{
-   const v=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
-   const m=B(station,width,v.length(),width,0xe6ecef,...new THREE.Vector3(...a).addScaledVector(v,.5).toArray());
-   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize())
+ // Auxiliary sheave below a braced extension of the right crown beam.
+ const rig=G(null,-6.05,0,-5.23,station);
+ const beam=(a,b,w)=>{
+  const u=new THREE.Vector3(...a),d=new THREE.Vector3(...b).sub(u);
+  B(rig,w,d.length(),w,0xe6ecef,...u.addScaledVector(d,.5).toArray())
+   .quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
  };
- beam(root,end,.17);
- beam([root[0],4.89,root[2]-.92],[-.15,4.74,mid-.15],.095);
- B(station,.36,.11,.24,steel,0,4.69,mid);
- const axle=(a,b,r,c)=>rod(station,[a,h,mid],[b,h,mid],r,c,28);
- axle(-.07,.07,.2,iron);
- for(const s of [-1,1]){
-   B(station,.036,.46,.15,gold,s*.093,h+.13,mid);
-   ring(station,s*.05,h,mid,.2,.016,steel,'x')
- }
- axle(-.14,.14,.05,iron);
- rod(station,[0,deck+size*.63,lead],[0,h,lead],.012,iron);
- rod(station,[0,h,fall],[0,1.94,fall],.012,iron);
- C(station,.046,.046,.16,steel,0,1.86,fall);
- ring(station,0,1.75,fall,.047,.015,iron,'z');
- line(station,[[0,1.72,fall],[.025,1.66,fall],[-.048,1.594,fall],[-.088,1.636,fall],[-.078,1.675,fall]],.022,gold);
- rod(station,[-.078,1.675,fall],[.01,1.709,fall],.008,steel)
+ const hub=[2.15,44.50,1.28],seat=[2.15,44.92,1.28];
+ beam([1.1,45.08,1.1],seat,.2);
+ beam([1.1,45.08,.08],seat,.11);
+ beam([wAt(8.8),44,wAt(8.8)],seat,.105);
+ B(rig,.34,.15,.31,steel,...seat);
+ B(rig,.19,.12,.21,gold,2.15,44.81,1.28);
+ rigLineBlock(rig,hub,Math.SQRT2*.16,0,Math.PI,-Math.PI/4);
+ rod(rig,[6.05,deck+.63*size,5.23-.225*size],[2.31,44.5,1.44],.012,rubber).name='Tugger winding line';
+ const x=5.05,z=2.95;
+ rod(rig,[1.99,44.5,1.12],[x,1.64,z],.012,rubber).name='Tugger hook line';
+ // Weighted swivel and latched hook, parked at a dedicated eye.
+ const hook=G(null,x,0,z,rig);
+ C(hook,.029,.029,.145,steel,0,1.58,0);
+ C(hook,.063,.085,.18,iron,0,1.43,0);
+ for(const h of [1.37,1.48])C(hook,.084,.084,.026,gold,0,h,0);
+ C(hook,.04,.04,.08,steel,0,1.306,0);
+ ring(hook,0,1.244,0,.047,.015,iron,'z');
+ line(hook,[[0,1.21,0],[.035,1.12,0],[-.047,1.055,0],[-.09,1.09,0],[-.079,1.145,0]],.021,gold);
+ rod(hook,[-.079,1.145,0],[.01,1.195,0],.008,steel);
+ pad(hook,-.04,0,0,.31,.31);
+ B(hook,.09,.91,.09,iron,-.04,.51,0);
+ B(hook,.16,.04,.16,gold,-.04,.96,0);
+ ring(hook,-.04,1.045,0,.072,.014,steel,'x');
 }
 
 // src/equipment/diesel-yard.js
@@ -2755,7 +2796,7 @@ function worker(x,y,z,angle){
  window.crewModels.push(m)
  }) }
 window.crewModels=[];
-worker(3.3,FH,1.4,-1.95);worker(-3.25,FH,1.6,2.03);worker(8,.2,13,-2.55);worker(-10,.2,2,1.75);
+worker(1.36,FH,3.15,-2.73);worker(-1.36,FH,3.15,2.73);worker(8,.2,13,-2.55);worker(-10,.2,2,1.75);
 
 // src/equipment/crane.js
 function buildCrane({Y0}) {
@@ -3712,8 +3753,8 @@ const hl=new THREE.Box3Helper(new THREE.Box3(),0x22d3ee);hl.visible=false;scene.
 let th=.49,ph=1.295,di=innerWidth<560?112:91,di2=di;const tg=new THREE.Vector3(0,26,0),tg2=tg.clone(),bx=new THREE.Box3();
 let sgs=null;
 function sel(id,focus,grp){leaveStudy();trackPart=false;sid=id;info.hidden=false;$('side').scrollTop=0;sgs=grp?[grp]:null;[...list.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
-$('bopStudy').hidden=id!=='bop'&&id!=='gasbuster'&&id!=='shaker'&&id!=='pumps'&&id!=='drawworks';
-$('bopStudy').textContent=id==='drawworks'?'Inspect Drawworks':id==='pumps'?'Inspect Mud Pump':id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
+$('bopStudy').hidden=id!=='tongs'&&id!=='bop'&&id!=='gasbuster'&&id!=='shaker'&&id!=='pumps'&&id!=='drawworks';
+$('bopStudy').textContent=id==='tongs'?'Inspect Tongs':id==='drawworks'?'Inspect Drawworks':id==='pumps'?'Inspect Mud Pump':id==='gasbuster'?'Inspect Poor Boy':id==='shaker'?'Inspect Shale Shaker':'Inspect BOP';
 if(!id){hl.visible=false;info.innerHTML='<h2>Pick any equipment</h2><p style="color:var(--mut)">Tap a component on the rig site to see what it does, its hazards and the controls that apply.</p>';return}
 const d=DATA.find(x=>x[0]===id);
 const card=inspectionViews[id];
@@ -3723,6 +3764,7 @@ info.innerHTML='<small>'+escapeInfo(card.viewId+' · '+card.category)+'</small><
  '<b>Hazards</b><p class="h">'+escapeInfo(d[3])+'</p><b>Controls</b><p class="c">'+escapeInfo(d[4])+'</p>'+
  '<small>Training example · Confirm the equipment and controls against the approved site procedure.</small>';
 if(id==='pvt')info.innerHTML+=MS.pvt;
+if(id==='tongs')info.innerHTML+='<p><a style="color:inherit" href="tongs.html" target="_blank" rel="noopener">Trace the hydraulic pull and tong torque</a></p>';
 if(id==='drawworks')info.innerHTML+='<p><a style="color:inherit" href="drawworks.html" target="_blank" rel="noopener">Inspect JC70D and trace the drilling line</a></p>';
 if(id==='pumps'){
  const unit=grp?.userData.unit||1;
@@ -4639,12 +4681,172 @@ const open=id=>{
  showList('.uh',card.hazards);
  showList('.uc',card.controls);
 q('.go').textContent=S.on?'Continue walking':'Close';S.pop=true;S.popUnlock=true;try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}el.classList.add('on');document.body.classList.add('pop');q('.pb').scrollTop=0};
-const close=()=>{if(!S.pop)return;S.pop=false;S.popUnlock=false;if(S.on){S.keepWalk=true;S.scrEnd=performance.now()}el.classList.remove('on');el2.classList.remove('on');document.body.classList.remove('pop');document.dispatchEvent(new Event('pointerlockchange'));if(S.on&&!S.inspecting&&!TOUCH&&!document.pointerLockElement)try{const p=renderer.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
+const close=()=>{if(!S.pop)return;window.HSEStops?.dismiss();S.pop=false;S.popUnlock=false;if(S.on){S.keepWalk=true;S.scrEnd=performance.now()}el.classList.remove('on');el2.classList.remove('on');document.body.classList.remove('pop');document.dispatchEvent(new Event('pointerlockchange'));if(S.on&&!S.inspecting&&!TOUCH&&!document.pointerLockElement)try{const p=renderer.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
 const relock=e=>{e.preventDefault();close();try{const p=!S.inspecting&&!TOUCH&&renderer.domElement.requestPointerLock&&renderer.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
 q('.px').addEventListener('click',relock);q('.go').addEventListener('click',relock);el.addEventListener('click',e=>{if(e.target===el)relock(e)});el2.addEventListener('click',e=>{if(e.target===el2||e.target.tagName==='BUTTON')relock(e)});
 document.addEventListener('pointerlockchange',()=>{if(S.pop&&S.on&&!document.pointerLockElement&&!S.popUnlock)close()});
 addEventListener('keydown',e=>{if(S.pop&&!S.on&&['KeyE','Escape','Enter','Space'].indexOf(e.code)>=0){close();e.preventDefault()}});
 return{open,close,openImage}})();
+
+// src/hse/checklists.js
+// One walk-in point per numbered group. Position is at the player's feet.
+window.HSEStops=(()=>{
+ const S=WK.S,button=document.getElementById('bInspect');
+ const {groups,images}=window.rigChecklists;
+ const locations={
+  'HSE-001':[-41,0.2,59], // Gate
+  'HSE-002':[-37,0.2,51.4], // Duty room
+  'HSE-003':[-58,0.2,-19.9], // Material room
+  'HSE-004':[-17.1,0.2,45], // Fire equipment room
+  'HSE-005':[-58,0.2,-2.6], // Repair shop
+  'HSE-006':[-15.5,0.2,-5], // BOP remote unit
+  'HSE-007':[-8,0.2,49.4], // Pipe rack
+  'HSE-008':[-12,0.2,-2.8], // Kill manifold
+  'HSE-009':[0,0.2,6], // Wellhead BOP
+  'HSE-010':[15.9,0.2,4.3], // Choke manifold
+  'HSE-011':[19.7,0.2,9.1], // Mud gas separator
+  'HSE-012':[7.2,10.5,8.2], // Rig floor
+  'HSE-013':[24.9,0.2,8], // Circulating tanks
+  'HSE-014':[14.7,0.2,-36], // Mud pumps
+  'HSE-015':[16.5,0.2,-23.3], // Weighting house
+  'HSE-016':[-50,0.2,-34], // Mud material house
+  'HSE-017':[14.6,0.2,-15.6], // Reserve tanks
+  'HSE-018':[0,0.2,-26.2], // Generator house
+  'HSE-019':[5.8,0.2,-26.2], // R/RCC/MCC
+  'HSE-020':[-0.2,0.2,-30.4], // Air supply
+  'HSE-021':[-9,0.2,-34], // Oil basket house
+  'HSE-022':[8,0.2,49.4], // Sub basket house
+  'HSE-023':[-11,0.2,45], // Fire sand
+  'HSE-024':[-5,37.74,7.2], // Monkey board escape device
+  'HSE-025':[-10.2,10.5,5.2], // Rig floor slide
+  'HSE-026':[0,0.2,33], // V-door catwalk
+  'HSE-027':[8,0.2,25.8], // Drill pipe rack
+  'HSE-028':[4,0.2,-34], // Fuel and water
+  'HSE-029':[27,0.2,5], // Clean production
+  'HSE-030':[-56,0.2,36.75], // Camp
+ };
+ const proxies={2:'Guard cabin',3:'Workshop B',8:'Kill line connection',15:'Mixing hopper',16:'Chemical store',19:'VFD and MCC room',21:'Oil storage',22:'East rack',23:'Fire room frontage',28:'Diesel yard',29:'Disposal pit'};
+ const panel=document.createElement('dialog');
+ panel.id='groupInspection';
+ panel.setAttribute('aria-labelledby','hseGroupName');
+ panel.innerHTML=`<header><div><small></small><h2 id="hseGroupName"></h2></div><button class="dismiss" aria-label="Close inspection">×</button></header>
+ <div class="rows" tabindex="0"></div><footer><span></span><button>Continue walking</button></footer>
+ <button hidden class="zoom" aria-label="Close enlarged photo"><img alt=""><span>×</span></button>`;
+ document.body.append(panel);
+ const q=s=>panel.querySelector(s),rows=q('.rows'),zoom=q('.zoom');
+ const make=(parent,tag,cls,content)=>{
+  const el=document.createElement(tag);el.className=cls;
+  if(content)el.textContent=content;
+  parent.append(el);return el
+ };
+ let selected;
+ function closePhoto(){
+  zoom.hidden=true;zoom.firstChild.removeAttribute('src');
+  if(selected)selected.focus({preventScroll:true});
+  selected=null
+ }
+ zoom.onclick=closePhoto;
+ q('.dismiss').onclick=q('footer button').onclick=()=>POP.close();
+ panel.oncancel=e=>{e.preventDefault();if(!zoom.hidden)closePhoto();else POP.close()};
+ panel.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();if(!zoom.hidden)closePhoto();else POP.close()}
+ });
+ function open(group){
+  const n=Number(group.id.slice(-3));
+  q('small').textContent='HSE INSPECTION   /   '+group.id;
+  q('h2').textContent=group.title;
+  q('footer span').textContent=group.rows.length+' inspection '+(group.rows.length===1?'row':'rows')+(proxies[n]?' · Nearby marker at '+proxies[n]:'');
+  rows.replaceChildren();
+  const cols=make(rows,'div','hseCols');
+  for(const name of ['Photo','Inspection content','Hazard classification'])make(cols,'span','',name);
+  for(const item of group.rows){
+   const row=make(rows,'article',''),photos=make(row,'div','photos');
+   for(const id of item.photos){
+    const btn=make(photos,'button','thumb'),img=make(btn,'img','');
+    img.alt='Reference photo for '+item.id;img.loading='lazy';img.src=images[id];
+    btn.onclick=()=>{
+     selected=btn;zoom.firstChild.src=img.src;zoom.firstChild.alt=img.alt;
+     zoom.hidden=false;zoom.focus()
+    }
+   }
+   if(!item.photos.length)make(photos,'span','','—');
+   const body=make(row,'div','');
+   make(body,'strong','',item.id+(item.part&&item.part!==group.title?' · '+item.part:''));
+   make(body,'div','',item.text||'Inspection text missing in the source document.');
+   const tone={'Hazard factor':'factor','General hidden hazard':'general','Major hidden hazard':'major','Serious management violation':'major','General management violation':'violation','General operational violation':'violation'};
+   make(row,'span','badge '+(tone[item.hazard]||''),item.hazard)
+  }
+  for(const key in WK.keys)WK.keys[key]=false;
+  S.pop=S.popUnlock=true;S.jumpT=0;S.jx=S.jy=0;
+  if(document.pointerLockElement)document.exitPointerLock();
+  document.body.classList.add('pop');
+  panel.showModal();rows.scrollTop=0;rows.focus()
+ }
+ function dismiss(){
+  if(!panel.open)return;
+  closePhoto();panel.close();rows.replaceChildren()
+ }
+ const layer=new THREE.Group();
+ layer.name='HSE inspection points';layer.visible=false;
+ const markers=[];
+ function build(){
+  const mat=(color,opacity,map=null)=>new THREE.MeshBasicMaterial({color,map,opacity,transparent:true,depthWrite:false,side:THREE.DoubleSide});
+  const cv=document.createElement('canvas');cv.width=8;cv.height=128;
+  const ctx=cv.getContext('2d'),fade=ctx.createLinearGradient(0,0,0,128);
+  fade.addColorStop(0,'rgba(255,255,255,0)');fade.addColorStop(1,'white');ctx.fillStyle=fade;ctx.fillRect(0,0,8,128);
+  const ring=new THREE.RingGeometry(.85,.92,48),disc=new THREE.CircleGeometry(.84,48);
+  const beam=new THREE.CylinderGeometry(.85,.85,1.85,48,1,true);
+  const light=mat(0xff72db,.46,new THREE.CanvasTexture(cv)),rim=mat(0xffb8f1,.96),pool=mat(0xff42bb,.33);
+  const glow=document.createElement('canvas');glow.width=glow.height=128;
+  const brush=glow.getContext('2d'),halo=brush.createRadialGradient(64,64,0,64,64,64);
+  halo.addColorStop(0,'#fff');halo.addColorStop(.35,'#ffd5f6b0');halo.addColorStop(1,'#ff44bb00');
+  brush.fillStyle=halo;brush.fillRect(0,0,128,128);
+  const aura=mat(0xffabed,.72,new THREE.CanvasTexture(glow));
+  aura.blending=THREE.AdditiveBlending;
+  const plane=new THREE.PlaneGeometry(1.8,1.8);
+  const shape=new THREE.Shape([[-.15,.55],[.15,.55],[.15,.018],[.4,.018],[0,-.48],[-.4,.018],[-.15,.018]].map(([x,y])=>new THREE.Vector2(x,y)));
+  const arrow=new THREE.ExtrudeGeometry(shape,{depth:.11,bevelThickness:.032,bevelSize:.032,bevelSegments:2});
+  const pink=new THREE.MeshBasicMaterial({color:0xff56be}),edge=new THREE.MeshBasicMaterial({color:0xb31978});
+  for(const group of groups){
+   const root=new THREE.Group();root.name=group.id;root.position.set(...locations[group.id]);layer.add(root);
+   function add(geo,m,y,flat=false){
+    const o=new THREE.Mesh(geo,m);o.raycast=()=>{};o.position.y=y;if(flat)o.rotation.x=-Math.PI/2;root.add(o);return o
+   }
+   add(ring,rim,.038,true);add(disc,pool,.033,true);add(beam,light,.95);
+   const pointer=add(arrow,[pink,edge],1.72);
+   pointer.scale.setScalar(.86);
+   const bloom=add(plane,aura,1.72);
+   markers.push({group,root,arrow:pointer,bloom})
+  }
+  scene.add(layer)
+ }
+ let enabled=false,inside=null;
+ button.onclick=()=>{
+  enabled=!enabled;
+  if(enabled&&!markers.length)build();
+  layer.visible=enabled;inside=null;button.setAttribute('aria-pressed',String(enabled))
+ };
+ function tick(t){
+  if(!enabled)return;
+  layer.visible=!(S.scr||S.inspecting||S.pop);
+  if(!layer.visible)return;
+  if(!S.on)inside=null;
+  for(const m of markers){
+   const p=m.root.position;
+   m.arrow.position.y=1.75+.12*Math.sin(2.7*t);
+   m.arrow.quaternion.copy(camera.quaternion);
+   m.bloom.position.y=m.arrow.position.y;
+   m.bloom.quaternion.copy(camera.quaternion);
+   const d=Math.hypot(p.x-S.x,p.z-S.z),dy=Math.abs(p.y-S.y);
+   if(inside===m&&(d>1.2||dy>1.1))inside=null;
+   if(S.on&&!inside&&S.grounded&&!S.slide&&!S.climb&&!S.zip&&!S.sd&&d<=.9&&dy<.55){
+    inside=m;layer.visible=false;open(m.group);break
+   }
+  }
+ }
+ return {tick,dismiss}
+})();
 
 // src/hse/crane.js
 // ===================== CRANE DANGER ZONE WARNING (3-3-3 rule) =====================
@@ -4941,7 +5143,7 @@ LN.forEach((l,j)=>{
 });
 const pb=by-8.1;pipe.scale.y=pb+5;pipe.position.y=(pb-5)/2;
 if(!hose.geometry.attributes.position||!MOB||PF.n%3===0||!op)followRotaryHose(by);
-MS.tick(t);MS.drive(runTime);MEET.tick(t,dt);DMK.tick(t);SDS.tick(t);CWT.tick(t,dt);
+MS.tick(t);MS.drive(runTime);MEET.tick(t,dt);DMK.tick(t);HSEStops.tick(t);SDS.tick(t);CWT.tick(t,dt);
 if(WK.on&&!WK.S.orbit){if(!WK.S.inspecting)WK.step(dt)}else{const f=1-Math.exp(-6*Math.min(.1,dt));tg.lerp(tg2,f);di+=(di2-di)*f;
 camera.position.set(tg.x+di*Math.sin(ph)*Math.sin(th),tg.y+di*Math.cos(ph),tg.z+di*Math.sin(ph)*Math.cos(th));camera.lookAt(tg);camera.clearViewOffset();if(sid&&!$("side").classList.contains("closed")&&innerWidth>760)camera.setViewOffset(innerWidth,innerHeight,Math.min(178,innerWidth*.18),0,innerWidth,innerHeight)}
 if(sid&&(!hl.visible||["topdrive","block","rotary","standpipe","derrick"].includes(sid)||PF.n%24===0)){bx.makeEmpty();(sgs||reg[sid]||[]).forEach(g=>bx.expandByObject(g));hl.box.copy(bx)}

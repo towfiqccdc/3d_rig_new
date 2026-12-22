@@ -1,61 +1,92 @@
-// manual tong = Meshy AI hydraulic pipe clamp model (embedded GLB, 40k triangles, red): jaws toward the well, long handle outward, hanger eye on top where the cable from the sheave attaches
-let TGEO=null;
-function tong(s){const dx=s*Math.SQRT1_2,dz=Math.SQRT1_2,g=G('tongs',3*dx,FH+1,3*dz),rg=G('tongs');g.rotation.y=Math.atan2(-dz,dx);
-if(!TGEO){
-const HD=meshSpecs["tongs"];
-const {geometry:gg,p,ix}=decodeRigMesh("tongs",HD);
-
-const cl=new Float32Array(HD.n*3),c=new THREE.Color(),cd=new THREE.Color(0x14080a),cs=new THREE.Color(0xe0b8b8),[c1,c2]=tdCurv(p,ix,gg.attributes.normal.array,HD.n,2,9);
-for(let i=0;i<HD.n;i++){c.setHex(0xb01616);const cv=c1[i]/.0016+c2[i]/.012;c.lerp(cd,Math.max(0,Math.min(1,cv*.5))*.85).lerp(cs,Math.max(0,Math.min(1,-cv*.3))*.12);cl[i*3]=c.r;cl[i*3+1]=c.g;cl[i*3+2]=c.b}
-gg.setAttribute('color',new THREE.BufferAttribute(cl,3));gg.computeBoundingBox();gg.computeBoundingSphere();TGEO=gg}
-const sc=1.2,tm=new THREE.Mesh(TGEO,new THREE.MeshStandardMaterial({color:rigColors.white,vertexColors:true,roughness:.5,metalness:.35}));tm.scale.setScalar(sc);tm.position.set(-1.2+.5*sc,.43*sc,0);tm.castShadow=tm.receiveShadow=true;
-const bx=new THREE.Box3(),hv=new THREE.Vector3();tm.raycast=function(rc,hits){bx.copy(TGEO.boundingBox).applyMatrix4(this.matrixWorld);if(rc.ray.intersectBox(bx,hv))hits.push({distance:rc.ray.origin.distanceTo(hv),point:hv.clone(),object:this})};g.add(tm);
-// Inboard hanger and outboard return sheave sit below the first mast girt.
+// Local XY wheel plane. The cheeks tie the axle to the supporting steel.
+function rigLineBlock(parent,pos,r,start,arc,yaw=0){
+ const {ring,rod,steel,gold,iron}=floorKit,b=G(null,...pos,parent);
+ b.rotation.y=yaw;
+ rod(b,[0,0,-.045],[0,0,.045],r-.014,iron,28);
+ for(const t of [-1,1]){
+  ring(b,0,0,t*.041,r,.012,steel,'z');
+  B(b,.112,.39,.027,gold,0,.135,t*.076);
+ }
+ rod(b,[0,0,-.109],[0,0,.109],.039,steel);
+ add(b,new THREE.TorusGeometry(r,.012,8,32,arc),0x20252b,0,0,0).rotation.z=start;
+}
+// The live floor always represents drilling. Only the isolated connection
+// study engages the tongs, with no top drive turning the string.
+function tong(s){
 const {rod,ring,pad,steel,iron,gold,red,rubber}=floorKit;
-const frame=G(null,0,FH,0,rg),z=2.285*Math.SQRT1_2;
+const frame=G('tongs',0,FH,0),z=2.1-.715*Math.sin(.38);
 frame.scale.x=s;
 const bar=(a,b,r,c=iron)=>rod(frame,a,b,r,c);
-B(frame,2.77,.16,.19,0xe7e9e6,2.89,4.72,z,.46);
-B(frame,.13,.49,.42,steel,4.12,4.83,z);
-bar([4.12,4.9,z-.82],[2.63,4.72,z],.06,steel);
-bar([4.12,4.9,z+.82],[2.63,4.72,z],.06,steel);
-const r=.155,y=4.41,X=3.89;
-for(const x of [z+r,X-r]){
- bar([x,y,z-.074],[x,y,z+.074],r,iron);
- for(const t of [-1,1]){
-  ring(frame,x,y,z+t*.048,r,.014,steel,'z');
-  B(frame,.125,.38,.035,gold,x,y+.12,z+t*.095,.45);
+const layout=tongStroke.layout,h=1.12;
+const lever=TongKit.group(frame,2.56,h,1.91,'Parked tong');
+lever.rotation.y=-.52;
+const {pivot,latchPivot}=TongKit.lever(lever,1,.19,false);
+latchPivot.rotation.y=1.3;
+pivot.name='Open tong jaw';
+pivot.rotation.y=-1.52;
+const at=(u,v)=>TongKit.V(u,v,0).applyQuaternion(lever.quaternion).add(lever.position).toArray();
+const eye=at(.41,.51),end=at(layout.arm,0);
+const x=2.13,X=3.00,r=.155,y=14.51,seat=wAt(3);
+// Short braced hanger on the 15 m side girt, clear of the pipe setback.
+B(frame,seat-1.99,.22,.18,0xe7e9e6,(seat+1.99)/2,14.88,z);
+B(frame,.21,.32,.43,steel,seat,14.88,z);
+for(const t of [-1,1])bar([seat,14.88,z+t*.91],[2.23,14.88,z],.052,steel);
+rigLineBlock(frame,[x+r,y,z],r,Math.PI/2,Math.PI/2);
+rigLineBlock(frame,[X-r,y,z],r,0,Math.PI/2);
+bar(eye,[x,y,z],.012).name='Tong suspension';
+bar([x+r,y+r,z],[X-r,y+r,z],.012);
+bar([X,y,z],[X,6.5,z],.012);
+const toward=(a,b,t)=>a.map((u,i)=>u+(b[i]-u)*t);
+bar(toward(eye,[x,y,z],.003),toward(eye,[x,y,z],.014),.025,steel);
+// Guided basket carried on brackets from the 5 m and 10 m girts.
+for(const h of [5,10]){
+ const leg=wAt(h/5);
+ // Fork the upper bracket around the counterweight rope.
+ const sides=h===10?[-1,1]:[0];
+ for(const t of sides){
+  B(frame,leg-X+.18,.105,t?.18:.52,steel,(leg+X)/2,h-.11,z+t*.17);
+  B(frame,.41,.095,t?.125:.36,gold,X,h-.17,z+t*.12);
  }
- bar([x,y,z-.14],[x,y,z+.14],.045,steel)
 }
-bar([z,2.22,z],[z,y,z],.014);
-bar([z+r,y+r,z],[X-r,y+r,z],.014);
-bar([X,y,z],[X,3.57,z],.014);
-ring(frame,z,2.21,z,.05,.013,steel,'z');
-bar([z,2.27,z],[z,2.39,z],.028,steel);
-// Captive counterbalance with guide rails and bottom stop.
-for(const a of [-1,1]){
- B(frame,.042,2.44,.065,iron,X+a*.167,3.16,z);
- B(frame,.42,.07,.27,gold,X,3.16+a*1.19,z);
+for(const t of [-1,1])B(frame,.05,5,.06,iron,X,7.36,z+t*.161);
+bar([X,5.47,z],[X,6.39,z],.128,iron);
+for(const h of [5.48,5.65,6.19,6.39])bar([X,h-.04,z],[X,h+.04,z],.14,gold);
+bar([X,6.38,z],[X,6.52,z],.043,steel);
+// A short hook-back on the front mast leg holds the hanger away from well centre.
+const corner=wAt(1.56/5);
+B(frame,.35,.16,.35,steel,corner,1.56,corner);
+ring(frame,corner,1.56,corner-.205,.075,.016,gold,'x');
+const tie=[corner,1.56,corner-.25];
+bar(eye,tie,.014,rubber).name='Corner hook-back';
+bar(toward(eye,tie,.89),toward(eye,tie,.96),.025,steel);
+floorKit.line(frame,[toward(eye,tie,.96),[corner,1.51,corner-.24],
+ [corner,1.54,corner-.17],[corner,1.59,corner-.2]],.014,gold);
+// Three-dimensional unloaded leads. Place the ferrules on the same curves.
+function slackLine(name,a,b,sag,r){
+ const points=Array.from({length:9},(_,i)=>{
+  const t=i/8,p=toward(a,b,t);
+  p[1]-=4*sag*t*(1-t);
+  return p
+ });
+ const rope=floorKit.line(frame,points,r,rubber);
+ rope.name=name;
+ return t=>rope.geometry.parameters.path.getPoint(t).toArray()
 }
-bar([X,2.74,z],[X,3.5,z],.134,iron);
-for(const h of [2.82,3.43])bar([X,h-.045,z],[X,h+.045,z],.137,gold);
-bar([X,3.48,z],[X,3.61,z],.044,steel);
-// Separate reaction post and compact line puller. Lines stay inside the work area.
-const end=[3.55*Math.SQRT1_2,1,3.55*Math.SQRT1_2];
-pad(frame,4.08,0,2.82,.58,.52);
-B(frame,.19,1.12,.19,iron,4.08,.61,2.82,.65);
-B(frame,.22,.12,.22,gold,4.08,1.13,2.82);
-bar([4.08,.65,2.82],[4.3,.07,2.82],.055);
-bar(end,[4.02,.96,2.82],.02);
-for(const x of [2.54,3.94])bar([x,.985,2.51+(x-2.51)*.205],[x+.1,.985,2.53+(x-2.51)*.205],.037,steel);
-ring(frame,4,.96,2.82,.068,.018,steel,'z');
-pad(frame,3.65,0,.12,.55,.68);
-B(frame,.26,.93,.32,iron,3.65,.52,.12);
-bar([3.8,1,-.18],[3.48,1,.52],.125,red);
-bar([3.48,1,.52],[3.38,1,.72],.07,steel);
-bar([3.38,1,.72],end,.015,rubber);
-bar([3.38,1,.72],[3.34,1,.804],.034,steel);
+const [cx,cz]=siteLayout.drawworks;
+const headX=layout.x+s*cx,postX=layout.postX+s*cx,postZ=cz+layout.postZ-layout.z;
+const head=TongKit.cathead(frame,headX,cz,1.46);
+head.base.name=s<0?'Make-up cathead':'Break-out cathead';
+head.base.rotation.y=Math.atan2(end[0]-headX,end[2]-cz);
+const cable=slackLine('Tong pull line',[headX,1.46,cz],end,.54,.014);
+bar(cable(.285),cable(.315),.043,steel);
+bar(cable(.293),cable(.307),.051,gold);
+bar(cable(.974),cable(.993),.028,steel);
+pad(frame,postX,0,postZ,.46,.48);
+B(frame,.17,1.06,.17,iron,postX,.59,postZ);
+B(frame,.2,.08,.2,gold,postX,1.15,postZ);
+const anchor=[postX,1.06,postZ+.119];
+ring(frame,...anchor,.059,.014,steel,'z');
+slackLine('Backup restraint',anchor,at(layout.arm-.09,0),.47,.015);
 }
 // Single utility air tugger. The fall is parked beside the winch.
 {
@@ -94,7 +125,7 @@ bar([3.38,1,.72],[3.34,1,.804],.034,steel);
  ax(.52,.738,.63,0,.207,red);
  ring(g,.71,.63,0,.21,.019,iron,'x');
  for(let i=0;i<=9;i++){
-   const a=i*.26-.94;
+   const a=i*.21-.52;
    ax(-.426,.426,.63+.352*Math.cos(a),.352*Math.sin(a),.013,gold)
  }
  B(g,.23,.15,.23,iron,-.63,.82,.19);
@@ -106,29 +137,34 @@ bar([3.38,1,.72],[3.34,1,.804],.034,steel);
  for(const y of [.065,.22,.305])C(station,.04,.04,.05,0xc59743,-.52,y,.17);
  B(station,.09,.08,.09,steel,-.52,.26,.17);
  B(station,.16,.023,.04,red,-.47,.26,.232);
- // Lead block cantilevered from the front-right mast node and side girt.
- const h=4.36,lead=-.225*size,fall=lead+.4,mid=lead+.2;
- const root=[wAt(1)-station.position.x,4.89,wAt(1)-station.position.z];
- const end=[.12,4.72,mid];
- const beam=(a,b,width)=>{
-   const v=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
-   const m=B(station,width,v.length(),width,0xe6ecef,...new THREE.Vector3(...a).addScaledVector(v,.5).toArray());
-   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize())
+ // Auxiliary sheave below a braced extension of the right crown beam.
+ const rig=G(null,-6.05,0,-5.23,station);
+ const beam=(a,b,w)=>{
+  const u=new THREE.Vector3(...a),d=new THREE.Vector3(...b).sub(u);
+  B(rig,w,d.length(),w,0xe6ecef,...u.addScaledVector(d,.5).toArray())
+   .quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
  };
- beam(root,end,.17);
- beam([root[0],4.89,root[2]-.92],[-.15,4.74,mid-.15],.095);
- B(station,.36,.11,.24,steel,0,4.69,mid);
- const axle=(a,b,r,c)=>rod(station,[a,h,mid],[b,h,mid],r,c,28);
- axle(-.07,.07,.2,iron);
- for(const s of [-1,1]){
-   B(station,.036,.46,.15,gold,s*.093,h+.13,mid);
-   ring(station,s*.05,h,mid,.2,.016,steel,'x')
- }
- axle(-.14,.14,.05,iron);
- rod(station,[0,deck+size*.63,lead],[0,h,lead],.012,iron);
- rod(station,[0,h,fall],[0,1.94,fall],.012,iron);
- C(station,.046,.046,.16,steel,0,1.86,fall);
- ring(station,0,1.75,fall,.047,.015,iron,'z');
- line(station,[[0,1.72,fall],[.025,1.66,fall],[-.048,1.594,fall],[-.088,1.636,fall],[-.078,1.675,fall]],.022,gold);
- rod(station,[-.078,1.675,fall],[.01,1.709,fall],.008,steel)
+ const hub=[2.15,44.50,1.28],seat=[2.15,44.92,1.28];
+ beam([1.1,45.08,1.1],seat,.2);
+ beam([1.1,45.08,.08],seat,.11);
+ beam([wAt(8.8),44,wAt(8.8)],seat,.105);
+ B(rig,.34,.15,.31,steel,...seat);
+ B(rig,.19,.12,.21,gold,2.15,44.81,1.28);
+ rigLineBlock(rig,hub,Math.SQRT2*.16,0,Math.PI,-Math.PI/4);
+ rod(rig,[6.05,deck+.63*size,5.23-.225*size],[2.31,44.5,1.44],.012,rubber).name='Tugger winding line';
+ const x=5.05,z=2.95;
+ rod(rig,[1.99,44.5,1.12],[x,1.64,z],.012,rubber).name='Tugger hook line';
+ // Weighted swivel and latched hook, parked at a dedicated eye.
+ const hook=G(null,x,0,z,rig);
+ C(hook,.029,.029,.145,steel,0,1.58,0);
+ C(hook,.063,.085,.18,iron,0,1.43,0);
+ for(const h of [1.37,1.48])C(hook,.084,.084,.026,gold,0,h,0);
+ C(hook,.04,.04,.08,steel,0,1.306,0);
+ ring(hook,0,1.244,0,.047,.015,iron,'z');
+ line(hook,[[0,1.21,0],[.035,1.12,0],[-.047,1.055,0],[-.09,1.09,0],[-.079,1.145,0]],.021,gold);
+ rod(hook,[-.079,1.145,0],[.01,1.195,0],.008,steel);
+ pad(hook,-.04,0,0,.31,.31);
+ B(hook,.09,.91,.09,iron,-.04,.51,0);
+ B(hook,.16,.04,.16,gold,-.04,.96,0);
+ ring(hook,-.04,1.045,0,.072,.014,steel,'x');
 }

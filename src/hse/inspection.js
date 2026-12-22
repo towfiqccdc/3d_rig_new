@@ -72,7 +72,7 @@ const open=id=>{
  showList('.uh',card.hazards);
  showList('.uc',card.controls);
 q('.go').textContent=S.on?'Continue walking':'Close';S.pop=true;S.popUnlock=true;try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}el.classList.add('on');document.body.classList.add('pop');q('.pb').scrollTop=0};
-const close=()=>{if(!S.pop)return;S.pop=false;S.popUnlock=false;if(S.on){S.keepWalk=true;S.scrEnd=performance.now()}el.classList.remove('on');el2.classList.remove('on');document.body.classList.remove('pop');document.dispatchEvent(new Event('pointerlockchange'));if(S.on&&!S.inspecting&&!TOUCH&&!document.pointerLockElement)try{const p=renderer.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
+const close=()=>{if(!S.pop)return;window.HSEStops?.dismiss();S.pop=false;S.popUnlock=false;if(S.on){S.keepWalk=true;S.scrEnd=performance.now()}el.classList.remove('on');el2.classList.remove('on');document.body.classList.remove('pop');document.dispatchEvent(new Event('pointerlockchange'));if(S.on&&!S.inspecting&&!TOUCH&&!document.pointerLockElement)try{const p=renderer.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
 const relock=e=>{e.preventDefault();close();try{const p=!S.inspecting&&!TOUCH&&renderer.domElement.requestPointerLock&&renderer.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}};
 q('.px').addEventListener('click',relock);q('.go').addEventListener('click',relock);el.addEventListener('click',e=>{if(e.target===el)relock(e)});el2.addEventListener('click',e=>{if(e.target===el2||e.target.tagName==='BUTTON')relock(e)});
 document.addEventListener('pointerlockchange',()=>{if(S.pop&&S.on&&!document.pointerLockElement&&!S.popUnlock)close()});
