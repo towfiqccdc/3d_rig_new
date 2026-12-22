@@ -67,5 +67,10 @@
     "slot2": "img/boards/generator_room_placeholder_1/slot2.png",
     "slot3": "img/boards/generator_room_placeholder_1/slot3.png",
     "slot4": "img/boards/generator_room_placeholder_1/slot4.png"
+  },
+  "vfd_placeholder_1": {
+    "slot1": "img/boards/vfd_placeholder_1/slot1.png",
+    "slot2": "img/boards/vfd_placeholder_1/slot2.png",
+    "slot3": "img/boards/vfd_placeholder_1/slot3.png"
   }
 }
