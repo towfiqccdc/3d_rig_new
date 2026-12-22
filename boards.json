@@ -5,12 +5,6 @@
     "slot3": "img/boards/mud_pump_back_placeholder_1/slot3.png",
     "slot4": "img/boards/mud_pump_back_placeholder_1/slot4.png"
   },
-  "mud_pump_front_placeholder_1": {
-    "slot1": "img/boards/mud_pump_front_placeholder_1/slot1.png",
-    "slot2": "img/boards/mud_pump_front_placeholder_1/slot2.png",
-    "slot3": "img/boards/mud_pump_front_placeholder_1/slot3.png",
-    "slot4": "img/boards/mud_pump_front_placeholder_1/slot4.png"
-  },
   "choke_manifold_placeholder_1": {
     "slot1": "img/boards/choke_manifold_placeholder_1/slot1.png",
     "slot2": "img/boards/choke_manifold_placeholder_1/slot2.png",
@@ -57,5 +51,10 @@
   "static_discharge_placeholder_1": {
     "slot1": "img/boards/static_discharge_placeholder_1/slot1.png",
     "slot2": "img/boards/static_discharge_placeholder_1/slot2.png"
+  },
+  "shaker_deck_placeholder_1": {
+    "slot1": "img/boards/shaker_deck_placeholder_1/slot1.png",
+    "slot2": "img/boards/shaker_deck_placeholder_1/slot2.png",
+    "slot3": "img/boards/shaker_deck_placeholder_1/slot3.png"
   }
 }
