@@ -21,7 +21,7 @@ B(g,.05,.05,2*hw,rigColors.slate,W/2+(big?1.6:1.1),Y+.9,z);[-1,0,1].forEach(k=>C
 const sz=z+hw;for(let k=0;k<4;k++)B(g,big?.9:.8,.06,.3,0x707b8a,dx,Y-.04-(k+1)*.2,sz+.15+k*.3,.5,.5);
 [-1,1].forEach(s=>{const x=dx+s*(big?.45:.4);strut(V3(x,Y+.9,sz),V3(x,Y+.1,sz+1.2),.025,rigColors.slate,g);strut(V3(x,Y,sz),V3(x,.1,sz+1.2),.03,rigColors.slate,g)});
 B(g,big?1.6:1.1,.05,.05,rigColors.slate,dx,Y+.9,z-hw)});
-if(cf.cross){B(g,.04,.5,.5,rigColors.offWhite,W/2+.1,Y+1.7,cf.cross);B(g,.05,.36,.1,0x1f9d55,W/2+.12,Y+1.7,cf.cross);B(g,.05,.1,.36,0x1f9d55,W/2+.12,Y+1.7,cf.cross);C(g,.09,.09,.45,rigColors.red,W/2+1.0,.45,cf.cross+.9,10,.4)}
+if(cf.cross){B(g,.04,.5,.5,rigColors.offWhite,W/2+.1,Y+1.7,cf.cross);B(g,.05,.36,.1,0x1f9d55,W/2+.12,Y+1.7,cf.cross);B(g,.05,.1,.36,0x1f9d55,W/2+.12,Y+1.7,cf.cross)}
 if(cf.skirt)B(g,W+.05,.78,Ln,0xd8c9a4,0,.5,0,.3,.9);else{[3.0,3.9].forEach(z=>[-1,1].forEach(s=>{C(g,.42,.42,.3,0x1c1f22,s*1.2,.42,z,16,.9).rotation.z=Math.PI/2;C(g,.18,.18,.32,rigColors.steel,s*1.2,.42,z,10,.5).rotation.z=Math.PI/2}));[3.0,3.9].forEach(z=>C(g,.06,.06,2.4,0x3f464d,0,.42,z,8,.6).rotation.z=Math.PI/2);[-1,1].forEach(s=>C(g,.06,.06,.5,0x3f464d,s*1.2,.6,-4.1,8,.6))}}
 trailer(siteLayout.trailersZ[0],{ac:[-2.4,2.4],win:[-2.3,3.4],back:[-3.2,.2,3.2],wac:[-1.6],doors:[[-3.6,0],[.6,1]]});
 trailer(siteLayout.trailersZ[1],{ac:[-2.4,2.4],win:[-3.4,3.4],back:[-3.4,0,3.4],wac:[],doors:[[0,1]],skirt:1});

@@ -49,5 +49,9 @@ function buildMudTanks({fittings, G, E, W, shM, YL, TL, TH, TB, TP, P3, PC, MB, 
   tank(4,W,-12.6,'TANK 4 - RESERVE (STORAGE)',[[-6.6,-18.6,1.5,D9,[[W,-9.5],[W,-15.5]]]],{n:'rail',s:'open',gE:[[5.9,-5.9]],gW:[[.6,-.6]],w:1});
   tank(5,W,-25.2,'TANK 5 - ACTIVE / MIXING (STORAGE)',[[-19.2,-24.8,1.6,D8,[[W+.9,-23.3]]],[-24.8,-31.2,1.55,D9,[[W,-28]]]],{n:'open',s:'stair',gE:[[5.9,-5.9]]});
   [[W,-18.9,'tank5']].forEach(q=>{const br=G(q[2],q[0],TP,q[1]);B(br,1.6,.08,.9,0x4a525a,0,0,0);[-.8,.8].forEach(x=>{[-.45,.45].forEach(z=>C(br,.035,.035,1.05,YL,x,.52,z,6,.5));[1.05,.55].forEach(h=>strut(P3(x,h,-.45),P3(x,h,.45),.03,YL,br))})});
+  // ten 8 kg dry-powder extinguishers strapped to the yellow handrails: six on the walkway rail (x 31.95), four on the west rails of tanks 4 and 5
+  {const fe=G(null,0,0,0),top=2.64,clip=(x,z,dx)=>B(fe,.13,.04,.07,rigColors.darkSteel,x+dx*.065,top+.46,z,.5,.5);
+   [24,20,16,12,8,3].forEach(i=>{const z=-31.2+i*(38.1/26);fireExt('dcp',fe,31.82,top,z,-Math.PI/2);clip(31.95,z,-1)});
+   [-9.1,-16.1,-22.2,-28.2].forEach(z=>{fireExt('dcp',fe,W-1.42,top,z,Math.PI/2);clip(W-1.55,z,1)})}
   const eq=G('tank3');pipe(eq,[[E,1,-18],[E,1,-19.8]],.11,PC);valve(eq,E,1,-18.9);[-22.5,-28].forEach(z=>{pipe(eq,[[25.2,1,z],[27.2,1,z]],.11,PC);valve(eq,26.2,1,z)});const e4=G('tank4');pipe(e4,[[25.2,1,-12.6],[27.2,1,-12.6]],.11,PC);valve(e4,26.2,1,-12.6);pipe(e4,[[W,1,-18],[W,1,-19.8]],.11,PC);valve(e4,W,1,-18.9);
 }

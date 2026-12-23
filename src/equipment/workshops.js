@@ -23,15 +23,12 @@ const door=()=>{[-1,1].forEach(u=>B(g,.07,DH,T+.04,rigColors.charcoal,DX+u*(DW/2
 const hx=DX-(DW/2+.02),lf=B(g,.05,DH-.04,DW-.04,0xa56a2c,hx,fy+DH/2,D/2+.05+(DW-.04)/2,.4,.6);B(g,.08,.1,.05,0xd1d5db,hx+.05,fy+1.0,D/2+DW-.2);
 B(g,DW+.2,.06,.55,BR,DX,fy+DH+.2,D/2+.3,.3,.6);B(g,.3,.25,.1,0xf5f5f5,DX,fy+DH+.45,D/2+.1);B(g,.1,.1,.1,0xfff3b0,DX,fy+DH+.57,D/2+.15)};
 const stepP=x=>{B(g,1.7,.12,.6,rigColors.frameSteel,x,.14,D/2+.5,.5,.6);B(g,1.7,.06,.6,rigColors.charcoal,x,.2,D/2+.5)};
-const extg=(x,z)=>{C(g,.09,.09,.45,RD,x,y0+1.0,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,y0+1.28,z,6,.5);B(g,.04,.05,.04,rigColors.ink,x+.05,y0+1.25,z)};
 const bin=(x,z,c)=>{C(g,.28,.24,.8,c,x,.4,z,14,.3,.7);C(g,.3,.3,.05,0x1f2937,x,.82,z,14,.4)};
-// inside: fire extinguisher by the door (both)
-{const x=DX+1.25,z=D/2-T-.1;C(g,.09,.09,.45,RD,x,fy+.55,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,fy+.83,z,6,.5)}
 door();stepP(DX);
 ra(-2.2,.2);
 B(g,3.2,2.25,.06,0x3a3f45,.6,y0+1.17,D/2+.02);for(let k=0;k<14;k++)B(g,3.1,.05,.04,0xa0a6ad,.6,y0+.2+k*.15,D/2+.07,.7,.4);B(g,3.4,.18,.8,BR,.6,y0+2.4,D/2+.45,.3,.6);B(g,3.4,.5,.06,BR,.6,y0+2.55,D/2+.85,.3,.6);[-1.6,1.6].forEach(u=>B(g,.06,.06,.7,rigColors.graphite,.6+u,y0+2.2,D/2+.45));
 B(g,3.2,2.25,.03,0x3a3f45,.6,y0+1.17,D/2-T-.02);   // shutter seen from inside
-extg(-2.55-.3,D/2+.1);bin(-2.4-.2,D/2+.7,0x2563eb);B(g,.45,.35,.2,rigColors.paleGrey,3.9,y0+1.6,D/2+.02);
+bin(-2.4-.2,D/2+.7,0x2563eb);B(g,.45,.35,.2,rigColors.paleGrey,3.9,y0+1.6,D/2+.02);
 B(g,.25,.18,.1,0xfff3b0,-3.4,y0+2.78,D/2+.12);
 workshopKit(g,fy,D,T)
 }

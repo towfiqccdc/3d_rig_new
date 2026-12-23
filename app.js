@@ -760,8 +760,9 @@ g=G('dhtools',0,0,0,g0);// 3) blue shelf unit with tool boxes and a green wrench
 {const ez=UZ(-L/2+T+.28),sx=.85;if(s<0){[0,1].forEach(a=>B(g,1.3,.04,.5,rigColors.blue,sx,.5+a*.75,ez,.5,.4));B(g,1.3,.04,.5,rigColors.blue,sx,2.0,ez,.5,.4);[-.63,.63].forEach(d=>B(g,.04,1.55,.5,rigColors.blue,sx+d,1.25,ez,.5,.4));B(g,1.3,1.55,.03,rigColors.blue,sx,1.25,ez+UZ(-.23),.5,.4)
  B(g,.5,.25,.35,0xe8641e,sx-.35,.65,ez);B(g,.5,.25,.35,0xe8641e,sx+.2,.65,ez);B(g,.45,.3,.35,0xf2c200,sx-.3,1.42,ez);B(g,.4,.22,.3,0x9ca3af,sx+.25,1.38,ez);B(g,.5,.22,.35,0xe8641e,sx,2.13,ez);B(g,.3,.4,.2,0x2563eb,sx+.35,.9,ez+UZ(.05))}
  const cx=-.75;B(g,.9,1.7,.4,0x2f6f3a,cx,.9,ez+UZ(.05),.5,.4);B(g,.8,1.6,.03,0x3f8a4a,cx,.9,ez+UZ(.2),.5,.4);for(let k=0;k<10;k++)B(g,.03,.32-k*.012,.03,0xc0c4c8,cx-.3+k*.067,1.25,ez+UZ(.22),.3,.7);[-.25,0,.25].forEach(d=>B(g,.1,.1,.06,0x9ca3af,cx+d*1.4,.55,ez+UZ(.22)));B(g,.5,.38,.02,0xf5f5f5,cx-.1,1.55,ez+UZ(.26))}
-g=G(s<0?'dhsafety':null,0,0,0,g0);// 4) two dry-powder extinguishers and four breathing-apparatus (SCBA) sets on the near end wall
-if(s<0){const ez=UZ(L/2-T-.1);B(g,2.2,.06,.1,rigColors.frameSteel,0,.4,ez);[-.8,-.5].forEach(x=>{C(g,.09,.09,.5,RD,x,.7,ez,10,.4);C(g,.035,.035,.1,rigColors.ink,x,1.0,ez,6,.5);B(g,.04,.12,.14,rigColors.ink,x+.05,.98,ez)});
+g=G(s<0?'dhsafety':null,0,0,0,g0);// 4) left doghouse: one 8 kg dry-powder extinguisher and four breathing-apparatus (SCBA) sets on the near end wall; right doghouse: one dry-powder and one CO2 extinguisher
+if(s>0){const ez=UZ(L/2-T-.1);fireExt('dcp',g,-.8,0,ez-.1,Math.PI);fireExt('co2',g,-.4,0,ez-.1,Math.PI)}
+if(s<0){const ez=UZ(L/2-T-.1);B(g,2.2,.06,.1,rigColors.frameSteel,0,.4,ez);fireExt('dcp',g,-.8,0,ez-UZ(.1),s<0?0:Math.PI);
  for(let k=0;k<4;k++){const x=-.1+k*.4;C(g,.11,.11,.55,YL,x,.75,ez,12,.4);B(g,.2,.3,.06,0x1f2937,x,.55,ez+UZ(-.09));B(g,.17,.17,.12,rigColors.ink,x,1.2,ez+UZ(-.02));C(g,.05,.05,.04,0x7aa7c7,x,1.22,ez+UZ(-.09),8,.2)}
  B(g,.06,.06,2.2,rigColors.grey,0,1.1,ez);}
 g=G('dheye',0,0,0,g0);// 5) emergency eyewash on the near end wall, hand-tool outline board, water cooler
@@ -1115,9 +1116,9 @@ C(g,.16,.16,.7,rigColors.grey,px-.15,.65,cz+.5,14,.6);pl([[px-.15,.7,cz],[px-.15
 C(g,.35,.35,.3,rigColors.red,px-.2,1.1,cz+1.9,18,.5).rotation.z=Math.PI/2;add(g,new THREE.TorusGeometry(.38,.06,8,20),rigColors.ink,px-.2,1.1,cz+1.9,.2,.9).rotation.y=Math.PI/2;[-.22,.22].forEach(u=>B(g,.05,1.2,.6,SKc,px-.2+u,.6,cz+1.9,.6,.5));
 B(g,.12,.3,.1,rigColors.frameSteel,px+.6,1.0,cz+1.5);C(g,.03,.03,.3,rigColors.ink,px+.6,1.15,cz+1.5,8,.6).rotation.z=Math.PI/2;
 B(g,.2,.3,.12,YL,px+.95,1.3,cz-1.2);C(g,.05,.05,.04,rigColors.red,px+.95,1.3,cz-1.13,10,.4).rotation.x=Math.PI/2;C(g,.04,.04,1.3,rigColors.frameSteel,px+.95,.65,cz-1.2,6,.6);
-// static earthing point with copper strap and earth rod, extinguishers, spill kit
+// static earthing point with copper strap and earth rod, two 50 kg wheeled dry-powder extinguishers, spill kit
 C(g,.04,.04,1,rigColors.frameSteel,x0+1.5,.5,cz-2,6,.6);B(g,.4,.25,.08,CUc,x0+1.5,1.0,cz-2,.8,.4);strut(V(x0+1.5,.9,cz-2),V(x0+1.5,.1,cz-1.6),.015,CUc,g);C(g,.012,.012,1,CUc,x0+1.5,.05,cz-1.6,6,.8);
-[[x0+1.3,z0+1.3],[px+.9,cz+2.8],[cx+6.4,z1-1.2]].forEach(q=>{C(g,.1,.1,.5,rigColors.red,q[0],.45,q[1],10,.4);C(g,.04,.04,.12,SKc,q[0],.76,q[1],6,.5);B(g,.3,.05,.3,rigColors.darkSteel,q[0],.1,q[1])});
+[[x0+1.3,z0+1.3],[cx+6.4,z1-1.2]].forEach(q=>fireExt('w50',g,q[0],.1,q[1],Math.atan2(cx-q[0],cz-q[1])));
 B(g,.8,.55,.5,YL,x0+2.2,.35,z1-1,.4,.6);B(g,.82,.06,.52,SKc,x0+2.2,.65,z1-1,.4,.6);
 // signs on three sides and crash bollards at the corners
 locationSign(g,'DIESEL STORE',x0-1.3,1.9,cz+2.2,-Math.PI/2);locationSign(g,'DIESEL STORE',cx,1.9,z0-1.3,Math.PI);locationSign(g,'DIESEL STORE',cx,1.9,z1+1.3,0);
@@ -1131,6 +1132,9 @@ window.__loadGLB=window.__loadGLB||(f=>new Promise((ok,no)=>{const go=()=>new TH
 function loadAsset(file,parent,o){const w=G(o.id||null,o.x||0,o.y||0,o.z||0,parent);w.rotation.y=o.ry||0;w.userData.nocol=true;
 const PC=(window.__glbC=window.__glbC||{});PC[file]=PC[file]||window.__loadGLB('asset/'+file);PC[file].then(g=>{const m=g.scene.clone(true);m.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true;const ms=Array.isArray(q.material)?q.material:[q.material];ms.forEach(x=>{if(x.metalness>.3)x.metalness=.3;if(x.map&&x.color&&x.color.r<.3)x.color.set(1,1,1);if(o.tint&&o.tint[x.name]!=null){x.map=null;x.color.set(o.tint[x.name]);x.metalness=.35;x.roughness=.45;x.needsUpdate=true}})}});
 const b=new THREE.Box3().setFromObject(m),sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),s=o.h?o.h/sz.y:o.w/sz.x;m.scale.setScalar(s);m.position.set(-c.x*s,-b.min.y*s,-c.z*s);w.add(m)}).catch(e=>console.warn(file+' not loaded',e));return w}
+// fire extinguishers use the three GLB models in asset/ (label faces +z): dcp = 8 kg dry powder, co2 = 5 kg, w35 / w50 = wheeled dry powder units
+const FIRE_EXT={dcp:['fire_extinguisher_dcp.glb',.62],co2:['fire_extinguisher_co2.glb',.68],w35:['fire_extinguisher_wheeled_50kg.glb',1.2],w50:['fire_extinguisher_wheeled_50kg.glb',1.4]};
+function fireExt(type,parent,x,y,z,ry){const m=FIRE_EXT[type],w=loadAsset(m[0],parent,{x,y,z,ry:ry||0,h:m[1]});if(w)w.userData.fireExt=type;return w}
 
 // src/equipment/workshops.js
 function workshop(id,cx,cz){const g=G(id,cx,0,cz),W=9,D=5.0,H=2.8,y0=.3,T=.12,fy=y0+.06,col=0xe6d9b8,rib=0xd3c49b,roofc=0x8a8f94,BR=0x5a3a22,RD=rigColors.red,WH=0xeceff2,IN=0xf1eee4,
@@ -1158,15 +1162,12 @@ const door=()=>{[-1,1].forEach(u=>B(g,.07,DH,T+.04,rigColors.charcoal,DX+u*(DW/2
 const hx=DX-(DW/2+.02),lf=B(g,.05,DH-.04,DW-.04,0xa56a2c,hx,fy+DH/2,D/2+.05+(DW-.04)/2,.4,.6);B(g,.08,.1,.05,0xd1d5db,hx+.05,fy+1.0,D/2+DW-.2);
 B(g,DW+.2,.06,.55,BR,DX,fy+DH+.2,D/2+.3,.3,.6);B(g,.3,.25,.1,0xf5f5f5,DX,fy+DH+.45,D/2+.1);B(g,.1,.1,.1,0xfff3b0,DX,fy+DH+.57,D/2+.15)};
 const stepP=x=>{B(g,1.7,.12,.6,rigColors.frameSteel,x,.14,D/2+.5,.5,.6);B(g,1.7,.06,.6,rigColors.charcoal,x,.2,D/2+.5)};
-const extg=(x,z)=>{C(g,.09,.09,.45,RD,x,y0+1.0,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,y0+1.28,z,6,.5);B(g,.04,.05,.04,rigColors.ink,x+.05,y0+1.25,z)};
 const bin=(x,z,c)=>{C(g,.28,.24,.8,c,x,.4,z,14,.3,.7);C(g,.3,.3,.05,0x1f2937,x,.82,z,14,.4)};
-// inside: fire extinguisher by the door (both)
-{const x=DX+1.25,z=D/2-T-.1;C(g,.09,.09,.45,RD,x,fy+.55,z,10,.4);C(g,.035,.035,.1,rigColors.ink,x,fy+.83,z,6,.5)}
 door();stepP(DX);
 ra(-2.2,.2);
 B(g,3.2,2.25,.06,0x3a3f45,.6,y0+1.17,D/2+.02);for(let k=0;k<14;k++)B(g,3.1,.05,.04,0xa0a6ad,.6,y0+.2+k*.15,D/2+.07,.7,.4);B(g,3.4,.18,.8,BR,.6,y0+2.4,D/2+.45,.3,.6);B(g,3.4,.5,.06,BR,.6,y0+2.55,D/2+.85,.3,.6);[-1.6,1.6].forEach(u=>B(g,.06,.06,.7,rigColors.graphite,.6+u,y0+2.2,D/2+.45));
 B(g,3.2,2.25,.03,0x3a3f45,.6,y0+1.17,D/2-T-.02);   // shutter seen from inside
-extg(-2.55-.3,D/2+.1);bin(-2.4-.2,D/2+.7,0x2563eb);B(g,.45,.35,.2,rigColors.paleGrey,3.9,y0+1.6,D/2+.02);
+bin(-2.4-.2,D/2+.7,0x2563eb);B(g,.45,.35,.2,rigColors.paleGrey,3.9,y0+1.6,D/2+.02);
 B(g,.25,.18,.1,0xfff3b0,-3.4,y0+2.78,D/2+.12);
 workshopKit(g,fy,D,T)
 }
@@ -1506,7 +1507,7 @@ for(let k=0;k<5;k++)B(g,1.4,.06,.03,K,x0+w*.88,2.6+k*.14,zf+.04);[x0+w*.2,x0+w*.
 // signs, eyewash, extinguishers, spill kit and drum stand outside; kerb ramp
 locationSign(g,'CHEMICAL STORE',x0+w*.52,2.3,z1+1.4,0);
 C(g,.04,.04,1.1,ST,x0+w*.55+1.3,.55,z1+.5,6,.5);B(g,.35,.15,.35,0x15803d,x0+w*.55+1.3,1.1,z1+.5,.5,.4);B(g,.5,.3,.3,0x15803d,x0+w*.55+1.3,.9,z1+.2);
-[x0+w*.55,x0+w*.9].forEach(x=>{C(g,.1,.1,.5,RD,x,.75,z1+.14,10,.4);C(g,.04,.04,.12,K,x,1.05,z1+.14,6,.5)});B(g,.8,.55,.5,YE,x0+w*.2,.55,z1+.4,.4,.6);
+B(g,.8,.55,.5,YE,x0+w*.2,.55,z1+.4,.4,.6);
 B(g,2.6,.2,1.6,0x8d8a82,x0+w*.35,.1,z1+1,.1,.9);
 for(let k=0;k<3;k++)[0,1].forEach(r=>{C(g,.29,.29,.88,[rigColors.blue,rigColors.red,0xf59e0b][k],x1+1.2,.44+r*.9,z0+1+k*.8,16,.5)});
 }
@@ -2793,7 +2794,7 @@ function buildKoomey({DK, ST, MB, shell, louver, sign, dial, ext, steps}) {
   B(g,.9,2,.06,0x7d8a8a,1,1.4,d/2+.07,.3,.5);B(g,.4,.4,.07,0x1b2833,1,1.9,d/2+.09,.1,.3);B(g,.3,.05,.06,rigColors.charcoal,.6,1.35,d/2+.11);B(g,1.4,.06,.9,0x55688a,1,2.55,d/2+.5,.4,.5).rotation.x=-.1;[-.6,.6].forEach(s=>C(g,.03,.03,1.4,0x4b5563,1+s,1.8,d/2+.9,6,.6));steps(g,1,d/2+.35,1);
   louver(g,-w/2-.05,2,-1.2,1.2,.9,'x');louver(g,-w/2-.05,2,1.2,1.2,.9,'x');B(g,.9,.5,.9,ST,-1,3.5,-1,.6,.5);C(g,.5,.5,.1,rigColors.charcoal,-1,3.78,-1,16,.6);[0,1,2].forEach(k=>B(g,.9,.02,.04,ST,-1,3.8,-1).rotation.y=k*Math.PI/3);C(g,.06,.06,.7,ST,1.3,3.6,-1.5,8,.6);
   C(g,.04,.04,3,rigColors.darkSteel,1.9,1.85,d/2+.3,6,.6);B(g,.3,.2,.2,rigColors.yellow,1.9,3.35,d/2+.3);B(g,.4,.04,.04,rigColors.darkSteel,1.7,3.3,d/2+.3);
-  B(g,.1,.9,1.3,rigColors.darkSteel,w/2+.09,1.2,0);[-.2,-.1,0,.1,.2].forEach(k=>C(g,.05,.05,.3,rigColors.ink,w/2+.2,1.2+k*2,k*3,8,.9).rotation.z=Math.PI/2);sign(g,'BOP CONTROL UNIT',-.9,1.7,d/2+.1,0);ext(g,-1.6,d/2+.3);
+  B(g,.1,.9,1.3,rigColors.darkSteel,w/2+.09,1.2,0);[-.2,-.1,0,.1,.2].forEach(k=>C(g,.05,.05,.3,rigColors.ink,w/2+.2,1.2+k*2,k*3,8,.9).rotation.z=Math.PI/2);sign(g,'BOP CONTROL UNIT',-.9,1.7,d/2+.1,0);
   // interior: two banks of 6 accumulator bottles with manifold, electric triplex pump + air pump, reservoir, control manifold panel with gauges and valves
   [0,1].forEach(r=>{const x=-1.65+r*.55;B(g,.45,.08,4.5,DK,x,.4,0,.6);for(let k=0;k<6;k++){const z=-2.05+k*.72;C(g,.17,.17,1.45,rigColors.red,x,1.15,z,14,.4);[.42,1.88].forEach(y=>add(g,new THREE.SphereGeometry(.17,10,6),rigColors.red,x,y,z,.3,.5));C(g,.025,.025,.2,ST,x,2.0,z,6,.7)}C(g,.04,.04,4.4,ST,x,2.1,0,6,.7).rotation.x=Math.PI/2});
   B(g,.8,.5,.55,rigColors.grey,.2,.7,-1.8,.6,.4);C(g,.2,.2,.6,MB,.8,.7,-1.8,14,.5).rotation.z=Math.PI/2;C(g,.15,.15,.5,0xd9a21b,.3,.7,-.7,10,.5);B(g,1,.65,.7,0x5f6a75,.3,.75,.9,.6,.4);C(g,.06,.06,.1,DK,.3,1.12,.9,8,.6);
@@ -2884,7 +2885,7 @@ function buildGeneratorRoom({YL, ST, MB, V3, shell, louver, sign, dial, ext, ste
   [[-1,-1],[1,1]].forEach(q=>{const s=q[1],gz=s*(hz+.2),cz2=s<0?-2.25:1.45;pp(g,[[-6.0,.8,cz2+s*.98],[-6.0,.8,s*hz]],.04,rigColors.blackSteel);B(g,.5,.55,.2,SK2,-6.0,.95,gz,.5,.5);C(g,.05,.05,.12,0xaab2ba,-6.0,.95,gz+s*.12,10,.6).rotation.x=Math.PI/2;C(g,.07,.07,.03,rigColors.red,-6.0,.95,gz+s*.19,10,.5).rotation.x=Math.PI/2;B(g,.05,.05,.05,CUc,-5.8,.8,gz+s*.11)});
   sign(g,'DIESEL FILL POINT',-6.0,2.2,-hz-.1,Math.PI);sign(g,'POWER HOUSE',-.4,2.4,hz+.1,0);
   B(g,.14,.22,.1,0xf59e0b,-1.2,3.5,-hz-.12);B(g,.14,.22,.1,0xf59e0b,-4.3,3.5,hz+.12);
-  ext(g,3.9,hz+.35);ext(g,-6.6,-hz-.35);ext(g,.9,3.7);ext(g,-7.3,3.7);ext(g,-7.3,-3.7);ext(g,7.2,-3.2);
+  ext(g,.9,3.8,'dcp',Math.PI);ext(g,-7.3,3.8,'dcp',Math.PI);ext(g,-7.3,-3.8,'dcp',0);ext(g,7.3,-3.8,'dcp',0);
 }
 
 // src/equipment/power/vfd.js
@@ -2895,7 +2896,7 @@ function buildVfdRoom({ST, V3, shell, louver, sign, ext, steps, SK2, CUc, LAMP, 
   [-3.6,-2.2].forEach(x=>{B(g,1.2,.75,.4,0xe9ecef,x,2.5,hz+.28,.1,.6);[-.28,.28].forEach(u=>{C(g,.24,.24,.03,SK2,x+u,2.5,hz+.5,18,.5).rotation.x=Math.PI/2;add(g,new THREE.TorusGeometry(.26,.015,6,18),ST,x+u,2.5,hz+.51,.6,.4)});strut(V3(x+.5,2.15,hz+.1),V3(x+.5,1.3,hz+.1),.03,CUc,g);strut(V3(x+.56,2.15,hz+.1),V3(x+.56,1.3,hz+.1),.04,rigColors.ink,g);C(g,.02,.02,.5,rigColors.paleGrey,x-.4,1.3,hz+.12,6,.6)});
   B(g,.95,2.1,.06,0x7d8a8a,2.4,Y0+1.1,hz+.07,.3,.5);B(g,.7,.05,.06,SK2,2.4,1.25,hz+.12);B(g,.3,.4,.07,0x1b2833,2.4,2.0,hz+.1,.1,.3);B(g,.2,.05,.05,SK2,2.4,2.2,hz+.12);steps(g,2.4,hz+.35,1);
   B(g,1.5,.06,.9,0x55688a,2.4,2.6,hz+.5,.4,.5).rotation.x=-.1;[-1,1].forEach(s=>C(g,.04,.04,1.5,0x4b5563,2.4+s*.7,1.8,hz+.9,6,.6));
-  sign(g,'VFD ROOM',3.9,2.3,hz+.1,0);ext(g,3.5,hz+.35);
+  sign(g,'VFD ROOM',3.9,2.3,hz+.1,0);ext(g,3.5,hz-.35,'co2',Math.PI);ext(g,-4.2,hz-.35,'co2',Math.PI);
   [[-3.1,.6,3],[-1.5,.9,4],[.5,.9,4]].forEach(q=>{B(g,q[1],.5,.12,rigColors.frameSteel,q[0],.75,-hz-.1,.6,.5);for(let k=0;k<q[2];k++)C(g,.05,.05,.1,rigColors.ink,q[0]-(q[2]-1)*.1+k*.2,.75,-hz-.17,8,.9).rotation.x=Math.PI/2});
   B(g,.12,.5,2,rigColors.frameSteel,-hx-.1,.75,-.65,.6,.5);[-1.55,-.85,-.15].forEach(u=>C(g,.05,.05,.1,rigColors.ink,-hx-.17,.75,u,8,.9).rotation.z=Math.PI/2);B(g,.08,.06,.06,CUc,-hx-.17,.55,.2);
   louver(g,hx+.05,2.2,0,1.2,.9,'x');
@@ -2907,7 +2908,7 @@ function buildVfdRoom({ST, V3, shell, louver, sign, ext, steps, SK2, CUc, LAMP, 
   C(g,.025,.025,.04,0x1f9d55,x-.25,Y0+1.8,-.58,8,.4).rotation.x=Math.PI/2;C(g,.025,.025,.04,rigColors.red,x-.15,Y0+1.8,-.58,8,.4).rotation.x=Math.PI/2;B(g,.2,.14,.02,0x0b0d10,x+.15,Y0+1.8,-.59);B(g,.95,.25,.6,ST,x,Y0+2.35,-1.25,.5,.5)}
   for(let i=0;i<4;i++){const x=-3.6+i*.9;B(g,.8,2.1,.8,0x2f3b4a,x,Y0+1.05,1.2,.5,.5);B(g,.74,1.9,.02,0x1d2a3a,x,Y0+1.05,.79);B(g,.04,.3,.04,SK2,x+.28,Y0+1.05,.77)}
   B(g,.9,1.4,1,0x2f3b4a,3.8,Y0+.7,1.0,.5,.5);for(let k=0;k<5;k++)B(g,.8,.03,.9,rigColors.pipeGrey,3.8,Y0+.2+k*.25,1.0);
-  B(g,.4,.5,.15,rigColors.red,-4.3,1.7,1.5,.4,.5);[-3,0,3].forEach(x=>{B(g,1.2,.05,.2,rigColors.offWhite,x,3.5,0).material=LAMP;B(g,1.2,.05,.2,rigColors.offWhite,x,3.5,.9).material=LAMP});roomLight(g,[[-2.8,3.0,0],[.6,3.0,0],[3.4,3.0,0]],0xfff0d0,1.25,6.5);exitDoor(g,hz,Y0);roomLight(g,[[2.4,2.6,hz-.6]],0xbfffd8,.6,3);ext(g,-4.0,1.5);
+  B(g,.4,.5,.15,rigColors.red,-4.3,1.7,1.5,.4,.5);[-3,0,3].forEach(x=>{B(g,1.2,.05,.2,rigColors.offWhite,x,3.5,0).material=LAMP;B(g,1.2,.05,.2,rigColors.offWhite,x,3.5,.9).material=LAMP});roomLight(g,[[-2.8,3.0,0],[.6,3.0,0],[3.4,3.0,0]],0xfff0d0,1.25,6.5);exitDoor(g,hz,Y0);roomLight(g,[[2.4,2.6,hz-.6]],0xbfffd8,.6,3);
 }
 
 // src/equipment/power/cable-trays.js
@@ -2955,7 +2956,7 @@ const rc=shade(col,.86);for(let x=-w/2+.6;x<w/2-.1;x+=.6)[-1,1].forEach(s=>B(g,.
 function louver(g,x,y,z,w,h,ax){const n=Math.floor(h/.16);if(ax=='x'){B(g,.06,h,w,rigColors.charcoal,x,y,z);for(let k=0;k<n;k++)B(g,.1,.03,w-.1,rigColors.pipeGrey,x+(x>0?.02:-.02),y-h/2+.1+k*.16,z).rotation.z=(x>0?-.3:.3)}else{B(g,w,h,.06,rigColors.charcoal,x,y,z);for(let k=0;k<n;k++)B(g,w-.1,.03,.1,rigColors.pipeGrey,x,y-h/2+.1+k*.16,z+(z>0?.02:-.02)).rotation.x=(z>0?.3:-.3)}}
 function sign(g,name,x,y,z,ry){locationSign(g,name,x,y,z,ry,1.1,false)}
 function dial(g,x,y,z){C(g,.1,.1,.04,rigColors.offWhite,x,y,z,14,.3).rotation.z=Math.PI/2;add(g,new THREE.TorusGeometry(.1,.015,6,14),rigColors.charcoal,x+.02,y,z,.5,.5).rotation.y=Math.PI/2;B(g,.015,.07,.01,rigColors.red,x+.03,y+.02,z)}
-function ext(g,x,z){C(g,.1,.1,.5,rigColors.red,x,.6,z,10,.4);C(g,.04,.04,.12,rigColors.charcoal,x,.91,z,6,.5);B(g,.3,.05,.3,rigColors.darkSteel,x,.35,z)}
+function ext(g,x,z,type,ry){return fireExt(type||'dcp',g,x,.37,z,ry==null?Math.atan2(-x,-z):ry)}
 const steps=(g,x,z,ax)=>{B(g,ax?1:.5,.06,ax?.5:1,0x707b8a,x,.28,z);B(g,ax?1:.4,.06,ax?.4:1,0x707b8a,x+(ax?0:.6),.1,z+(ax?.6:0))};
 const yard = { YL, DK, ST, MB, V3, shade, shell, louver, sign, dial, ext, steps };
 buildKoomey(yard);
@@ -2998,7 +2999,7 @@ B(g,.05,.05,2*hw,rigColors.slate,W/2+(big?1.6:1.1),Y+.9,z);[-1,0,1].forEach(k=>C
 const sz=z+hw;for(let k=0;k<4;k++)B(g,big?.9:.8,.06,.3,0x707b8a,dx,Y-.04-(k+1)*.2,sz+.15+k*.3,.5,.5);
 [-1,1].forEach(s=>{const x=dx+s*(big?.45:.4);strut(V3(x,Y+.9,sz),V3(x,Y+.1,sz+1.2),.025,rigColors.slate,g);strut(V3(x,Y,sz),V3(x,.1,sz+1.2),.03,rigColors.slate,g)});
 B(g,big?1.6:1.1,.05,.05,rigColors.slate,dx,Y+.9,z-hw)});
-if(cf.cross){B(g,.04,.5,.5,rigColors.offWhite,W/2+.1,Y+1.7,cf.cross);B(g,.05,.36,.1,0x1f9d55,W/2+.12,Y+1.7,cf.cross);B(g,.05,.1,.36,0x1f9d55,W/2+.12,Y+1.7,cf.cross);C(g,.09,.09,.45,rigColors.red,W/2+1.0,.45,cf.cross+.9,10,.4)}
+if(cf.cross){B(g,.04,.5,.5,rigColors.offWhite,W/2+.1,Y+1.7,cf.cross);B(g,.05,.36,.1,0x1f9d55,W/2+.12,Y+1.7,cf.cross);B(g,.05,.1,.36,0x1f9d55,W/2+.12,Y+1.7,cf.cross)}
 if(cf.skirt)B(g,W+.05,.78,Ln,0xd8c9a4,0,.5,0,.3,.9);else{[3.0,3.9].forEach(z=>[-1,1].forEach(s=>{C(g,.42,.42,.3,0x1c1f22,s*1.2,.42,z,16,.9).rotation.z=Math.PI/2;C(g,.18,.18,.32,rigColors.steel,s*1.2,.42,z,10,.5).rotation.z=Math.PI/2}));[3.0,3.9].forEach(z=>C(g,.06,.06,2.4,0x3f464d,0,.42,z,8,.6).rotation.z=Math.PI/2);[-1,1].forEach(s=>C(g,.06,.06,.5,0x3f464d,s*1.2,.6,-4.1,8,.6))}}
 trailer(siteLayout.trailersZ[0],{ac:[-2.4,2.4],win:[-2.3,3.4],back:[-3.2,.2,3.2],wac:[-1.6],doors:[[-3.6,0],[.6,1]]});
 trailer(siteLayout.trailersZ[1],{ac:[-2.4,2.4],win:[-3.4,3.4],back:[-3.4,0,3.4],wac:[],doors:[[0,1]],skirt:1});
@@ -3067,7 +3068,7 @@ const ok=q=>!(q[1]>5&&q[0]>-1.7&&q[0]<1.7);
 fq.forEach((q,i)=>{const n=fq[(i+1)%fq.length];if(!ok(q))return;C(pad,.04,.04,1.3,GRYc,q[0],.75,q[1],6,.6);if(ok(n))[.65,1.25].forEach(y=>strut(V(q[0],y,q[1]),V(n[0],y,n[1]),.02,0xf59e0b,pad))});
 [-1,1].forEach(s=>{C(pad,.07,.07,1.4,YLc,s*2.7,.8,HF,8,.5);C(pad,.075,.075,.1,GRYc,s*2.7,1.52,HF,8,.5)})}
 locationSign(pad,'CEMENT SILOS',3.6,1.9,5.9,0);locationSign(pad,'CEMENT SILOS',5.9,1.9,-1.5,Math.PI/2);
-[[-3.6,5.2],[3.6,5.2]].forEach(q=>{C(pad,.1,.1,.5,RDc,q[0],.5,q[1],10,.4);C(pad,.04,.04,.12,CH,q[0],.82,q[1],6,.5);B(pad,.3,.05,.3,GRYc,q[0],.13,q[1])});
+
 // ---- one cement silo: cylinder, cone hopper, braced four-leg frame, caged ladder, roof walkway with rail, fill line, filter, valve ----
 function silo(n,x,z,sd){const g=G('cementsilo',x,Y0+.1,z),R=1.3,LH=1.35,FY=3.2,TOP=7.6,fc=STEEL;
 C(g,R,R,4.4,SHELL,0,5.4,0,32,.25,.7);C(g,R,.24,2.2,0xc6c4bc,0,2.1,0,32,.25,.7);
@@ -3293,6 +3294,10 @@ function buildMudTanks({fittings, G, E, W, shM, YL, TL, TH, TB, TP, P3, PC, MB, 
   tank(4,W,-12.6,'TANK 4 - RESERVE (STORAGE)',[[-6.6,-18.6,1.5,D9,[[W,-9.5],[W,-15.5]]]],{n:'rail',s:'open',gE:[[5.9,-5.9]],gW:[[.6,-.6]],w:1});
   tank(5,W,-25.2,'TANK 5 - ACTIVE / MIXING (STORAGE)',[[-19.2,-24.8,1.6,D8,[[W+.9,-23.3]]],[-24.8,-31.2,1.55,D9,[[W,-28]]]],{n:'open',s:'stair',gE:[[5.9,-5.9]]});
   [[W,-18.9,'tank5']].forEach(q=>{const br=G(q[2],q[0],TP,q[1]);B(br,1.6,.08,.9,0x4a525a,0,0,0);[-.8,.8].forEach(x=>{[-.45,.45].forEach(z=>C(br,.035,.035,1.05,YL,x,.52,z,6,.5));[1.05,.55].forEach(h=>strut(P3(x,h,-.45),P3(x,h,.45),.03,YL,br))})});
+  // ten 8 kg dry-powder extinguishers strapped to the yellow handrails: six on the walkway rail (x 31.95), four on the west rails of tanks 4 and 5
+  {const fe=G(null,0,0,0),top=2.64,clip=(x,z,dx)=>B(fe,.13,.04,.07,rigColors.darkSteel,x+dx*.065,top+.46,z,.5,.5);
+   [24,20,16,12,8,3].forEach(i=>{const z=-31.2+i*(38.1/26);fireExt('dcp',fe,31.82,top,z,-Math.PI/2);clip(31.95,z,-1)});
+   [-9.1,-16.1,-22.2,-28.2].forEach(z=>{fireExt('dcp',fe,W-1.42,top,z,Math.PI/2);clip(W-1.55,z,1)})}
   const eq=G('tank3');pipe(eq,[[E,1,-18],[E,1,-19.8]],.11,PC);valve(eq,E,1,-18.9);[-22.5,-28].forEach(z=>{pipe(eq,[[25.2,1,z],[27.2,1,z]],.11,PC);valve(eq,26.2,1,z)});const e4=G('tank4');pipe(e4,[[25.2,1,-12.6],[27.2,1,-12.6]],.11,PC);valve(e4,26.2,1,-12.6);pipe(e4,[[W,1,-18],[W,1,-19.8]],.11,PC);valve(e4,W,1,-18.9);
 }
 
@@ -3954,18 +3959,6 @@ buildMudEyewash(kit);
 const drivePumps=buildMudPumps(kit);
 const pumpFeed=[tankPoint([14.5,.9,-22]),mudFeedBend,mudFeedInlet];
 buildPumpManifold({...kit,fixed,pumpFeed});
-// fire extinguishers as on the plan
-function extinguisher(x,z,id){
- const g=kit.G(id,x,.2,z);
- B(g,.34,.05,.34,DK,0,.025,0);
- C(g,.11,.11,.48,HR,0,.29,0);
- C(g,.047,.109,.075,HR,0,.56,0);
- C(g,.034,.034,.084,DK,0,.62,0);
- B(g,.17,.028,.045,DK,.04,.673,0);
- B(g,.128,.167,.012,0xfcf8ef,0,.34,.098);
- pipe(g,[[-.03,.62,0],[-.145,.55,0],[-.145,.21,0]],.015,DK);
-}
-extinguisher(26,7.2,'tank1');extinguisher(21,-22,'tank5');
 buildDisposalPit(solids);
 const tick = buildFlarePit(kit);
 buildMudFlowPaths({...solids,fixed,tankPoint,pumpFeed,chokeInlet});
@@ -4578,6 +4571,42 @@ return{get on(){return S.on},step,S,build,enter,leave,resumeWalk,inspectionKey,g
  plate.rotation.y=Math.PI;
  plate.position.set(door,FL+2.58,front-.103);
  decor.add(plate);
+ // ---- contents: 2 fire axes, 8 fire buckets, 6 shovels, 2 fire hooks, 3 x 35 kg and 10 x 8 kg dry powder, 2 x 5 kg CO2 ----
+ {
+  const inner=D/2-T,wz=inner-.04,Y=FL;   // back wall inner face at z=+inner
+  const wood=paint(0x8a5a2b),pole=paint(0xc9a227),bucketRed=paint(0xd11f26),white=paint(0xf4f4f1);
+  const add=(geo,m,x,y,z,p=decor,rx=0,rz=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+  const cyl=(r,h,seg=10)=>new THREE.CylinderGeometry(r,r,h,seg),bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+  // tool wall (x -6.3 .. -3.3): backing board, shovel bar, two hook poles on brackets
+  add(bx(3.0,1.6,.04),dark,-4.8,Y+1.35,wz+.02);
+  add(bx(2.8,.05,.06),steel,-4.8,Y+1.95,wz-.02);                           // shovel bar
+  const shG=[cyl(.016,1.0),bx(.19,.28,.012),bx(.12,.03,.03)];
+  for(let i=0;i<6;i++){const x=-6.0+i*.3,gr=new THREE.Group();gr.position.set(x,Y+1.93,wz-.05);decor.add(gr);
+   add(shG[0],wood,0,-.5,0,gr);add(shG[1],steel,0,-1.14,0,gr);add(shG[2],dark,0,.0,0,gr);add(bx(.025,.07,.025),steel,0,-.98,0,gr)}
+  const axG=[cyl(.016,.8),bx(.17,.1,.025)];                                     // axes hang head up from a bar
+  add(bx(.9,.05,.06),steel,-3.7,Y+1.5,wz-.02);
+  [-3.95,-3.45].forEach(x=>{const gr=new THREE.Group();gr.position.set(x,Y+1.5,wz-.06);decor.add(gr);
+   add(axG[0],wood,0,-.42,0,gr);add(axG[1],steel,.04,-.03,0,gr);add(bx(.05,.14,.03),dark,-.045,-.03,0,gr)});
+  [Y+2.28,Y+2.5].forEach(y=>{[-6.05,-3.55].forEach(x=>add(bx(.05,.1,.12),steel,x,y,wz-.06));
+   const gr=new THREE.Group();gr.position.set(-4.8,y+.07,wz-.1);decor.add(gr);
+   add(cyl(.02,2.6),pole,0,0,0,gr,0,Math.PI/2);                                 // pole
+   const hk=add(new THREE.TorusGeometry(.09,.012,6,12,Math.PI*1.4),dark,1.34,-.07,0,gr);hk.rotation.z=-.3;
+   add(new THREE.ConeGeometry(.018,.14,6),dark,1.31,.08,0,gr,0,-Math.PI/2)});   // iron hook and spike at one end
+  // fire buckets: red, "FIRE" band, hung on a rail (x -2.2 .. 0.6)
+  const bk=document.createElement('canvas');bk.width=128;bk.height=64;{const q=bk.getContext('2d');q.fillStyle='#f4f4f1';q.fillRect(0,0,128,64);q.fillStyle='#c4161c';q.font='bold 46px Arial';q.textAlign='center';q.textBaseline='middle';q.fillText('FIRE',64,34)}
+  const bt=new THREE.CanvasTexture(bk),bandM=new THREE.MeshStandardMaterial({map:bt,roughness:.6,metalness:0});
+  const bkG=new THREE.CylinderGeometry(.16,.12,.28,16),hdG=new THREE.TorusGeometry(.14,.007,5,16,Math.PI),bandG=new THREE.PlaneGeometry(.16,.08);
+  add(bx(3.2,.05,.06),steel,-.8,Y+1.4,wz-.02);add(bx(3.2,.06,.02),dark,-.8,Y+1.0,wz+.0);
+  for(let i=0;i<8;i++){const x=-2.2+i*.4,gr=new THREE.Group();gr.position.set(x,Y+1.18,wz-.2);decor.add(gr);
+   add(bkG,bucketRed,0,0,0,gr);add(hdG,steel,0,.14,0,gr);add(bandG,bandM,0,.01,-.155,gr).rotation.y=Math.PI;add(new THREE.CylinderGeometry(.165,.165,.012,16),steel,0,.14,0,gr);
+   add(bx(.03,.12,.12),steel,0,.27,.08,gr);add(bx(.03,.03,.2),steel,0,.33,.06,gr)}
+  // dry powder and CO2 extinguishers (GLB models): 10 x 8 kg along the back wall on a floor rail, 3 x 35 kg wheeled units, 2 x 5 kg CO2
+  add(bx(5.2,.04,.05),steel,3.8,Y+.45,wz,decor);add(bx(5.2,.04,.05),steel,3.8,Y+.1,wz);
+  [1.3,3.8,6.3].forEach(x=>add(bx(.05,.4,.05),steel,x,Y+.28,wz));
+  for(let i=0;i<10;i++)fireExt('dcp',decor,1.5+i*.5,Y,inner-.22,Math.PI);
+  [-1.7,-.65,.4].forEach(z=>fireExt('w35',decor,-6.1,Y,z,Math.PI/2));
+  [-.7,-.25].forEach(z=>fireExt('co2',decor,6.3,Y,z,-Math.PI/2));
+ }
 })();
 
 // src/equipment/meeting-room.js
@@ -4729,10 +4758,8 @@ const CJK='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","SimHei",sans-seri
  const load=path=>bimg(path,im=>{show(im);tex.needsUpdate=true});load('img/boards/'+ID+'/board.png');
  (window.BCFGH=window.BCFGH||[]).push(()=>{const c=bcfg(ID);if(c.image)load(c.image)});
 }
-// exit sign above the door, extinguisher beside it
+// exit sign above the door
 board(.8,.28,cvTex(400,140,(q,w,h)=>{q.fillStyle='#1a7f4b';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.font='bold 66px system-ui,Arial';q.textAlign='center';q.fillText('EXIT',w*.58,92);q.beginPath();q.arc(70,46,17,0,7);q.fill();q.fillRect(54,66,32,44);q.fillStyle='#fff';q.beginPath();q.moveTo(w-32,22);q.lineTo(w-8,48);q.lineTo(w-32,74);q.fill()}),(DOOR[0]+DOOR[1])/2,FL+2.52,-IZ+.02,0,true);
-{const ex=new THREE.Group();ex.position.set(-5.35,FL,-IZ+.15);g.add(ex);C(ex,.08,.08,.5,rigColors.red,0,1.05,0,12,.3,.5);C(ex,.03,.03,.1,rigColors.charcoal,0,1.35,0,8);box(.16,.04,.04,dark,.05,1.4,0,ex);
-board(.34,.34,cvTex(120,120,(q,w,h)=>{q.fillStyle='#c81e1e';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.fillRect(54,20,12,60);q.fillRect(34,40,52,12);q.font='bold 20px system-ui,Arial';q.textAlign='center';q.fillText('FIRE EXT.',60,106)}),-5.35,FL+1.7,-IZ+.02,0,true)}
 // roof: slab with a white underside (the ceiling), two roof air-conditioners
 {const rm=[mk(0xf4f4f1,.6,.1),mk(0xf4f4f1,.6,.1),mk(0xf4f4f1,.6,.1),inner,mk(0xf4f4f1,.6,.1),mk(0xf4f4f1,.6,.1)];const r=new THREE.Mesh(new THREE.BoxGeometry(L+.3,.14,D+.3),rm);r.position.set(0,CE+.07,0);r.castShadow=r.receiveShadow=true;roof.add(r);
 [-4.5,4.5].forEach(x=>{box(1.1,.14,1.1,mk(rigColors.steel,.4,.5),x,CE+.21,.3,roof);box(1,.55,1,mk(0xe9ecef,.1,.6),x,CE+.55,.3,roof);const f=new THREE.Mesh(new THREE.TorusGeometry(.32,.03,6,18),mk(rigColors.grey,.5,.4));f.rotation.x=Math.PI/2;f.position.set(x,CE+.84,.3);roof.add(f)})}

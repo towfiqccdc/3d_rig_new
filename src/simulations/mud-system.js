@@ -74,18 +74,6 @@ buildMudEyewash(kit);
 const drivePumps=buildMudPumps(kit);
 const pumpFeed=[tankPoint([14.5,.9,-22]),mudFeedBend,mudFeedInlet];
 buildPumpManifold({...kit,fixed,pumpFeed});
-// fire extinguishers as on the plan
-function extinguisher(x,z,id){
- const g=kit.G(id,x,.2,z);
- B(g,.34,.05,.34,DK,0,.025,0);
- C(g,.11,.11,.48,HR,0,.29,0);
- C(g,.047,.109,.075,HR,0,.56,0);
- C(g,.034,.034,.084,DK,0,.62,0);
- B(g,.17,.028,.045,DK,.04,.673,0);
- B(g,.128,.167,.012,0xfcf8ef,0,.34,.098);
- pipe(g,[[-.03,.62,0],[-.145,.55,0],[-.145,.21,0]],.015,DK);
-}
-extinguisher(26,7.2,'tank1');extinguisher(21,-22,'tank5');
 buildDisposalPit(solids);
 const tick = buildFlarePit(kit);
 buildMudFlowPaths({...solids,fixed,tankPoint,pumpFeed,chokeInlet});

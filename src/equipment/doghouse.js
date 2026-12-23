@@ -35,8 +35,9 @@ g=G('dhtools',0,0,0,g0);// 3) blue shelf unit with tool boxes and a green wrench
 {const ez=UZ(-L/2+T+.28),sx=.85;if(s<0){[0,1].forEach(a=>B(g,1.3,.04,.5,rigColors.blue,sx,.5+a*.75,ez,.5,.4));B(g,1.3,.04,.5,rigColors.blue,sx,2.0,ez,.5,.4);[-.63,.63].forEach(d=>B(g,.04,1.55,.5,rigColors.blue,sx+d,1.25,ez,.5,.4));B(g,1.3,1.55,.03,rigColors.blue,sx,1.25,ez+UZ(-.23),.5,.4)
  B(g,.5,.25,.35,0xe8641e,sx-.35,.65,ez);B(g,.5,.25,.35,0xe8641e,sx+.2,.65,ez);B(g,.45,.3,.35,0xf2c200,sx-.3,1.42,ez);B(g,.4,.22,.3,0x9ca3af,sx+.25,1.38,ez);B(g,.5,.22,.35,0xe8641e,sx,2.13,ez);B(g,.3,.4,.2,0x2563eb,sx+.35,.9,ez+UZ(.05))}
  const cx=-.75;B(g,.9,1.7,.4,0x2f6f3a,cx,.9,ez+UZ(.05),.5,.4);B(g,.8,1.6,.03,0x3f8a4a,cx,.9,ez+UZ(.2),.5,.4);for(let k=0;k<10;k++)B(g,.03,.32-k*.012,.03,0xc0c4c8,cx-.3+k*.067,1.25,ez+UZ(.22),.3,.7);[-.25,0,.25].forEach(d=>B(g,.1,.1,.06,0x9ca3af,cx+d*1.4,.55,ez+UZ(.22)));B(g,.5,.38,.02,0xf5f5f5,cx-.1,1.55,ez+UZ(.26))}
-g=G(s<0?'dhsafety':null,0,0,0,g0);// 4) two dry-powder extinguishers and four breathing-apparatus (SCBA) sets on the near end wall
-if(s<0){const ez=UZ(L/2-T-.1);B(g,2.2,.06,.1,rigColors.frameSteel,0,.4,ez);[-.8,-.5].forEach(x=>{C(g,.09,.09,.5,RD,x,.7,ez,10,.4);C(g,.035,.035,.1,rigColors.ink,x,1.0,ez,6,.5);B(g,.04,.12,.14,rigColors.ink,x+.05,.98,ez)});
+g=G(s<0?'dhsafety':null,0,0,0,g0);// 4) left doghouse: one 8 kg dry-powder extinguisher and four breathing-apparatus (SCBA) sets on the near end wall; right doghouse: one dry-powder and one CO2 extinguisher
+if(s>0){const ez=UZ(L/2-T-.1);fireExt('dcp',g,-.8,0,ez-.1,Math.PI);fireExt('co2',g,-.4,0,ez-.1,Math.PI)}
+if(s<0){const ez=UZ(L/2-T-.1);B(g,2.2,.06,.1,rigColors.frameSteel,0,.4,ez);fireExt('dcp',g,-.8,0,ez-UZ(.1),s<0?0:Math.PI);
  for(let k=0;k<4;k++){const x=-.1+k*.4;C(g,.11,.11,.55,YL,x,.75,ez,12,.4);B(g,.2,.3,.06,0x1f2937,x,.55,ez+UZ(-.09));B(g,.17,.17,.12,rigColors.ink,x,1.2,ez+UZ(-.02));C(g,.05,.05,.04,0x7aa7c7,x,1.22,ez+UZ(-.09),8,.2)}
  B(g,.06,.06,2.2,rigColors.grey,0,1.1,ez);}
 g=G('dheye',0,0,0,g0);// 5) emergency eyewash on the near end wall, hand-tool outline board, water cooler

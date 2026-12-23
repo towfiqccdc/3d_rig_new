@@ -10,7 +10,7 @@ const rc=shade(col,.86);for(let x=-w/2+.6;x<w/2-.1;x+=.6)[-1,1].forEach(s=>B(g,.
 function louver(g,x,y,z,w,h,ax){const n=Math.floor(h/.16);if(ax=='x'){B(g,.06,h,w,rigColors.charcoal,x,y,z);for(let k=0;k<n;k++)B(g,.1,.03,w-.1,rigColors.pipeGrey,x+(x>0?.02:-.02),y-h/2+.1+k*.16,z).rotation.z=(x>0?-.3:.3)}else{B(g,w,h,.06,rigColors.charcoal,x,y,z);for(let k=0;k<n;k++)B(g,w-.1,.03,.1,rigColors.pipeGrey,x,y-h/2+.1+k*.16,z+(z>0?.02:-.02)).rotation.x=(z>0?.3:-.3)}}
 function sign(g,name,x,y,z,ry){locationSign(g,name,x,y,z,ry,1.1,false)}
 function dial(g,x,y,z){C(g,.1,.1,.04,rigColors.offWhite,x,y,z,14,.3).rotation.z=Math.PI/2;add(g,new THREE.TorusGeometry(.1,.015,6,14),rigColors.charcoal,x+.02,y,z,.5,.5).rotation.y=Math.PI/2;B(g,.015,.07,.01,rigColors.red,x+.03,y+.02,z)}
-function ext(g,x,z){C(g,.1,.1,.5,rigColors.red,x,.6,z,10,.4);C(g,.04,.04,.12,rigColors.charcoal,x,.91,z,6,.5);B(g,.3,.05,.3,rigColors.darkSteel,x,.35,z)}
+function ext(g,x,z,type,ry){return fireExt(type||'dcp',g,x,.37,z,ry==null?Math.atan2(-x,-z):ry)}
 const steps=(g,x,z,ax)=>{B(g,ax?1:.5,.06,ax?.5:1,0x707b8a,x,.28,z);B(g,ax?1:.4,.06,ax?.4:1,0x707b8a,x+(ax?0:.6),.1,z+(ax?.6:0))};
 const yard = { YL, DK, ST, MB, V3, shade, shell, louver, sign, dial, ext, steps };
 buildKoomey(yard);

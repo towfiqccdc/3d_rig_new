@@ -146,10 +146,8 @@ const CJK='"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","SimHei",sans-seri
  const load=path=>bimg(path,im=>{show(im);tex.needsUpdate=true});load('img/boards/'+ID+'/board.png');
  (window.BCFGH=window.BCFGH||[]).push(()=>{const c=bcfg(ID);if(c.image)load(c.image)});
 }
-// exit sign above the door, extinguisher beside it
+// exit sign above the door
 board(.8,.28,cvTex(400,140,(q,w,h)=>{q.fillStyle='#1a7f4b';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.font='bold 66px system-ui,Arial';q.textAlign='center';q.fillText('EXIT',w*.58,92);q.beginPath();q.arc(70,46,17,0,7);q.fill();q.fillRect(54,66,32,44);q.fillStyle='#fff';q.beginPath();q.moveTo(w-32,22);q.lineTo(w-8,48);q.lineTo(w-32,74);q.fill()}),(DOOR[0]+DOOR[1])/2,FL+2.52,-IZ+.02,0,true);
-{const ex=new THREE.Group();ex.position.set(-5.35,FL,-IZ+.15);g.add(ex);C(ex,.08,.08,.5,rigColors.red,0,1.05,0,12,.3,.5);C(ex,.03,.03,.1,rigColors.charcoal,0,1.35,0,8);box(.16,.04,.04,dark,.05,1.4,0,ex);
-board(.34,.34,cvTex(120,120,(q,w,h)=>{q.fillStyle='#c81e1e';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.fillRect(54,20,12,60);q.fillRect(34,40,52,12);q.font='bold 20px system-ui,Arial';q.textAlign='center';q.fillText('FIRE EXT.',60,106)}),-5.35,FL+1.7,-IZ+.02,0,true)}
 // roof: slab with a white underside (the ceiling), two roof air-conditioners
 {const rm=[mk(0xf4f4f1,.6,.1),mk(0xf4f4f1,.6,.1),mk(0xf4f4f1,.6,.1),inner,mk(0xf4f4f1,.6,.1),mk(0xf4f4f1,.6,.1)];const r=new THREE.Mesh(new THREE.BoxGeometry(L+.3,.14,D+.3),rm);r.position.set(0,CE+.07,0);r.castShadow=r.receiveShadow=true;roof.add(r);
 [-4.5,4.5].forEach(x=>{box(1.1,.14,1.1,mk(rigColors.steel,.4,.5),x,CE+.21,.3,roof);box(1,.55,1,mk(0xe9ecef,.1,.6),x,CE+.55,.3,roof);const f=new THREE.Mesh(new THREE.TorusGeometry(.32,.03,6,18),mk(rigColors.grey,.5,.4));f.rotation.x=Math.PI/2;f.position.set(x,CE+.84,.3);roof.add(f)})}

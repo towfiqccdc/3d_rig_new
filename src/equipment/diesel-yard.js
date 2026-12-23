@@ -32,9 +32,9 @@ C(g,.16,.16,.7,rigColors.grey,px-.15,.65,cz+.5,14,.6);pl([[px-.15,.7,cz],[px-.15
 C(g,.35,.35,.3,rigColors.red,px-.2,1.1,cz+1.9,18,.5).rotation.z=Math.PI/2;add(g,new THREE.TorusGeometry(.38,.06,8,20),rigColors.ink,px-.2,1.1,cz+1.9,.2,.9).rotation.y=Math.PI/2;[-.22,.22].forEach(u=>B(g,.05,1.2,.6,SKc,px-.2+u,.6,cz+1.9,.6,.5));
 B(g,.12,.3,.1,rigColors.frameSteel,px+.6,1.0,cz+1.5);C(g,.03,.03,.3,rigColors.ink,px+.6,1.15,cz+1.5,8,.6).rotation.z=Math.PI/2;
 B(g,.2,.3,.12,YL,px+.95,1.3,cz-1.2);C(g,.05,.05,.04,rigColors.red,px+.95,1.3,cz-1.13,10,.4).rotation.x=Math.PI/2;C(g,.04,.04,1.3,rigColors.frameSteel,px+.95,.65,cz-1.2,6,.6);
-// static earthing point with copper strap and earth rod, extinguishers, spill kit
+// static earthing point with copper strap and earth rod, two 50 kg wheeled dry-powder extinguishers, spill kit
 C(g,.04,.04,1,rigColors.frameSteel,x0+1.5,.5,cz-2,6,.6);B(g,.4,.25,.08,CUc,x0+1.5,1.0,cz-2,.8,.4);strut(V(x0+1.5,.9,cz-2),V(x0+1.5,.1,cz-1.6),.015,CUc,g);C(g,.012,.012,1,CUc,x0+1.5,.05,cz-1.6,6,.8);
-[[x0+1.3,z0+1.3],[px+.9,cz+2.8],[cx+6.4,z1-1.2]].forEach(q=>{C(g,.1,.1,.5,rigColors.red,q[0],.45,q[1],10,.4);C(g,.04,.04,.12,SKc,q[0],.76,q[1],6,.5);B(g,.3,.05,.3,rigColors.darkSteel,q[0],.1,q[1])});
+[[x0+1.3,z0+1.3],[cx+6.4,z1-1.2]].forEach(q=>fireExt('w50',g,q[0],.1,q[1],Math.atan2(cx-q[0],cz-q[1])));
 B(g,.8,.55,.5,YL,x0+2.2,.35,z1-1,.4,.6);B(g,.82,.06,.52,SKc,x0+2.2,.65,z1-1,.4,.6);
 // signs on three sides and crash bollards at the corners
 locationSign(g,'DIESEL STORE',x0-1.3,1.9,cz+2.2,-Math.PI/2);locationSign(g,'DIESEL STORE',cx,1.9,z0-1.3,Math.PI);locationSign(g,'DIESEL STORE',cx,1.9,z1+1.3,0);

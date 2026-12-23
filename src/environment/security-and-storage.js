@@ -25,7 +25,7 @@ for(let k=0;k<5;k++)B(g,1.4,.06,.03,K,x0+w*.88,2.6+k*.14,zf+.04);[x0+w*.2,x0+w*.
 // signs, eyewash, extinguishers, spill kit and drum stand outside; kerb ramp
 locationSign(g,'CHEMICAL STORE',x0+w*.52,2.3,z1+1.4,0);
 C(g,.04,.04,1.1,ST,x0+w*.55+1.3,.55,z1+.5,6,.5);B(g,.35,.15,.35,0x15803d,x0+w*.55+1.3,1.1,z1+.5,.5,.4);B(g,.5,.3,.3,0x15803d,x0+w*.55+1.3,.9,z1+.2);
-[x0+w*.55,x0+w*.9].forEach(x=>{C(g,.1,.1,.5,RD,x,.75,z1+.14,10,.4);C(g,.04,.04,.12,K,x,1.05,z1+.14,6,.5)});B(g,.8,.55,.5,YE,x0+w*.2,.55,z1+.4,.4,.6);
+B(g,.8,.55,.5,YE,x0+w*.2,.55,z1+.4,.4,.6);
 B(g,2.6,.2,1.6,0x8d8a82,x0+w*.35,.1,z1+1,.1,.9);
 for(let k=0;k<3;k++)[0,1].forEach(r=>{C(g,.29,.29,.88,[rigColors.blue,rigColors.red,0xf59e0b][k],x1+1.2,.44+r*.9,z0+1+k*.8,16,.5)});
 }
