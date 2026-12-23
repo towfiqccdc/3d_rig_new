@@ -1,0 +1,72 @@
+[
+  {
+    "no": 1,
+    "item": "Fire axe",
+    "key": "axe",
+    "size": "",
+    "qty": 2,
+    "sign": "",
+    "where": "Tool wall, back wall (west end)",
+    "notes": ""
+  },
+  {
+    "no": 2,
+    "item": "Fire bucket (red, marked FIRE)",
+    "key": "bucket",
+    "size": "",
+    "qty": 8,
+    "sign": "",
+    "where": "Bucket rail, back wall",
+    "notes": ""
+  },
+  {
+    "no": 3,
+    "item": "Fire shovel",
+    "key": "shovel",
+    "size": "",
+    "qty": 6,
+    "sign": "",
+    "where": "Tool wall, back wall (west end)",
+    "notes": ""
+  },
+  {
+    "no": 4,
+    "item": "Fire hook (pole)",
+    "key": "hook",
+    "size": "",
+    "qty": 2,
+    "sign": "",
+    "where": "Tool wall, back wall (west end)",
+    "notes": ""
+  },
+  {
+    "no": 5,
+    "item": "Dry powder extinguisher (wheeled)",
+    "key": "dcp_large",
+    "size": "35 kg",
+    "qty": 3,
+    "sign": "35 kg DCP",
+    "where": "Extinguisher bay, east wall",
+    "notes": ""
+  },
+  {
+    "no": 6,
+    "item": "Dry powder extinguisher",
+    "key": "dcp_small",
+    "size": "8 kg",
+    "qty": 10,
+    "sign": "8 kg DCP",
+    "where": "Extinguisher bay, back wall (east end)",
+    "notes": ""
+  },
+  {
+    "no": 7,
+    "item": "CO2 extinguisher",
+    "key": "co2",
+    "size": "5 kg",
+    "qty": 2,
+    "sign": "5 kg CO2",
+    "where": "Extinguisher bay, east wall",
+    "notes": ""
+  }
+]

@@ -71,6 +71,30 @@ def load_inspections():
     return cards
 
 
+def read_fire_room_equipment():
+    """Fire room equipment list: data/fire-room-equipment.xlsx is the source, the JSON is its export."""
+    xlsx, js = ROOT / "data/fire-room-equipment.xlsx", ROOT / "data/fire-room-equipment.json"
+    try:
+        import openpyxl
+        sheet = openpyxl.load_workbook(xlsx, data_only=True)["Equipment"]
+        head = [str(c.value or "").strip() for c in sheet[1]]
+        rows = []
+        for r in sheet.iter_rows(min_row=2, values_only=True):
+            row = dict(zip(head, r))
+            if not str(row.get("Item") or "").strip():
+                continue
+            rows.append({
+                "no": len(rows) + 1, "item": str(row["Item"]).strip(),
+                "key": str(row.get("Key") or "").strip(), "size": str(row.get("Size") or "").strip(),
+                "qty": int(row.get("Qty") or 0), "sign": str(row.get("Sign label") or "").strip(),
+                "where": str(row.get("Where in the room") or "").strip(), "notes": str(row.get("Notes") or "").strip()})
+        js.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return rows
+    except Exception as err:
+        print("Fire room list: using data/fire-room-equipment.json (" + type(err).__name__ + ": " + str(err)[:60] + ")")
+        return json.loads(js.read_text(encoding="utf-8"))
+
+
 def build():
     cards = load_inspections()
     equipment = [[key, c["title"], c["description"], "; ".join(c["hazards"]) + ".",
@@ -136,7 +160,8 @@ def build():
     write_script("checks.js", "\n".join(
         f"const {name} = {json.dumps(data, ensure_ascii=False)};"
         for name, data in [("inspectionViews", cards), ("DATA", equipment), ("checks", checks), ("views", views),
-                           ("siteLayout", layout), ("meshSpecs", specs)]
+                           ("siteLayout", layout), ("meshSpecs", specs),
+                           ("fireRoomEquipment", read_fire_room_equipment())]
     ))
     write_script("geometry.js", "const rigGeometry = " + json.dumps(geometry) + ";")
     write_script("app.js", app)
