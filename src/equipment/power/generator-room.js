@@ -79,7 +79,7 @@ function buildGeneratorRoom({YL, ST, MB, V3, shell, louver, sign, dial, ext, ste
   const glands=G(null,hx,0,0,g);glands.rotation.y=Math.PI/2;
   [[-1.5,.9,4],[.5,.9,4],[-3.1,.6,3]].forEach(q=>{B(glands,q[1],.5,.12,rigColors.frameSteel,q[0],.75,.1,.6,.5);for(let k=0;k<q[2];k++)C(glands,.05,.05,.1,rigColors.ink,q[0]-(q[2]-1)*.1+k*.2,.75,.17,8,.9).rotation.x=Math.PI/2;B(glands,.06,.08,.06,CUc,q[0]+q[1]/2-.07,.55,.17)});
   [[-1,-1],[1,1]].forEach(q=>{const s=q[1],gz=s*(hz+.2),cz2=s<0?-2.25:1.45;pp(g,[[-6.0,.8,cz2+s*.98],[-6.0,.8,s*hz]],.04,rigColors.blackSteel);B(g,.5,.55,.2,SK2,-6.0,.95,gz,.5,.5);C(g,.05,.05,.12,0xaab2ba,-6.0,.95,gz+s*.12,10,.6).rotation.x=Math.PI/2;C(g,.07,.07,.03,rigColors.red,-6.0,.95,gz+s*.19,10,.5).rotation.x=Math.PI/2;B(g,.05,.05,.05,CUc,-5.8,.8,gz+s*.11)});
-  sign(g,'DIESEL FILL POINT','Engine off - earth the tanker',-6.0,2.2,-hz-.1,Math.PI,'#b91c1c');sign(g,'POWER HOUSE','Noise - exhaust - hot surfaces',-.4,2.4,hz+.1,0,'#b91c1c');
+  sign(g,'DIESEL FILL POINT',-6.0,2.2,-hz-.1,Math.PI);sign(g,'POWER HOUSE',-.4,2.4,hz+.1,0);
   B(g,.14,.22,.1,0xf59e0b,-1.2,3.5,-hz-.12);B(g,.14,.22,.1,0xf59e0b,-4.3,3.5,hz+.12);
   ext(g,3.9,hz+.35);ext(g,-6.6,-hz-.35);ext(g,.9,3.7);ext(g,-7.3,3.7);ext(g,-7.3,-3.7);ext(g,7.2,-3.2);
 }

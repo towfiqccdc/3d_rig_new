@@ -23,7 +23,7 @@ const zf=z1+.06;B(g,3.2,3.0,.1,K,x0+w*.35,.3+1.5,zf,.4,.6);for(let k=0;k<17;k++)
 B(g,1.1,2.2,.1,K,x0+w*.7,.3+1.1,zf,.4,.6);B(g,.95,2.1,.06,0xa56a2c,x0+w*.7,.3+1.1,zf+.06,.4,.6);B(g,.1,.05,.08,0xd1d5db,x0+w*.7+.35,1.3,zf+.12,.8,.3);B(g,1.3,.1,.5,0x1747a6,x0+w*.7,2.65,zf+.3);
 for(let k=0;k<5;k++)B(g,1.4,.06,.03,K,x0+w*.88,2.6+k*.14,zf+.04);[x0+w*.2,x0+w*.8].forEach(x=>{B(g,.3,.2,.12,0xfff3b0,x,3.5,zf+.1)});
 // signs, eyewash, extinguishers, spill kit and drum stand outside; kerb ramp
-mkSign('CHEMICAL STORE','Hazardous substances','Authorised persons only',x0+w*.52,2.3,z1+1.4,0,g);
+locationSign(g,'CHEMICAL STORE',x0+w*.52,2.3,z1+1.4,0);
 C(g,.04,.04,1.1,ST,x0+w*.55+1.3,.55,z1+.5,6,.5);B(g,.35,.15,.35,0x15803d,x0+w*.55+1.3,1.1,z1+.5,.5,.4);B(g,.5,.3,.3,0x15803d,x0+w*.55+1.3,.9,z1+.2);
 [x0+w*.55,x0+w*.9].forEach(x=>{C(g,.1,.1,.5,RD,x,.75,z1+.14,10,.4);C(g,.04,.04,.12,K,x,1.05,z1+.14,6,.5)});B(g,.8,.55,.5,YE,x0+w*.2,.55,z1+.4,.4,.6);
 B(g,2.6,.2,1.6,0x8d8a82,x0+w*.35,.1,z1+1,.1,.9);

@@ -5,7 +5,7 @@ function buildVfdRoom({ST, V3, shell, louver, sign, ext, steps, SK2, CUc, LAMP, 
   [-3.6,-2.2].forEach(x=>{B(g,1.2,.75,.4,0xe9ecef,x,2.5,hz+.28,.1,.6);[-.28,.28].forEach(u=>{C(g,.24,.24,.03,SK2,x+u,2.5,hz+.5,18,.5).rotation.x=Math.PI/2;add(g,new THREE.TorusGeometry(.26,.015,6,18),ST,x+u,2.5,hz+.51,.6,.4)});strut(V3(x+.5,2.15,hz+.1),V3(x+.5,1.3,hz+.1),.03,CUc,g);strut(V3(x+.56,2.15,hz+.1),V3(x+.56,1.3,hz+.1),.04,rigColors.ink,g);C(g,.02,.02,.5,rigColors.paleGrey,x-.4,1.3,hz+.12,6,.6)});
   B(g,.95,2.1,.06,0x7d8a8a,2.4,Y0+1.1,hz+.07,.3,.5);B(g,.7,.05,.06,SK2,2.4,1.25,hz+.12);B(g,.3,.4,.07,0x1b2833,2.4,2.0,hz+.1,.1,.3);B(g,.2,.05,.05,SK2,2.4,2.2,hz+.12);steps(g,2.4,hz+.35,1);
   B(g,1.5,.06,.9,0x55688a,2.4,2.6,hz+.5,.4,.5).rotation.x=-.1;[-1,1].forEach(s=>C(g,.04,.04,1.5,0x4b5563,2.4+s*.7,1.8,hz+.9,6,.6));
-  sign(g,'HIGH VOLTAGE','Electricians only - arc flash',3.9,2.3,hz+.1,0,'#b91c1c');ext(g,3.5,hz+.35);
+  sign(g,'VFD ROOM',3.9,2.3,hz+.1,0);ext(g,3.5,hz+.35);
   [[-3.1,.6,3],[-1.5,.9,4],[.5,.9,4]].forEach(q=>{B(g,q[1],.5,.12,rigColors.frameSteel,q[0],.75,-hz-.1,.6,.5);for(let k=0;k<q[2];k++)C(g,.05,.05,.1,rigColors.ink,q[0]-(q[2]-1)*.1+k*.2,.75,-hz-.17,8,.9).rotation.x=Math.PI/2});
   B(g,.12,.5,2,rigColors.frameSteel,-hx-.1,.75,-.65,.6,.5);[-1.55,-.85,-.15].forEach(u=>C(g,.05,.05,.1,rigColors.ink,-hx-.17,.75,u,8,.9).rotation.z=Math.PI/2);B(g,.08,.06,.06,CUc,-hx-.17,.55,.2);
   louver(g,hx+.05,2.2,0,1.2,.9,'x');

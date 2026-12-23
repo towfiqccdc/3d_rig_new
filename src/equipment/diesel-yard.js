@@ -1,7 +1,21 @@
-// bunded diesel yard: concrete kerb + liner holding both containers, flameproof transfer pump skid with hose reel, earthing point, signs, extinguishers, crash bollards
-function mkSign(t1,t2,t3,x,y,z,ry,p){const c=document.createElement('canvas');c.width=512;c.height=320;const q=c.getContext&&c.getContext('2d');let m;
-if(q){q.fillStyle='#f8fafc';q.fillRect(0,0,512,320);q.fillStyle='#b91c1c';q.fillRect(0,0,512,90);q.fillStyle='#fff';q.font='bold 54px sans-serif';q.textAlign='center';q.fillText('DANGER',256,66);q.fillStyle='#111';q.font='bold 40px sans-serif';q.fillText(t1,256,160);q.font='32px sans-serif';q.fillText(t2,256,215);q.font='28px sans-serif';q.fillText(t3,256,270);m=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)})}else m=new THREE.MeshBasicMaterial({color:0xf8fafc});
-const s=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.9),m);s.position.set(x,y,z);s.rotation.y=ry;s.raycast=()=>{};p.add(s);C(p,.04,.04,y-.4,rigColors.darkSteel,x,(y-.4)/2,z-.03*Math.cos(ry),6,.6)}
+// Nameplates share the same layout on freestanding posts and building walls.
+function locationSign(parent,name,x,y,z,yaw,width=1.4,onPost=true){
+ const canvas=document.createElement('canvas');
+ canvas.width=1024;canvas.height=256;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#102d43';ctx.fillRect(0,0,1024,256);
+ ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font='bold 106px Arial, sans-serif';ctx.fillText(name,512,132,938);
+ const map=new THREE.CanvasTexture(canvas);map.anisotropy=8;
+ const height=width/4;
+ const face=new THREE.Mesh(new THREE.PlaneGeometry(width,height),new THREE.MeshBasicMaterial({map}));
+ face.name='Location sign - '+name;
+ face.position.set(x,y,z);face.rotation.y=yaw;face.raycast=()=>{};parent.add(face);
+ if(onPost){
+  const h=y-height/2+.025;
+  C(parent,.04,.04,h,rigColors.darkSteel,x-.045*Math.sin(yaw),h/2,z-.045*Math.cos(yaw),8,.6);
+ }
+}
 function oilYard(cx,cz){const g=G('oilstore'),YL=rigColors.yellow,CN=0xa9a49a,LN=0x15171a,SKc=rigColors.charcoal,CUc=0xb87333,x0=cx-8.6,x1=cx+9.4,z0=cz-6.6,z1=cz+6.6,mx=(x0+x1)/2,mz=(z0+z1)/2;
 const pl=(pts,r,c)=>pts.forEach((q,i)=>{if(i){strut(V(...pts[i-1]),V(...q),r,c,g);if(i<pts.length-1)add(g,new THREE.SphereGeometry(r*1.05,8,6),c,q[0],q[1],q[2],.5,.6)}});
 B(g,x1-x0+.5,.06,z1-z0+.5,0xb7ad98,mx,.03,mz,.1,.9);B(g,x1-x0-.2,.03,z1-z0-.2,LN,mx,.075,mz,.2,.6);
@@ -23,5 +37,5 @@ C(g,.04,.04,1,rigColors.frameSteel,x0+1.5,.5,cz-2,6,.6);B(g,.4,.25,.08,CUc,x0+1.
 [[x0+1.3,z0+1.3],[px+.9,cz+2.8],[cx+6.4,z1-1.2]].forEach(q=>{C(g,.1,.1,.5,rigColors.red,q[0],.45,q[1],10,.4);C(g,.04,.04,.12,SKc,q[0],.76,q[1],6,.5);B(g,.3,.05,.3,rigColors.darkSteel,q[0],.1,q[1])});
 B(g,.8,.55,.5,YL,x0+2.2,.35,z1-1,.4,.6);B(g,.82,.06,.52,SKc,x0+2.2,.65,z1-1,.4,.6);
 // signs on three sides and crash bollards at the corners
-mkSign('DIESEL STORE','Flammable - no smoking','No ignition sources',x0-1.3,1.9,cz+2.2,-Math.PI/2,g);mkSign('DIESEL STORE','Flammable - no smoking','Authorised persons only',cx,1.9,z0-1.3,Math.PI,g);mkSign('DIESEL STORE','Flammable - no smoking','Authorised persons only',cx,1.9,z1+1.3,0,g);
+locationSign(g,'DIESEL STORE',x0-1.3,1.9,cz+2.2,-Math.PI/2);locationSign(g,'DIESEL STORE',cx,1.9,z0-1.3,Math.PI);locationSign(g,'DIESEL STORE',cx,1.9,z1+1.3,0);
 [x0-.8,x1+.8].forEach(x=>[z0-.8,z1+.8].forEach(z=>{C(g,.12,.12,1,rigColors.frameSteel,x,.5,z,12,.6);C(g,.125,.125,.22,YL,x,.82,z,12,.6)}))}

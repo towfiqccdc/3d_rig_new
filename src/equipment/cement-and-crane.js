@@ -11,7 +11,7 @@ for(let i=0;i<4;i++){const a=fp[i],b=fp[(i+1)%4],k=4;for(let j=0;j<k;j++)fq.push
 const ok=q=>!(q[1]>5&&q[0]>-1.7&&q[0]<1.7);
 fq.forEach((q,i)=>{const n=fq[(i+1)%fq.length];if(!ok(q))return;C(pad,.04,.04,1.3,GRYc,q[0],.75,q[1],6,.6);if(ok(n))[.65,1.25].forEach(y=>strut(V(q[0],y,q[1]),V(n[0],y,n[1]),.02,0xf59e0b,pad))});
 [-1,1].forEach(s=>{C(pad,.07,.07,1.4,YLc,s*2.7,.8,HF,8,.5);C(pad,.075,.075,.1,GRYc,s*2.7,1.52,HF,8,.5)})}
-mkSign('CEMENT SILOS','Pressurised vessels - dust','Authorised persons only',3.6,1.9,5.9,0,pad);mkSign('CEMENT SILOS','Pressurised vessels - dust','Authorised persons only',5.9,1.9,-1.5,Math.PI/2,pad);
+locationSign(pad,'CEMENT SILOS',3.6,1.9,5.9,0);locationSign(pad,'CEMENT SILOS',5.9,1.9,-1.5,Math.PI/2);
 [[-3.6,5.2],[3.6,5.2]].forEach(q=>{C(pad,.1,.1,.5,RDc,q[0],.5,q[1],10,.4);C(pad,.04,.04,.12,CH,q[0],.82,q[1],6,.5);B(pad,.3,.05,.3,GRYc,q[0],.13,q[1])});
 // ---- one cement silo: cylinder, cone hopper, braced four-leg frame, caged ladder, roof walkway with rail, fill line, filter, valve ----
 function silo(n,x,z,sd){const g=G('cementsilo',x,Y0+.1,z),R=1.3,LH=1.35,FY=3.2,TOP=7.6,fc=STEEL;
