@@ -50,15 +50,16 @@ function horizon(){
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  void main(){
  vec3 d=normalize(dir);float h=max(d.y,0.);float a=max(dot(d,sun),0.);
- vec3 low=mix(vec3(.915,.865,.775),vec3(1.,.65,.37),dusk);
- vec3 hi=mix(vec3(.30,.59,.86),vec3(.134,.22,.375),dusk);
- vec3 col=mix(low,hi,1.-exp(-8.1*h));
+ vec3 low=mix(vec3(.84,.851,.855),vec3(1.,.65,.37),dusk);
+ vec3 hi=mix(vec3(.355,.535,.72),vec3(.134,.22,.375),dusk);
+ vec3 col=mix(low,hi,1.-exp(-mix(4.7,8.1,dusk)*h));
  vec2 p=d.xz/(h+.065)*1.85+vec2(.001*clock,0.);
  float n=0.;float k=.5;
  for(int i=0;i<6;i++){n+=k*noise(p);p=mat2(1.63,1.21,-1.21,1.63)*p;k*=.51;}
  float f=smoothstep(.53,.705,n)*smoothstep(.012,.205,h);
- col=mix(col,mix(vec3(.75,.79,.82),vec3(1.,.98,.927),smoothstep(.53,.82,n))*mix(vec3(1.),vec3(1.,.7,.55),dusk),f*.91);
- col+=vec3(1.,.72,.42)*(.23*pow(a,6.)+.42*pow(a,90.)+smoothstep(.99989,.99995,a));
+ col=mix(col,mix(vec3(.75,.79,.82),vec3(1.,.98,.927),smoothstep(.53,.82,n))*mix(vec3(1.),vec3(1.,.7,.55),dusk),f*mix(.66,.91,dusk));
+ vec3 glare=vec3(1.,.95,.85)*(.11*pow(a,6.)+.31*pow(a,90.)+smoothstep(.99998,.999995,a));
+ col+=mix(glare,vec3(1.,.72,.42)*(.23*pow(a,6.)+.42*pow(a,90.)+smoothstep(.99989,.99995,a)),dusk);
  vec3 dark=mix(vec3(.17,.225,.29),vec3(.014,.031,.081),1.-exp(-4.*h))+f*.043;
  dark+=step(.9991,hash(floor(d.xz/(h+.25)*600.)))*.45*smoothstep(.1,.5,h);
  gl_FragColor=vec4(mix(col,dark,night),1.);
@@ -87,22 +88,25 @@ function upgradeSite(){
  const classic=Number(k)===3,i=classic?0:Number(k);sky.material=classic?clearSky:eveningSky;fixtures.forEach(p=>p.visible=i!==0);
  u.dusk.value=+(i===1);u.night.value=+(i===2);
  dl.position.set(...[[42,115,32],[105,35,-46],[-52,84,-40]][i]);
- if(!i&&!classic)dl.position.set(78,102,48);
+ if(!i&&!classic)dl.position.set(86,88,49);
  u.sun.value.copy(dl.position).normalize();
  dl.color.setHex([0xffe5c2,0xffba75,0x90b8ff][i]);dl.intensity=[2.0,2.22,.38][i];
  hemi.intensity=[.82,.47,.21][i];skyFill.intensity=[.42,.22,.12][i];groundBounce.intensity=[.18,.15,.034][i];
  scene.fog.color.setHex([0xd6ccb8,0xf9b582,0x293747][i]).convertLinearToSRGB();
  scene.fog.near=i===2?45:180;scene.fog.far=i===2?238:520;
  const noon=!i&&!classic;
- hemi.color.setHex(noon?0xb4d5ff:0xe5efff);hemi.groundColor.setHex(noon?0x957e69:0x8d7356);
+ hemi.color.setHex(noon?0xc6d9f3:0xe5efff);hemi.groundColor.setHex(noon?0xb5a089:0x8d7356);
+ // Keep the daylight shadow attached to the feet of posts and equipment.
+ dl.shadow.bias=noon ? -.000095 : -.00025;dl.shadow.normalBias=noon ? .022 : .035;
  if(noon){
- dl.color.setHex(0xfff0d8);dl.intensity=2.68;hemi.intensity=.76;skyFill.intensity=.27;groundBounce.intensity=.16;
- scene.fog.near=160;scene.fog.far=490;
+ dl.color.setHex(0xfff4e7);dl.intensity=2.16;hemi.intensity=.81;skyFill.intensity=.095;groundBounce.intensity=.035;
+ scene.fog.color.setHex(0xd6d9da).convertLinearToSRGB();
+ scene.fog.near=38;scene.fog.far=345;
  }
- gm.material.color.setHex(noon?0xf6e6d3:0xffffff);
- scene.traverse(o=>{if(GRAVT&&o.material?.map===GRAVT)o.material.color.setHex(noon?0xc7c8cd:0xffffff)});
+ gm.material.color.setHex(noon?0xf4f3ef:0xffffff);
+ scene.traverse(o=>{if(GRAVT&&o.material?.map===GRAVT)o.material.color.setHex(noon?0xd6d6d5:0xffffff)});
  halo.opacity=[.02,.36,.84][i];lamps.forEach(l=>l.intensity=[0,.53,3.9][i]);
- renderer.toneMappingExposure=noon?.94:[1,.91,.74][i];renderer.shadowMap.needsUpdate=true
+ renderer.toneMappingExposure=noon ? .87:[1,.91,.74][i];renderer.shadowMap.needsUpdate=true
  }
  timeOfDay(0);$('light').onchange=e=>timeOfDay(e.target.value);
  // Fixed-size light pool avoids running every room light on every pixel.

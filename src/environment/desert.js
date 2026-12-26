@@ -17,7 +17,7 @@ const gg=new THREE.PlaneGeometry(800,800,120,120);gg.rotateX(-Math.PI/2);const g
 for(let i=0;i<gp.count;i++){const x=gp.getX(i),z=gp.getZ(i),w=sm(110,170,Math.hypot(x,z));
 gp.setY(i,(Math.sin(x*.035+1)*Math.cos(z*.028)*2.5+Math.sin(x*.09+z*.06)*.55+Math.sin(x*.17-z*.13)*.18)*w);const n=.92+.12*Math.sin(x*.011+z*.007)+.08*Math.sin(x*.05-z*.043)+.05*Math.sin(x*.19+z*.13);cols.push(n,n*.94,n*.85)}
 {const ia=gg.index.array;for(const qz of [59,60])for(const qx of [59,60]){const k=(qz*120+qx)*6;for(let j=0;j<6;j++)ia[k+j]=0}}gg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));gg.computeVertexNormals();
-const gm=new THREE.Mesh(gg,new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:1,metalness:0},SANDT?{map:SANDT,bumpMap:SANDT,bumpScale:1.2}:{})));gm.material.userData.nowx=1;gm.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n#ifdef USE_MAP\nvec4 t2_=texture2D(map,vUv*.137+vec2(.31,.57));diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(map,mat2(.77,.36,-.36,.77)*vUv).rgb*diffuse,.46);diffuseColor.rgb*=1.+(t2_.g-.66)*.93;\n#endif')};gm.receiveShadow=true;scene.add(gm);
+const gm=new THREE.Mesh(gg,new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:1,metalness:0},SANDT?{map:SANDT,bumpMap:SANDT,bumpScale:1.2}:{})));gm.material.userData.nowx=1;gm.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n#ifdef USE_MAP\nvec4 t2_=texture2D(map,vUv*.137+vec2(.31,.57));diffuseColor.rgb=mix(diffuseColor.rgb,mapTexelToLinear(texture2D(map,mat2(.77,.36,-.36,.77)*vUv)).rgb*diffuse,.46);diffuseColor.rgb*=1.+(t2_.g-.66)*.93;\n#endif')};gm.receiveShadow=true;scene.add(gm);
 for(let i=0;i<14;i++){const a=i*2.4,r=70+i*13%50,rock=add(scene,naturalRockGeometry(.8+i%3*.6,3),0x9a7b57,Math.cos(a)*r,.25,Math.sin(a)*r,0,1);rock.scale.set(1.35,.72,1.05);rock.rotation.set(.08*Math.sin(a),a*.7,.05*Math.cos(a));
  // Keep transformed rock bounds a metre clear of each fence run.
  const b=new THREE.Box3().setFromObject(rock),X=70,Z=54.3,gap=1;
@@ -33,7 +33,7 @@ for(let i=0;i<14;i++){const a=i*2.4,r=70+i*13%50,rock=add(scene,naturalRockGeome
 {const padM=new THREE.MeshStandardMaterial(GRAVT?{map:GRAVT,bumpMap:GRAVT,bumpScale:.036,roughness:.95,metalness:0}:{color:0x9c8f7a,roughness:1,metalness:0});padM.userData.nowx=1;
 padM.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 #ifdef USE_MAP
-vec3 grain=texture2D(map,mat2(.54,.41,-.41,.54)*vUv).rgb;
+vec3 grain=mapTexelToLinear(texture2D(map,mat2(.54,.41,-.41,.54)*vUv)).rgb;
 diffuseColor.rgb=mix(diffuseColor.rgb,grain*diffuse,.28);
 #endif`)};
 {const HL=3.8,pcs=(W,Hh,D,c,y,m,r)=>{[[-(W/2+HL)/2,0,W/2-HL,D],[(W/2+HL)/2,0,W/2-HL,D],[0,-(D/2+HL)/2,2*HL,D/2-HL],[0,(D/2+HL)/2,2*HL,D/2-HL]].forEach(q=>{const g=new THREE.BoxGeometry(q[2],Hh,q[3]),ps=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<ps.count;i++)uv.setXY(i,(ps.getX(i)+q[0]+W/2)/W,(ps.getZ(i)+q[1]+D/2)/D);add(scene,g,c,q[0],y,q[1],m,r)})};
