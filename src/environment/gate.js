@@ -73,7 +73,7 @@ boards.forEach((b,k)=>{const z=50.7-k*1.4,gp=new THREE.Group();gp.position.set(X
  const tex=bookTex('board'+(k+1),768,1152);gp.userData.sign={title:'Safety board '+(k+1),sub:'Safety board '+(k+1)+' (img/board'+(k+1)+'.png)',tex};B(gp,.04,1.54,1.04,0x8d959c,0,Y+1.25,0,.35,.75).castShadow=true;pl(gp,1.0,1.5,tex,.025,Y+1.25,0,Math.PI/2);
  [-.54,.54].forEach(s=>{B(gp,.05,1.75,.05,STE,-.02,Y+.9,s,.35,.75);B(gp,.55,.05,.06,STE,.1,Y+.03,s,.35,.75);strut(V(-.02,Y+.35,s),V(.3,Y+.04,s),.015,STE,gp)});B(gp,.04,.04,1.1,STE,-.02,Y+1.78,0,.35,.75)});
 // ---------- hand-operated (manual) siren on its stand: supplied model, red body, black grip/crank/base ----------
-window.ASMTEX=bookTex('assembly',552,408,'w');
+
 {const z=50.7-6*1.4+.1,az=z-1.4,SH=meshSpecs["siren"],SC=.72;
  
  const {geometry:geo,p,ix}=decodeRigMesh("siren",SH);
