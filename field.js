@@ -74,11 +74,65 @@ function horizon(){
  }`});
  return uniforms
 }
+// A continuous belt of foothills and two broken ridgelines beyond the yard.
+function desertHills(sun){
+ const slices=MOB?384:768,rows=MOB?48:80;
+ const geometry=new THREE.BufferGeometry(),xyz=new Float32Array(slices*(rows+1)*3),indices=[];
+ for(let j=0;j<=rows;j++){
+  const r=164+516*j/rows;
+  for(let i=0;i<slices;i++){
+   const a=i*2*Math.PI/slices,x=r*Math.cos(a),z=r*Math.sin(a);
+   const u=.5+x/1600,v=.5+z/1600;
+   const bend=vn(u,v,12,56)-.5;
+   const detail=fbm(u,v,82,4,31);
+   const ridge=(center,width)=>Math.max(0,1-Math.abs(r+92*bend-center)/width);
+   const mass=sm(.18,.82,fbm(u,v,30,3,7));
+   const relief=.2+.95*mass;
+   const rock=1-Math.abs(detail*2-1);
+   const height=13*ridge(258,82)+42*ridge(376,123)+72*ridge(534,144);
+   const y=-4+height*relief*(.38+.74*rock)+6*(detail-.5);
+   const n=j*slices+i,next=j*slices+(i+1)%slices;
+   xyz[3*n]=x;xyz[3*n+1]=y;xyz[3*n+2]=z;
+   if(j<rows)indices.push(n,next,n+slices,next,next+slices,n+slices)
+  }
+ }
+ geometry.setAttribute('position',new THREE.BufferAttribute(xyz,3));
+ geometry.setIndex(indices);geometry.computeVertexNormals();
+ const material=new THREE.ShaderMaterial({
+  uniforms:{sun,sandMap:{value:gm.material.map}},
+  vertexShader:`
+   varying vec3 land,faceNormal;
+   void main(){
+    land=position;faceNormal=normal;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+   }`,
+  fragmentShader:`
+   varying vec3 land,faceNormal;
+   uniform vec3 sun; uniform sampler2D sandMap;
+   void main(){
+    vec3 n=normalize(faceNormal);
+    float sunlit=smoothstep(-.22,.96,dot(n,sun));
+    float r=length(land.xz);
+    vec2 uv=land.xz*vec2(.1125,-.1125);
+    float grain=.32*(texture2D(sandMap,uv).g-.66)+.42*(texture2D(sandMap,mat2(.61,.41,-.41,.61)*uv).g-.66);
+    float layers=texture2D(sandMap,land.xz*.023+land.y*.006).r-.74;
+    vec3 rock=mix(vec3(.41,.37,.35),vec3(.83,.665,.48),sunlit)+.48*layers;
+    vec3 sand=vec3(.835,.745,.625)+.10*(sunlit-.6)+.88*grain;
+    vec3 ground=mix(sand,rock,smoothstep(1.,14.,land.y)*.96);
+    float air=.05+.68*smoothstep(225.,610.,r);
+    gl_FragColor=vec4(mix(ground,vec3(.71,.79,.86),air),1.);
+   }`
+ });
+ const hills=new THREE.Mesh(geometry,material);
+ hills.name='Desert hills';hills.raycast=()=>{};gm.add(hills);
+ return hills
+}
 function upgradeSite(){
  const clearSky=sky.material,u=horizon(),eveningSky=sky.material,hemi=scene.children.find(o=>o.isHemisphereLight);
 
  // Apply the matching fade to distant sand only. Preserve the existing texture shader.
  const sandShader=gm.material.onBeforeCompile;
+ const hills=desertHills(u.sun);
  const blendSand={value:1};
  gm.material.onBeforeCompile=shader=>{
   sandShader(shader);
@@ -89,7 +143,7 @@ function upgradeSite(){
   shader.fragmentShader='uniform float blendSand; uniform vec3 horizonTint; varying vec2 desertXZ;\n'+shader.fragmentShader.replace('#include <fog_fragment>',`#include <fog_fragment>
    float extent=mix(length(desertXZ),max(abs(desertXZ.x),abs(desertXZ.y)),.55);
    float air=smoothstep(180.,405.,extent);
-   gl_FragColor.rgb=mix(gl_FragColor.rgb,horizonTint,blendSand*air*.94);`);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,horizonTint,blendSand*air*.47);`);
  };
  const fixtures=[],lamps=[],bulb=new THREE.MeshBasicMaterial({color:0xfff1d0}),glow=document.createElement('canvas');glow.width=glow.height=128;
  const q=glow.getContext('2d'),gr=q.createRadialGradient(64,64,0,64,64,64);
@@ -117,6 +171,7 @@ function upgradeSite(){
  scene.fog.color.setHex([0xd6ccb8,0xf9b582,0x293747][i]).convertLinearToSRGB();
  scene.fog.near=i===2?45:180;scene.fog.far=i===2?238:520;
  const noon=!i&&!classic;
+ hills.visible=noon;
  blendSand.value=noon?1:0;
  hemi.color.setHex(noon?0xc6d9f3:0xe5efff);hemi.groundColor.setHex(noon?0xb5a089:0x8d7356);
  // Keep the daylight shadow attached to the feet of posts and equipment.
