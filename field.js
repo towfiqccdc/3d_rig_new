@@ -50,9 +50,9 @@ function horizon(){
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  void main(){
  vec3 d=normalize(dir);float h=max(d.y,0.);float a=max(dot(d,sun),0.);
- vec3 low=mix(vec3(.84,.851,.855),vec3(1.,.65,.37),dusk);
- vec3 hi=mix(vec3(.355,.535,.72),vec3(.134,.22,.375),dusk);
- vec3 col=mix(low,hi,1.-exp(-mix(4.7,8.1,dusk)*h));
+ vec3 low=mix(vec3(.915,.865,.775),vec3(1.,.65,.37),dusk);
+ vec3 hi=mix(vec3(.30,.59,.86),vec3(.134,.22,.375),dusk);
+ vec3 col=mix(low,hi,1.-exp(-8.1*h));
  vec2 p=d.xz/(h+.065)*1.85+vec2(.001*clock,0.);
  float n=0.;float k=.5;
  for(int i=0;i<6;i++){n+=k*noise(p);p=mat2(1.63,1.21,-1.21,1.63)*p;k*=.51;}
@@ -100,9 +100,7 @@ function upgradeSite(){
  dl.shadow.bias=noon ? -.000095 : -.00025;dl.shadow.normalBias=noon ? .022 : .035;
  if(noon){
  dl.color.setHex(0xfff4e7);dl.intensity=2.16;hemi.intensity=.81;skyFill.intensity=.095;groundBounce.intensity=.035;
- // Fade only the distant desert into the sky, beyond the rig and yard.
- scene.fog.color.setHex(0xd6d9da).convertLinearToSRGB();
- scene.fog.near=160;scene.fog.far=345;
+ scene.fog.near=camera.far;scene.fog.far=camera.far+1;
  }
  gm.material.color.setHex(noon?0xf4f3ef:0xffffff);
  scene.traverse(o=>{if(GRAVT&&o.material?.map===GRAVT)o.material.color.setHex(noon?0xd6d6d5:0xffffff)});
