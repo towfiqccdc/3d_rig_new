@@ -39,12 +39,12 @@ function focusRig(id,box,grp){
 }
 function siteRay(){const r=new THREE.Raycaster();r.layers.enable(2);return r}
 function horizon(){
- const uniforms={sun:{value:new THREE.Vector3()},clock:{value:0},dusk:{value:0},night:{value:0}};
+ const uniforms={horizonTint:{value:new THREE.Vector3(.76,.825,.86)},sun:{value:new THREE.Vector3()},clock:{value:0},dusk:{value:0},night:{value:0}};
  sky.material.dispose();
  sky.material=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms,
  vertexShader:'varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`
- varying vec3 dir;uniform vec3 sun;uniform float clock,dusk,night;
+ varying vec3 dir;uniform vec3 sun,horizonTint;uniform float clock,dusk,night;
  float hash(vec2 p){vec3 p3=fract(p.xyx*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
@@ -63,6 +63,11 @@ function horizon(){
  col=mix(col,mix(vec3(.75,.79,.82),vec3(1.,.98,.927),smoothstep(.53,.82,n))*mix(vec3(1.),vec3(1.,.7,.55),dusk),f*mix(.66,.91,dusk));
  vec3 glare=vec3(1.,.95,.85)*(.11*pow(a,6.)+.31*pow(a,90.)+smoothstep(.99998,.999995,a));
  col+=mix(glare,vec3(1.,.72,.42)*(.23*pow(a,6.)+.42*pow(a,90.)+smoothstep(.99989,.99995,a)),dusk);
+ // Measure the angle above the desert edge, even from the elevated overview.
+ vec2 edge=(400.-sign(d.xz)*cameraPosition.xz)/max(abs(d.xz),vec2(.0001));
+ float elevation=d.y+cameraPosition.y/max(1.,min(edge.x,edge.y));
+ float fade=1.-smoothstep(-.012,.135,elevation);
+ col=mix(col,horizonTint,fade*(1.-dusk)*(1.-night));
  vec3 dark=mix(vec3(.17,.225,.29),vec3(.014,.031,.081),1.-exp(-4.*h))+f*.043;
  dark+=step(.9991,hash(floor(d.xz/(h+.25)*600.)))*.45*smoothstep(.1,.5,h);
  gl_FragColor=vec4(mix(col,dark,night),1.);
@@ -72,6 +77,20 @@ function horizon(){
 function upgradeSite(){
  const clearSky=sky.material,u=horizon(),eveningSky=sky.material,hemi=scene.children.find(o=>o.isHemisphereLight);
 
+ // Apply the matching fade to distant sand only. Preserve the existing texture shader.
+ const sandShader=gm.material.onBeforeCompile;
+ const blendSand={value:1};
+ gm.material.onBeforeCompile=shader=>{
+  sandShader(shader);
+  shader.uniforms.blendSand=blendSand;
+  shader.uniforms.horizonTint=u.horizonTint;
+  shader.vertexShader='varying vec2 desertXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+   '#include <begin_vertex>\n desertXZ=position.xz;');
+  shader.fragmentShader='uniform float blendSand; uniform vec3 horizonTint; varying vec2 desertXZ;\n'+shader.fragmentShader.replace('#include <fog_fragment>',`#include <fog_fragment>
+   float extent=mix(length(desertXZ),max(abs(desertXZ.x),abs(desertXZ.y)),.55);
+   float air=smoothstep(180.,405.,extent);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,horizonTint,blendSand*air*.94);`);
+ };
  const fixtures=[],lamps=[],bulb=new THREE.MeshBasicMaterial({color:0xfff1d0}),glow=document.createElement('canvas');glow.width=glow.height=128;
  const q=glow.getContext('2d'),gr=q.createRadialGradient(64,64,0,64,64,64);
  for(const [d,c] of [[0,'#fff'],[.09,'#ffffffe0'],[.26,'#ffefd44a'],[1,'#ffdba800']])gr.addColorStop(d,c);
@@ -98,6 +117,7 @@ function upgradeSite(){
  scene.fog.color.setHex([0xd6ccb8,0xf9b582,0x293747][i]).convertLinearToSRGB();
  scene.fog.near=i===2?45:180;scene.fog.far=i===2?238:520;
  const noon=!i&&!classic;
+ blendSand.value=noon?1:0;
  hemi.color.setHex(noon?0xc6d9f3:0xe5efff);hemi.groundColor.setHex(noon?0xb5a089:0x8d7356);
  // Keep the daylight shadow attached to the feet of posts and equipment.
  dl.shadow.bias=noon ? -.000095 : -.00025;dl.shadow.normalBias=noon ? .022 : .035;
