@@ -50,13 +50,16 @@ function horizon(){
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  void main(){
  vec3 d=normalize(dir);float h=max(d.y,0.);float a=max(dot(d,sun),0.);
- vec3 low=mix(vec3(.915,.865,.775),vec3(1.,.65,.37),dusk);
+ // Elevated cameras see the skyline below horizontal. Continue the blue sky down to the terrain.
+ float skyHeight=h+(1.-dusk)*(1.-night)*(.16+.55*min(d.y,0.)-.10*smoothstep(0.,.45,h));
+ skyHeight=max(skyHeight,0.);
+ vec3 low=mix(vec3(.62,.82,.96),vec3(1.,.65,.37),dusk);
  vec3 hi=mix(vec3(.30,.59,.86),vec3(.134,.22,.375),dusk);
- vec3 col=mix(low,hi,1.-exp(-8.1*h));
- vec2 p=d.xz/(h+.065)*1.85+vec2(.001*clock,0.);
+ vec3 col=mix(low,hi,1.-exp(-4.5*skyHeight-3.6*h*dusk));
+ vec2 p=d.xz/(skyHeight+.065)*1.85+vec2(.001*clock,0.);
  float n=0.;float k=.5;
  for(int i=0;i<6;i++){n+=k*noise(p);p=mat2(1.63,1.21,-1.21,1.63)*p;k*=.51;}
- float f=smoothstep(.53,.705,n)*smoothstep(.012,.205,h);
+ float f=smoothstep(.53,.705,n)*smoothstep(.012,.205,skyHeight);
  col=mix(col,mix(vec3(.75,.79,.82),vec3(1.,.98,.927),smoothstep(.53,.82,n))*mix(vec3(1.),vec3(1.,.7,.55),dusk),f*mix(.66,.91,dusk));
  vec3 glare=vec3(1.,.95,.85)*(.11*pow(a,6.)+.31*pow(a,90.)+smoothstep(.99998,.999995,a));
  col+=mix(glare,vec3(1.,.72,.42)*(.23*pow(a,6.)+.42*pow(a,90.)+smoothstep(.99989,.99995,a)),dusk);
