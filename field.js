@@ -84,6 +84,13 @@ function upgradeSite(){
  for(const [x,y,z] of [[0,20,3],[1,8,1],[21,10,-10],[-18,10,21],[-40,8,47]]){
  const lamp=new THREE.PointLight(0xffe9c6,0,32,1.55);lamp.position.set(x,y,z);scene.add(lamp);lamps.push(lamp)
  }
+ let desertDay=false;
+ function updateDayHaze(){
+  // Blend into the original wide-view atmosphere as the orbit camera pulls back.
+  const blend=WK.on ? 0 : sm(48,90,di);
+  scene.fog.near=THREE.MathUtils.lerp(camera.far,38,blend);
+  scene.fog.far=THREE.MathUtils.lerp(camera.far+1,345,blend);
+ }
  function timeOfDay(k){
  const classic=Number(k)===3,i=classic?0:Number(k);sky.material=classic?clearSky:eveningSky;fixtures.forEach(p=>p.visible=i!==0);
  u.dusk.value=+(i===1);u.night.value=+(i===2);
@@ -95,12 +102,14 @@ function upgradeSite(){
  scene.fog.color.setHex([0xd6ccb8,0xf9b582,0x293747][i]).convertLinearToSRGB();
  scene.fog.near=i===2?45:180;scene.fog.far=i===2?238:520;
  const noon=!i&&!classic;
+ desertDay=noon;
  hemi.color.setHex(noon?0xc6d9f3:0xe5efff);hemi.groundColor.setHex(noon?0xb5a089:0x8d7356);
  // Keep the daylight shadow attached to the feet of posts and equipment.
  dl.shadow.bias=noon ? -.000095 : -.00025;dl.shadow.normalBias=noon ? .022 : .035;
  if(noon){
  dl.color.setHex(0xfff4e7);dl.intensity=2.16;hemi.intensity=.81;skyFill.intensity=.095;groundBounce.intensity=.035;
- scene.fog.near=camera.far;scene.fog.far=camera.far+1; // No haze within the daylight view.
+ scene.fog.color.setHex(0xd6d9da).convertLinearToSRGB();
+ updateDayHaze();
  }
  gm.material.color.setHex(noon?0xf4f3ef:0xffffff);
  scene.traverse(o=>{if(GRAVT&&o.material?.map===GRAVT)o.material.color.setHex(noon?0xd6d6d5:0xffffff)});
@@ -120,6 +129,7 @@ function upgradeSite(){
  }
  renderer.shadowMap.autoUpdate=false;
  return (t,rt)=>{
+ if(desertDay)updateDayHaze();
  placeLighting();sky.position.copy(camera.position);u.clock.value=t;
  if(PF.n%(MOB?15:4)===1||PF.n===2)renderer.shadowMap.needsUpdate=true;
  baskets.forEach((p,i)=>{p.position.y=p.userData.rest.y+.009*Math.sin(rt*39+i);p.position.x=p.userData.rest.x+.008*Math.cos(rt*39+i)});
