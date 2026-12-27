@@ -100,7 +100,9 @@ function upgradeSite(){
  dl.shadow.bias=noon ? -.000095 : -.00025;dl.shadow.normalBias=noon ? .022 : .035;
  if(noon){
  dl.color.setHex(0xfff4e7);dl.intensity=2.16;hemi.intensity=.81;skyFill.intensity=.095;groundBounce.intensity=.035;
- scene.fog.near=camera.far;scene.fog.far=camera.far+1; // No haze within the daylight view.
+ // Fade only the distant desert into the sky, beyond the rig and yard.
+ scene.fog.color.setHex(0xd6d9da).convertLinearToSRGB();
+ scene.fog.near=160;scene.fog.far=345;
  }
  gm.material.color.setHex(noon?0xf4f3ef:0xffffff);
  scene.traverse(o=>{if(GRAVT&&o.material?.map===GRAVT)o.material.color.setHex(noon?0xd6d6d5:0xffffff)});
