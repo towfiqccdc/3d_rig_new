@@ -82,13 +82,21 @@
  const ember=mesh(film,new T.SphereGeometry(.007,8,6),flat(0xff5415),0,0,0);
  const flame=mesh(film,new T.SphereGeometry(.012,8,6),flat(0xffcc55),0,0,0);
  const lighter=box(film,0,0,0,.026,.07,.018,0xc49352);
- const radio=box(film,-.154,1.323,.128,.071,.114,.038,steel);
+ const radio=box(film,-.091,1.31,.115,.071,.114,.038,steel);
+ radio.rotation.set(-.36,-.18,0);
  box(radio,-.018,.086,0,.008,.074,.008,steel);
  box(radio,.014,.032,.021,.009,.007,.003,flat(0x86ff83));
  const hud=document.createElement('div');document.body.appendChild(hud);
- hud.id='peace';hud.innerHTML='<style>body.inPeace > :not(#c):not(#peace){visibility:hidden!important}#peace{position:fixed;inset:0;pointer-events:none;z-index:99999;display:none;color:white;text-align:center;font:500 clamp(15px,2vw,25px)/1.4 system-ui;text-shadow:0 2px 6px black}#peace div{position:absolute;bottom:10%;width:100%}#peace span{background:#091014c9;padding:.32em .8em;box-decoration-break:clone;border-radius:.3em}#peace span:empty{display:none}#peace button{position:absolute;right:2%;top:3%;background:#08152599;color:white;border:1px solid #fff5;border-radius:6px;padding:8px 14px;pointer-events:auto}</style><div><span></span></div><button>Skip · Enter</button>';
+ hud.id='peace';hud.innerHTML='<style>body.inPeace > :not(#c):not(#peace){visibility:hidden!important}#peace{position:fixed;inset:0;pointer-events:none;z-index:99999;display:none;color:white;text-align:center;font:500 clamp(15px,2vw,25px)/1.4 system-ui;text-shadow:0 2px 6px black}#peace div{position:absolute;bottom:10%;width:100%}#peace span{display:inline-block;white-space:pre-line;max-width:90%;line-height:1.5;background:#091014c9;padding:.32em .8em;box-decoration-break:clone;border-radius:.3em}#peace span:empty{display:none}#peace button{position:absolute;right:2%;top:3%;background:#08152599;color:white;border:1px solid #fff5;border-radius:6px;padding:8px 14px;pointer-events:auto}</style><div><span></span></div><button>Skip · Enter</button>';
  const cap=hud.querySelector('span'),audio=new Audio();audio.preload='none';audio.src='peace.mp3';
- const captions=[[.35,3.45,'A Moment of Peace'],[15,19.6,'Somewhere beyond those hills… someone is enjoying their vacation.'],[20.7,24.9,'And here I am… still waiting for my replacement.'],[27.3,30.88,'Toolpusher · Where are you? Come to the rig floor immediately!'],[32,35,'Even the birds are going home…'],[37,40,'A Moment of Peace']];
+ const captions=[
+  [.35,3.45,'片刻宁静','A Moment of Peace'],
+  [15,19.6,'山的那边……有人正悠闲地度假。','Somewhere beyond those hills… someone is enjoying their vacation.'],
+  [20.7,24.9,'而我呢……还在等人来接班。','And here I am… still waiting for my replacement.'],
+  [27.3,30.88,'钻井队长：你在哪儿？马上到钻台来！','Toolpusher · Where are you? Come to the rig floor immediately!'],
+  [32,35,'连鸟儿都回家了……','Even the birds are going home…'],
+  [37,40,'片刻宁静','A Moment of Peace']
+ ];
  const ease=(a,b,x)=>T.MathUtils.smoothstep(x,a,b),mix=T.MathUtils.lerp;
  const hills=scene.getObjectByName('Desert hills'),hemi=scene.children.find(o=>o.isHemisphereLight);
  let state,armed=true;
@@ -133,7 +141,7 @@
    color:dl.color.clone(),power:dl.intensity,fill:hemi?.color.clone(),locked:S.locked};
   if(hills)hills.visible=true;
   actor.visible=true;film.visible=true;marker.visible=false;armed=false;
-  actor.add(radio);radio.visible=true;camera.near=.055;
+  (model?.getObjectByName('pelvis')||actor).add(radio);radio.visible=true;camera.near=.055;
   S.vx=S.vz=S.jumpT=0;for(const k in WK.keys)WK.keys[k]=false;
   document.body.classList.add('inPeace');hud.style.display='block';
   audio.currentTime=0;audio.play().catch(()=>{});
@@ -220,7 +228,9 @@
   const back=r(38.65,40);
   camera.position.copy(eye.add(zone.position));camera.lookAt(target.add(zone.position));camera.position.lerp(a.eye,back);camera.quaternion.slerp(a.look,back);
   camera.fov=mix(fov+Math.max(0,1.23-camera.aspect)*31,a.fov,back);camera.updateProjectionMatrix();
-  const line=captions.find(c=>t>=c[0]&&t<c[1]);cap.textContent=line?.[2]||'';cap.style.opacity=line?pulse(line[0],line[0]+.2,line[1]-.35,line[1]):0;
+  const line=captions.find(c=>t>=c[0]&&t<c[1]);const text=line?line[2]+'\n'+line[3]:'';
+  if(cap.textContent!==text)cap.textContent=text;
+  cap.style.opacity=line?pulse(line[0],line[0]+.2,line[1]-.35,line[1]):0;
   cap.style.fontSize=t>36?'70%':'100%';
   if(!audio.paused&&Math.abs(t-audio.currentTime)>.4)audio.currentTime=t;
  }
