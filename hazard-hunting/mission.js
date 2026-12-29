@@ -46,6 +46,7 @@
   if([...active].sort().join()===last)active[0]=ids.find(id=>!active.includes(id));
   last=[...active].sort().join();
   for(const id of ids)models[id].set(active.includes(id));
+  renderer.shadowMap.needsUpdate=true;
   round={active,reports:new Map(),penalties:0,until:performance.now()+limit*1000};
   document.body.classList.add('hunting');hud.hidden=false;
   hud.innerHTML='<strong>FIRST SHIFT</strong><time id="remaining"></time><span id="found"></span>'+button('snap','H · Report')+button('end','J · Finish');
@@ -61,10 +62,17 @@
   if(!left&&!busy())finish()
  }
  function busy(){return S.slide||S.zip||S.climb||S.scr||S.pop||S.inspecting||document.body.classList.contains('inPeace')}
+ function clearHazards(){
+  for(const id of round.active)models[id].set(false);
+  renderer.shadowMap.needsUpdate=true
+ }
+ // Also handle exits from the existing Walk site controls before the next paint.
+ new MutationObserver(()=>{if(round&&!WK.on)exit()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  function exit(){
+  clearHazards();
   clearInterval(timer);round=null;view='';panel.close();hud.hidden=true;
   document.body.classList.remove('hunting');
-  for(const id of ids)models[id].set(false);
+
   if(WK.on)WK.leave();
   if(previousInspection)$('bInspect').click()
  }
@@ -122,6 +130,7 @@
   }
  }
  function finish(){
+  clearHazards();
   clearInterval(timer);hud.hidden=true;
   const {reports,penalties,active}=round;
   const total=Math.max(0,[...reports.values()].reduce((s,r)=>s+r.score,0)-penalties);
@@ -147,4 +156,3 @@
   }
  },true)
 })();
-

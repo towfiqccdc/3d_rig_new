@@ -32,7 +32,27 @@ window.buildHuntModels = function () {
     o.name === 'oxygen cylinder' && o.position.x === -.245), 'oxygen rack');
   const bands = bottle.children.filter(o => o.geometry.parameters.height === .035);
   expect(bands.length === 6,'restraints');
-  const cylinder = removeParts(bands, new T.Box3().setFromObject(bottle).expandByScalar(.075));
+  const restraints = removeParts(bands, new T.Box3().setFromObject(bottle).expandByScalar(.075));
+  // The loose bottle stands forward on the rack deck, clear of the rear bands.
+  const home=bottle.position.clone(), origin=bottle.getWorldPosition(v());
+  const shift=bottle.parent.localToWorld(home.clone().add(v(0,0,.36))).sub(origin);
+  const solids=WK.gather(origin.x,origin.z,2).filter(it=>it.m.parent===bottle&&!bands.includes(it.m))
+    .map(it=>[it,it.box.clone(),it.inv.clone()]);
+  const cylinder={box:restraints.box.clone(),set(active){
+    restraints.set(active);
+    bottle.position.copy(home);
+    if(active)bottle.position.z+=.36;
+    bottle.updateMatrixWorld(true);
+    this.box.copy(restraints.box);
+    if(active)this.box.translate(shift);
+    for(const [it,b,m] of solids){
+      it.box.copy(b);it.inv.copy(m);
+      if(active){
+        it.box.translate(shift);
+        it.inv.multiply(new T.Matrix4().makeTranslation(-shift.x,-shift.y,-shift.z));
+      }
+    }
+  }};
 
   // Tank 4 has four independently built bays from local z=5.95 to .60.
   const tank = expect(reg.tank4.find(g => Math.abs(g.position.z - (-12.6 + tankShiftZ)) < .001),'tank 4');
@@ -83,8 +103,8 @@ window.buildHuntModels = function () {
     }
     g.position.set(x+6.44,Math.max(.2,surface)+.004,z-2.8);
     const wet = new T.MeshStandardMaterial({color:0x966634,roughness:.18,transparent:true,opacity:.78});
-    const film = new T.MeshPhysicalMaterial({color:0x493922,roughness:.17,clearcoat:.85,
-      clearcoatRoughness:.12,transparent:true,opacity:.84,depthWrite:false});
+    const film = new T.MeshPhysicalMaterial({color:0x302215,roughness:.17,clearcoat:.85,
+      clearcoatRoughness:.12,transparent:true,opacity:.93,depthWrite:false});
     // One continuous film, with a narrow tail directly under the drip.
     const rim = new T.CatmullRomCurve3([
       [-.08,0],[.01,-.1],[.24,-.13],[.38,-.29],[.46,-.48],[.82,-.53],
@@ -116,8 +136,8 @@ window.buildHuntModels = function () {
   function webbing() {
     const g = new T.Group();
     g.position.copy(tank.localToWorld(v(7,2.64,8.95)));
-    const cloth = new T.MeshStandardMaterial({color:0xd86d1e,roughness:.93,side:T.DoubleSide});
-    const edgeMat = new T.MeshStandardMaterial({color:0x7a3518,roughness:.96,side:T.DoubleSide});
+    const cloth = new T.MeshStandardMaterial({color:0xff640e,roughness:.93,side:T.DoubleSide});
+    const edgeMat = new T.MeshStandardMaterial({color:0x5e270b,roughness:.96,side:T.DoubleSide});
     const thread = new T.MeshStandardMaterial({color:0xefd4a0,roughness:1});
     const shade = new T.MeshBasicMaterial({color:0x17120f,transparent:true,opacity:.34,
       depthWrite:false,side:T.DoubleSide});
@@ -172,4 +192,3 @@ window.buildHuntModels = function () {
   }
   return {diesel:seepage(),cylinder,rail,sling:webbing(),chain};
 };
-
