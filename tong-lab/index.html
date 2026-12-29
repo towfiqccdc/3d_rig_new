@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manual tong · CCDC equipment lab</title>
+<style>
+*{box-sizing:border-box}body{height:100vh;margin:0;background:radial-gradient(ellipse at 46% 44%,#304555,#101e29 65%,#0a131e);color:#f5fbff;font:14px system-ui;overflow:hidden}canvas{position:absolute;inset:0;touch-action:none;cursor:grab}header,footer{position:absolute;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;pointer-events:none}header{top:5%}footer{bottom:5%}b{letter-spacing:2px;font-size:11px;color:#76dfcb}h1{font-size:clamp(24px,3vw,40px);margin:5px 0;font-weight:620;letter-spacing:-1px}small{color:#bad0df;font-size:12px}nav{background:#0d1925d9;border:1px solid #ffffff24;border-radius:13px;padding:5px;display:flex;gap:3px;pointer-events:auto}button{font:600 14px system-ui;cursor:pointer;color:#daecf4;background:none;padding:12px 16px;border:0;border-radius:9px}button:hover{background:#30485a}button.on{background:#79e1c8;color:#092b30}button:disabled{opacity:.38;cursor:default}#tag{position:absolute;top:22%;left:4%;color:#ffe4a0}#info{line-height:1.8}#stat{font:12px monospace;color:#85ecda} @media(max-width:1030px){#info small{display:none}button{padding:10px;font-size:12px}#stat{font-size:11px}}@media(max-width:730px){header,footer{gap:7px}button{padding:10px 8px;font-size:12px}#tag{top:26%}footer{bottom:2%}header{top:2%}#info small{display:none}nav{max-width:100%;flex-wrap:wrap}}
+</style><body>
+<canvas></canvas><header><div><b>CCDC &nbsp; / &nbsp; EQUIPMENT LAB &nbsp; 01</b><h1>Manual rig tong</h1><small>Large-jaw study · Illustrative dimensions</small></div>
+<nav><button id="cad" class="on">SolidCraft</button><button id="rig">Existing rig</button></nav></header>
+<div id="tag">Loading model…</div>
+<footer><div id="info"><div id="stat"></div><small>Drag to orbit &nbsp; · &nbsp; Scroll or pinch to zoom &nbsp; · &nbsp; Select a part</small></div>
+<nav><button id="grip" class="on">Grip pipe</button><button id="openJaw">Open</button><button id="explode">Explode</button><button id="detail">Jaw detail</button><button id="reset">Reset</button></nav></footer>
+<script src="../three.min.js"></script><script src="../asset/GLTFLoader.js"></script><script src="../tong/hardware.js"></script>
+<script>
+const T=THREE,$=s=>document.getElementById(s),canvas=document.querySelector('canvas'),scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.015,60),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.outputEncoding=T.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const V=(...p)=>new T.Vector3(...p),group=(p,x=0,y=0,z=0)=>TongKit.group(p,x,y,z),study=group(scene),old=group(scene),kit=TongKit.lever(old,1,.19,false);
+old.visible=false;
+const key=new T.DirectionalLight(0xfff3de,.93);key.position.set(-2,5,3);
+const rim=new T.DirectionalLight(0xbfeaff,.72);rim.position.set(3,2,-4);scene.add(key,rim,new T.HemisphereLight(0xfffafa,0x98bde0,.85));
+const pipe=group(scene);pipe.name='Drill pipe';
+const cylinder=(p,c,x,y,z,r,h,n=32)=>TongKit.cyl(p,c,x,y,z,r,h,'y',n);
+const outer=new T.Mesh(new T.CylinderGeometry(.19,.19,1.16,80,1,true),new T.MeshStandardMaterial({color:0x75848e,metalness:.53,roughness:.36}));pipe.add(outer);
+const inner=new T.Mesh(new T.CylinderGeometry(.154,.154,1.16,80,1,true),new T.MeshStandardMaterial({color:0x18222b,side:T.BackSide}));pipe.add(inner);
+for(let s of [-1,1]){const lip=new T.Mesh(new T.RingGeometry(.154,.19,80),new T.MeshStandardMaterial({color:0x94a1ac,side:T.DoubleSide}));lip.rotation.x=Math.PI/2;lip.position.y=s*.58;pipe.add(lip)}
+const parts={},pivot=group(study,0,0,-.284),latch=group(study,0,0,.284);
+function bucket(name){
+ if(parts[name])return parts[name];
+ const p=name.startsWith('lug')?pivot:name.startsWith('latch')||name.startsWith('Joint2')?latch:study;
+ const o=group(p,0,0,-p.position.z);o.userData.home=o.position.clone();return parts[name]=o
+}
+function decorate(){
+ for(let i=0;i<4;i++){
+  const t=i*Math.PI/2,p=bucket('Joint'+i+'Pin'),x=.284*Math.cos(t),z=-.284*Math.sin(t);
+  const clip=group(p,x,.138,z);clip.rotation.y=t+.22;clip.name='Retaining clip';
+  TongKit.rod(clip,0xdde4e7,[-.049,0,0],[.05,0,0],.003);
+  TongKit.mesh(clip,new T.TorusGeometry(.009,.0028,7,16),0xcfdcea,-.051,0,0).rotation.x=Math.PI/2;
+  const mark=group(bucket(['short','lug','latch','long'][i]));mark.rotation.y=t+Math.PI/4;mark.name='Pinch point';
+  TongKit.box(mark,0x242021,.299,.095,0,.061,.002,.142);
+  for(let j=-2;j<=2;j++)TongKit.box(mark,0xffc112,.299,.0965,.026*j,.058,.002,.014).rotation.y=.28;
+ }
+ const lock=group(bucket('latch'),-.355,0,.013);lock.name='Latch spring';
+ for(let i=0;i<10;i++)cylinder(lock,0xa7b6c1,0,-.046+i*.01,0,.033,.005);
+ const bar=group(bucket('frame'));bar.name='Lever identification plate';
+ TongKit.box(bar,0x313c46,1.04,.075,0,.24,.006,.05);
+ for(let x of [.94,1.14])cylinder(bar,0xced8de,x,.08,0,.007,.005,8);
+}
+let angle,el,zoom,focus,mode='grip',opening=0,spread=0,ready=false,dirty=true;
+function reset(){angle=-.52;el=.59;zoom=1;focus=false;dirty=true;$('tag').textContent='';$('detail').className=''}
+reset();
+function size(){cam.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);dirty=true}
+size();addEventListener('resize',size);
+function choose(m){mode=m;for(let [id,v] of [['openJaw','open'],['grip','grip'],['explode','explode']])$(id).className=v===m?'on':'';$('tag').textContent='';dirty=true}
+function compare(cad){
+ old.visible=!cad;study.visible=cad;$('cad').className=cad?'on':'';$('rig').className=cad?'':'on';$('explode').disabled=!cad;
+ if(!cad&&mode==='explode'){spread=0;choose('grip')};$('tag').textContent='';dirty=true
+}
+$('rig').onclick=()=>compare(false);$('cad').onclick=()=>compare(true);
+$('grip').onclick=()=>choose('grip');$('openJaw').onclick=()=>choose('open');$('explode').onclick=()=>choose('explode');
+$('detail').onclick=()=>{focus=!focus;zoom=1;el=focus?1.14:.59;angle=focus?-.72:-.52;$('detail').className=focus?'on':'';dirty=true};
+$('reset').onclick=()=>{reset();choose('grip')};
+function render(){
+ pivot.rotation.y=kit.pivot.rotation.y=-1.52*opening;latch.rotation.y=kit.latchPivot.rotation.y=1.30*opening;
+ const release=T.MathUtils.smoothstep(opening,.7,1);
+ pipe.position.x=-.92*release;
+ pipe.position.y=-1.25*spread;
+ const opacity=1-Math.max(T.MathUtils.smoothstep(release,.55,1),T.MathUtils.smoothstep(spread,.1,.58));
+ pipe.visible=opacity>0;
+ for(const o of pipe.children){o.material.transparent=opacity<1;o.material.opacity=opacity}
+ for(const [n,o] of Object.entries(parts)){
+  o.position.copy(o.userData.home);
+  let k=['short','lug','latch','long'].findIndex(s=>n.startsWith(s));
+  if(k>=0){const a=(k+.5)*Math.PI/2,d=n.endsWith('Die')?.105:.37;o.position.addScaledVector(V(Math.cos(a)*d,n.endsWith('Die')?.22:0,-Math.sin(a)*d),spread)}
+  else if(n==='hanger')o.position.y+=.33*spread;
+  else if(n.endsWith('Pin'))o.position.y+=.395*spread;
+  else if(n==='frame')o.position.x+=.26*spread
+ }
+ const d=(focus?1.91:3.65)*(1+spread*.33+opening*.15)*zoom*Math.max(1,1.36/cam.aspect);
+ const at=V(focus?-.02:.49-.04*opening-.02*spread,.06,0);
+ cam.position.copy(at).addScaledVector(V(Math.sin(angle)*Math.cos(el),Math.sin(el),Math.cos(angle)*Math.cos(el)),d);
+ cam.lookAt(at);renderer.render(scene,cam);
+ const r=renderer.info.render;$('stat').textContent=(old.visible?'Rig · HT style':'SolidCraft · 59 bodies')+'   /   '+r.triangles.toLocaleString('en')+' triangles   /   '+r.calls+' draws';
+}
+let last=performance.now();
+function tick(now){
+ const dt=Math.min(.4,(now-last)/1000);last=now;
+ const move=(a,b)=>a+Math.max(-dt*1.1,Math.min(dt*1.1,b-a));
+ const next=move(opening,mode==='open'&&spread===0?1:0),e=move(spread,mode==='explode'&&opening===0?1:0);
+ if(ready&&(dirty||next!==opening||e!==spread)){opening=next;spread=e;render();dirty=false}
+ requestAnimationFrame(tick)
+}
+const points=new Map();let start,pinch;
+const gap=()=>[...points.values()][0].distanceTo([...points.values()][1]);
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=new T.Vector2(e.clientX,e.clientY);points.set(e.pointerId,start.clone());if(points.size===2)pinch=gap()};
+function scale(k){zoom=T.MathUtils.clamp(zoom*k,.24,2.8);dirty=true}
+canvas.onpointermove=e=>{let p=points.get(e.pointerId);if(!p)return;
+ if(points.size===1){angle-=(e.clientX-p.x)*.008;el=T.MathUtils.clamp(el+(e.clientY-p.y)*.008,-1.53,1.53);dirty=true}
+ p.set(e.clientX,e.clientY);if(points.size===2){let g=gap();if(g>0&&pinch)scale(pinch/g);pinch=g}};
+canvas.onpointercancel=e=>points.delete(e.pointerId);
+canvas.onpointerup=e=>{points.delete(e.pointerId);if(!start||start.distanceTo(new T.Vector2(e.clientX,e.clientY))>5||!ready)return;
+ const ray=new T.Raycaster();ray.setFromCamera({x:2*e.clientX/innerWidth-1,y:1-2*e.clientY/innerHeight},cam);
+ let o=ray.intersectObjects([pipe,old.visible?old:study],true)[0]?.object;while(o&&!o.name)o=o.parent;
+ $('tag').textContent=(o?.name||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase())};
+canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(e.deltaY*.001))};
+async function load(){
+ const bytes=await fetch('model.bin').then(r=>new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ const gl=await new Promise((ok,no)=>new T.GLTFLoader().parse(bytes,'',ok,no));
+ gl.scene.updateMatrixWorld(true);const meshes=[];gl.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
+ for(const m of meshes){m.geometry.applyMatrix4(m.matrixWorld);m.position.set(0,0,0);m.quaternion.identity();m.scale.setScalar(1);bucket(m.userData.part).add(m)}
+ decorate();ready=true;requestAnimationFrame(tick)
+}
+load().catch(e=>{$('tag').textContent='Model unavailable · '+e.message;console.error(e)});
+</script></body></html>
