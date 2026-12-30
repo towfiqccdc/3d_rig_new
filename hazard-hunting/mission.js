@@ -2,8 +2,8 @@
 (()=>{
  const $=id=>document.getElementById(id),S=WK.S,cards=window.huntCards,ids=Object.keys(cards);
  const start=$('huntStart'),panel=$('huntBox'),hud=$('huntHud'),cv=renderer.domElement;
- const count=3,limit=900;
- let models,round,last='',view='',timer,previousInspection=false;
+ const count=ids.length,limit=30*60;
+ let models,round,view='',timer,previousInspection=false;
  const shuffle=list=>{
   const a=list.slice();
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -26,7 +26,7 @@
  function brief(){
   if(round||WK.on||H2S.on)return;
   show('brief','Your first site inspection',
-   '<p>You’re the new HSE engineer. Your supervisor has asked you to find <b>three unsafe conditions in 15 minutes</b>. No pipe transfer is in progress.</p><p>Walk the site. Aim at a hazard or the gap left by missing equipment from within 6 m. Press <b>H</b> to capture the view and file a report. Press <b>J</b> to finish early.</p><p>Each report earns up to 10 points. Identification earns 5, exposure 2 and correction 3. False reports cost 2 points. You can report each condition once.</p>',
+   '<p>You’re the new HSE engineer. Your supervisor has asked you to find <b>all 30 unsafe conditions in 30 minutes</b>. No pipe transfer is in progress.</p><p>Walk the site. Aim at a hazard or the gap left by missing equipment from within 6 m. Press <b>H</b> to capture the view and file a report. Press <b>J</b> to finish early.</p><p>Each report earns up to 10 points. Identification earns 5, exposure 2 and correction 3. False reports cost 2 points. You can report each condition once.</p>',
    button('later','Cancel')+button('begin','Start inspection',true));
   $('later').onclick=close;$('begin').onclick=begin
  }
@@ -36,16 +36,25 @@
    if(previousInspection)$('bInspect').click();
    WK.enter();WK.build()
   }
-  try{models ||= window.buildHuntModels()}
+  try{if(!models){
+    const all={...window.buildHuntModels(),...window.huntYard(),...window.huntRig()};
+    for(const id of ids)if(!all[id]?.box?.isBox3||!all[id].set)throw Error('Missing model '+id);
+    models=all;
+   }}
   catch(err){
    console.error(err);WK.leave();if(previousInspection)$('bInspect').click();
    show('error','Inspection unavailable','The equipment layout did not match this mission. Reload to try again.',button('back','Close'));
    $('back').onclick=close;return
   }
-  const active=shuffle(ids).slice(0,count);
-  if([...active].sort().join()===last)active[0]=ids.find(id=>!active.includes(id));
-  last=[...active].sort().join();
-  for(const id of ids)models[id].set(active.includes(id));
+  const active=ids;
+  try{
+   for(const id of active)models[id].set(true);
+  }catch(err){
+   for(const id of active)models[id]?.set(false);
+   console.error(err);WK.leave();if(previousInspection)$('bInspect').click();
+   show('error','Unable to start','Reload the site and try again.',button('back','Close'));
+   $('back').onclick=close;return
+  }
   renderer.shadowMap.needsUpdate=true;
   round={active,reports:new Map(),penalties:0,until:performance.now()+limit*1000};
   document.body.classList.add('hunting');hud.hidden=false;
@@ -59,7 +68,7 @@
   const left=Math.max(0,Math.ceil((round.until-performance.now())/1000));
   $('remaining').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
   $('found').textContent=round.reports.size+' / '+count+' reported';
-  if(!left&&!busy())finish()
+  if(!left)finish()
  }
  function busy(){return S.slide||S.zip||S.climb||S.scr||S.pop||S.inspecting||document.body.classList.contains('inPeace')}
  function clearHazards(){
@@ -95,7 +104,8 @@
   }
   if(!id)return null;
   ray.far=Math.max(0,best-.06);
-  const obstacles=WK.gather(origin.x,origin.z,7).filter(it=>it.m.visible&&!(it.m.material?.transparent&&it.m.material.depthWrite===false)&&ray.ray.intersectsBox(it.box)).map(it=>it.m);
+  const visible=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+  const obstacles=WK.gather(origin.x,origin.z,7).filter(it=>visible(it.m)&&!(it.m.material?.transparent&&it.m.material.depthWrite===false)&&ray.ray.intersectsBox(it.box)).map(it=>it.m);
   return ray.intersectObjects(obstacles,false).some(h=>h.distance>.1)?null:id
  }
  function photo(){
@@ -108,9 +118,11 @@
  }
  function capture(){
   if(!round||busy()||view)return;
+  if(performance.now()>=round.until){finish();return}
   const id=target(),image=photo();
   const questions=['What did you observe?','What is the primary exposure?','What action should follow?'];
-  const fields=questions.map((q,i)=>'<label>'+q+'<select id="ans'+i+'" required><option value="">Choose an answer</option>'+shuffle(ids).map(k=>'<option value="'+k+'">'+cards[k][i+1]+'</option>').join('')+'</select></label>').join('');
+  const options=()=>shuffle([id,...shuffle(ids.filter(k=>k!==id))].filter(Boolean).slice(0,5));
+  const fields=questions.map((q,i)=>'<label>'+q+'<select id="ans'+i+'" required><option value="">Choose an answer</option>'+options().map(k=>'<option value="'+k+'">'+cards[k][i+1]+'</option>').join('')+'</select></label>').join('');
   show('report','Observation report', (image?'<img alt="Captured inspection view" src="'+image+'">':'')+'<form id="answers">'+fields+'</form>',button('back','Cancel')+'<button class="primary" form="answers">Submit report</button>');
   $('back').onclick=close;
   $('answers').onsubmit=e=>{
