@@ -50,24 +50,23 @@
        float patchA=texture2D(soil,rot*p*.019).g;
        float patchB=texture2D(soil,p*.073+patchA*.09).g;
        float mottling=clamp((patchA+patchB-${sand?'1.32':'.92'})*3.8,-.65,.65);
-       float closeUp=1.-smoothstep(12.,55.,length(vViewPosition));
        ${sand?`
        float ripple=sin(dot(p,vec2(13.,29.))+7.*patchB+1.7*sin(p.x*1.3+p.y*.9));
        float grit=texture2D(soil,rot*p*.67).g-.66;
-       diffuseColor.rgb*=1.+mottling*.19+closeUp*(grit*.66+.055*ripple*smoothstep(.60,.73,patchA));
+       diffuseColor.rgb*=1.+mottling*.19+grit*.66+.055*ripple*smoothstep(.60,.73,patchA)*(1.-smoothstep(1.,3.,fwidth(dot(p,vec2(13.,29.)))));
        diffuseColor.rgb+=vec3(.026,.011,-.012)*mottling;
        `:`
        float grit=texture2D(soil,rot*p*.52+patchB*.015).g-.46;
        vec2 edge=vec2(70.,55.)-abs(p);
        float foot=max(abs(abs(p.x)-8.25)-.5,abs(p.y)-7.95);
        float dust=1.-smoothstep(.0,1.65,min(min(edge.x,edge.y),foot*2.)+mottling*.72);
-       diffuseColor.rgb*=1.+.24*mottling+grit*(.55+.6*closeUp);
+       diffuseColor.rgb*=1.+.24*mottling+grit*1.05;
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.46,.354,.236),.27*dust);
        ${mask?`
        vec2 wheel=texture2D(haul,(p+vec2(60.,5.))/80.).rg;
        float wear=wheel.r*clamp(.78+mottling*.55+grit,.12,1.);
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.345,.287,.211),.36*wear);
-       diffuseColor.rgb*=1.-wheel.g*(.18+.27*closeUp)*clamp(.83+grit*2.+mottling,.16,1.);
+       diffuseColor.rgb*=1.-wheel.g*.40*clamp(.83+grit*2.+mottling,.16,1.);
        `:''}`}
        `);
    };

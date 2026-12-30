@@ -63,10 +63,8 @@ function horizon(){
  col=mix(col,mix(vec3(.75,.79,.82),vec3(1.,.98,.927),smoothstep(.53,.82,n))*mix(vec3(1.),vec3(1.,.7,.55),dusk),f*mix(.66,.91,dusk));
  vec3 glare=vec3(1.,.95,.85)*(.11*pow(a,6.)+.31*pow(a,90.)+smoothstep(.99998,.999995,a));
  col+=mix(glare,vec3(1.,.72,.42)*(.23*pow(a,6.)+.42*pow(a,90.)+smoothstep(.99989,.99995,a)),dusk);
- // Measure the angle above the desert edge, even from the elevated overview.
- vec2 edge=(400.-sign(d.xz)*cameraPosition.xz)/max(abs(d.xz),vec2(.0001));
- float elevation=d.y+cameraPosition.y/max(1.,min(edge.x,edge.y));
- float fade=1.-smoothstep(-.012,.135,elevation);
+ // A fixed angular gradient keeps the daylight horizon independent of orbit zoom.
+ float fade=1.-smoothstep(-.085,.075,d.y);
  col=mix(col,horizonTint,fade*(1.-dusk)*(1.-night));
  vec3 dark=mix(vec3(.17,.225,.29),vec3(.014,.031,.081),1.-exp(-4.*h))+f*.043;
  dark+=step(.9991,hash(floor(d.xz/(h+.25)*600.)))*.45*smoothstep(.1,.5,h);
@@ -107,7 +105,11 @@ function desertHills(sun){
    varying vec3 land,faceNormal;
    void main(){
     land=position;faceNormal=normal;
-    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    // Lock the far ridges to the viewing direction. The foothills join the
+    // world-space desert beyond the fence without moving the walkable ground.
+    float distant=smoothstep(165.,320.,length(position.xz));
+    vec3 ridge=mix(position,cameraPosition+1.36*(position-vec3(0.,14.,0.)),distant);
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(ridge,1.);
    }`,
   fragmentShader:`
    varying vec3 land,faceNormal;
