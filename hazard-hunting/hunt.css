@@ -24,3 +24,28 @@ body.hunting #bar,body.hunting #hint{display:none}
 #huntBox section b{font-size:12px;color:#536871}
 #huntBox :is(button,select):focus-visible,#huntHud button:focus-visible{outline:3px solid #ffb000}
 @media(max-width:600px){#huntHud{font-size:12px;gap:6px}#huntHud strong{display:none}#huntHud button{padding:7px}#huntBox article{padding:14px}}
+#huntBox[data-view=review]{width:min(790px,94vw)}
+#huntBox section p{font-size:14px;margin:6px 0}
+#huntBox section .miss{display:block;color:#953914}
+#huntBox summary{cursor:pointer;font-weight:650;color:#00695f;padding:6px 0}
+#huntBox nav,#huntBox .angles{display:flex;gap:8px;flex-wrap:wrap}
+#huntBox nav{position:sticky;top:0;background:#f7f9f9;padding:7px 0;z-index:1}
+#huntBox nav button:disabled{opacity:.55;cursor:default}
+#huntBox .focusHunt .ok{display:none}
+#huntBox .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#huntBox figure{margin:0;min-width:0;border-radius:8px;background:#102c3d;color:white;overflow:hidden}
+#huntBox figure canvas{display:block;position:static;width:100%;height:auto}
+#huntBox figcaption{text-align:center;padding:6px;font-size:13px}
+#huntBox figure+figure{background:#00695f}
+#huntBox .angles{justify-content:center}
+#huntPrint{display:none}
+@media print{
+ html:has(#huntPrint),body:has(#huntPrint){position:static!important;overflow:visible!important;height:auto!important;background:white!important}
+ body:has(#huntPrint)>*:not(#huntPrint),#huntBox::backdrop{display:none!important}
+ #huntPrint{display:block;color:#173341;font:11pt/1.35 system-ui}
+ #huntPrint section{break-inside:avoid;border-top:1px solid #809393;padding:10px 0}
+ #huntPrint section :is(h3,p){margin:4px 0}
+ #huntPrint img{max-width:85mm}
+ #huntPrint .miss{display:block;color:#953914}
+}
+#huntBox .reference img{max-height:52vh;margin:6px 0}

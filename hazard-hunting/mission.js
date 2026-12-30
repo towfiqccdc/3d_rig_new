@@ -11,7 +11,7 @@
  };
  const button=(id,text,primary=false)=>'<button type="button" id="'+id+'" class="'+(primary?'primary':'')+'">'+text+'</button>';
  function show(kind,title,html,buttons){
-  view=kind;
+  view=kind;panel.dataset.view=kind;
   panel.innerHTML='<header><small>MISSION 01 &nbsp; / &nbsp; FIRST SHIFT</small><h2>'+title+'</h2></header><article>'+html+'<footer>'+buttons+'</footer></article>';
   if(!panel.open)panel.showModal();
   if(document.pointerLockElement){S.keepWalk=true;document.exitPointerLock()}
@@ -67,7 +67,7 @@
   if(!WK.on){exit();return}
   const left=Math.max(0,Math.ceil((round.until-performance.now())/1000));
   $('remaining').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
-  $('found').textContent=round.reports.size+' / '+count+' reported';
+  $('found').textContent=round.reports.size+' / '+count+' reported · '+(count-round.reports.size)+' left';
   if(!left)finish()
  }
  function busy(){return S.slide||S.zip||S.climb||S.scr||S.pop||S.inspecting||document.body.classList.contains('inPeace')}
@@ -121,7 +121,8 @@
   if(performance.now()>=round.until){finish();return}
   const id=target(),image=photo();
   const questions=['What did you observe?','What is the primary exposure?','What action should follow?'];
-  const options=()=>shuffle([id,...shuffle(ids.filter(k=>k!==id))].filter(Boolean).slice(0,5));
+  const choices=[id,...shuffle(ids.filter(k=>k!==id))].filter(Boolean).slice(0,5);
+  const options=()=>shuffle(choices);
   const fields=questions.map((q,i)=>'<label>'+q+'<select id="ans'+i+'" required><option value="">Choose an answer</option>'+options().map(k=>'<option value="'+k+'">'+cards[k][i+1]+'</option>').join('')+'</select></label>').join('');
   show('report','Observation report', (image?'<img alt="Captured inspection view" src="'+image+'">':'')+'<form id="answers">'+fields+'</form>',button('back','Cancel')+'<button class="primary" form="answers">Submit report</button>');
   $('back').onclick=close;
@@ -141,23 +142,127 @@
    show('receipt','Inspection log','<p>'+msg+'</p>',button('back','Continue walking',true));$('back').onclick=close;update()
   }
  }
+ // Reuse the current inspection workbook and its annotated photos. Only
+ // directly related rows are linked. Keep the answer key out of live play.
+ const references={
+  wind:'001-003',fireMissing:'004-002',tag:'004-003',mixed:'004-005',
+  grinder:'005-002',cable:'005-004',diesel:'028-003',drive:'014-002',
+  gauge:'014-007',rail:'013-028',eye:'013-027',chain:'026-002',
+  stairs:'012-062',rack:'027-001'
+ };
+ function reference(id){
+  const code=references[id],data=window.rigChecklists;
+  if(!code||!data)return '';
+  const group=data.groups.find(g=>g.id==='HSE-'+code.slice(0,3));
+  const row=group?.rows.find(r=>r.id===code);
+  if(!row)return '';
+  const detail=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent='Inspection reference · '+code+' · '+group.title;
+  const content=document.createElement('p');content.textContent=row.text;
+  detail.append(summary,content);
+  if(id==='chain'){
+   const note=document.createElement('p');
+   note.textContent='The review shows the three-chain arrangement in item 026-002. Normal Walk uses a simplified single chain.';
+   detail.append(note)
+  }
+  for(const key of row.photos){
+   if(!data.images[key])continue;
+   const img=new Image();img.dataset.ref=key;img.alt=group.title+' · '+code;
+   detail.append(img)
+  }
+  detail.className='reference';
+  return detail.outerHTML
+ }
  function finish(){
   clearHazards();
   clearInterval(timer);hud.hidden=true;
   const {reports,penalties,active}=round;
+  const elapsed=Math.min(limit,Math.floor(limit+(performance.now()-round.until)/1000));
+  const duration=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0');
   const total=Math.max(0,[...reports.values()].reduce((s,r)=>s+r.score,0)-penalties);
-  const rows=active.map(id=>{
+  const full=[...reports.values()].filter(r=>r.score===10).length;
+  const rows=active.map((id,i)=>{
    const [area,issue,risk,action]=cards[id],r=reports.get(id);
-   return '<section class="'+(r?.score===10?'ok':'')+'"><b>'+area.toUpperCase()+' · '+(r?r.score+'/10':'MISSED')+'</b><h3>'+issue+'</h3>'+risk+'. '+action+
-    (r?.image?'<details><summary>View report</summary><img alt="Observation" src="'+r.image+'">'+r.answers.map((k,i)=>cards[k][i+1]).join(' · ')+'</details>':'')+'</section>'
+   const answer=(index,label,expected)=>{
+    const wrong=r&&r.answers[index]!==id;
+    return '<p><strong>'+label+'</strong> '+expected+(wrong?'<span class="miss">Your answer · '+cards[r.answers[index]][index+1]+'</span>':'')+'</p>'
+   };
+   return '<section class="'+(r?.score===10?'ok':'')+'"><b>'+String(i+1).padStart(2,'0')+' · '+area.toUpperCase()+' · '+(r?r.score+'/10':'MISSED')+'</b><h3>'+issue+'</h3>'+
+    answer(1,'Exposure',risk)+answer(2,'Action',action)+reference(id)+
+    (r?.image?'<details><summary>Your photograph</summary><img alt="Captured observation" src="'+r.image+'"></details>':'')+
+    '<details class="compare" data-key="'+id+'"><summary>Compare both views</summary><div></div></details></section>'
   }).join('');
-  show('review','Inspection score · '+total+' / '+count*10,'<p>'+reports.size+' of '+count+' found · '+penalties+' points deducted for false reports.</p>'+rows+'<small style="color:#546370">Training scenario · Follow your approved site procedures.</small>',button('exitHunt','Return to site')+button('again','New round',true));
+  show('review','Inspection score · '+total+' / '+count*10,
+   '<p>'+reports.size+' found · '+(count-reports.size)+' missed · '+full+' fully correct</p>'+
+   '<p>'+duration+' elapsed · '+penalties/2+' false reports · '+penalties+' points deducted</p>'+
+   '<nav>'+button('focusHunt','Show missed & partial')+button('printHunt','Print / Save PDF')+'</nav>'+
+   rows+'<small style="color:#546370">Training scenario · Follow your approved site procedures.</small>',
+   button('exitHunt','Return to site')+button('again','New round',true));
+  const filter=$('focusHunt');
+  filter.disabled=full===count;
+  filter.onclick=()=>{
+   const hide=panel.querySelector('article').classList.toggle('focusHunt');
+   filter.textContent=hide?'Show all findings':'Show missed & partial'
+  };
+  for(const info of panel.querySelectorAll('.reference')){
+   info.ontoggle=()=>{
+    if(info.open)for(const img of info.querySelectorAll('img:not([src])'))img.src=window.rigChecklists.images[img.dataset.ref]
+   }
+  }
+  for(const detail of panel.querySelectorAll('.compare')){
+   detail.ontoggle=()=>{
+    if(!detail.open||!detail.isConnected||view!=='review')return;
+    const host=detail.querySelector('div'),id=detail.dataset.key;
+    if(!host.children.length)window.huntComparison(id,models[id],host)
+   }
+  }
+  $('printHunt').onclick=()=>{
+   const copy=document.createElement('main');copy.id='huntPrint';
+   for(const item of panel.querySelectorAll('header,article > p,section')){
+    const row=item.cloneNode(true);
+    row.querySelectorAll('.compare,.reference img').forEach(o=>o.remove());
+    row.querySelectorAll('details').forEach(o=>o.open=true);
+    copy.append(row)
+   }
+   document.body.append(copy);
+   try{window.print()}finally{copy.remove()}
+  };
   $('exitHunt').onclick=exit;$('again').onclick=begin
  }
  panel.oncancel=e=>{e.preventDefault();if(view==='review')exit();else close()};
  start.onclick=brief;
+ // Temporary cargo is absent from the permanent walking grid.
+ const obstacles=['muster','eye','hidden','genAccess','openFuel','label'];
  const step=WK.step;
- WK.step=function(dt){if(!round||!view)step.call(this,dt)};
+ WK.step=function(dt){
+  if(!round)return step.call(this,dt);
+  if(view)return;
+  const x=S.x,z=S.z;
+  step.call(this,dt);
+  if(busy()||Math.hypot(x-S.x,z-S.z)>1)return;
+  let blocked=false;
+  for(const id of obstacles){
+   const {min,max}=models[id].box;
+   if(S.y>=max.y||S.y+1.72<=min.y)continue;
+   const left=min.x-.22,right=max.x+.22,back=min.z-.22,front=max.z+.22;
+   if(S.x<=left||S.x>=right||S.z<=back||S.z>=front)continue;
+   if(x<=left||x>=right){S.x=x;S.vx=0;blocked=true}
+   else if(z<=back||z>=front){S.z=z;S.vz=0;blocked=true}
+  }
+  if(blocked)step.call(this,0)
+ };
+ // The generator entrance marker intersects the obstruction during a hunt.
+ const doors=window.DMK;
+ if(doors){
+  const tick=doors.tick;
+  doors.tick=function(t){
+   tick(t);
+   if(round)for(const marker of doors.list){
+    const p=marker.g.position,b=models.genAccess.box;
+    if(p.x>b.min.x-1&&p.x<b.max.x+1&&p.z>b.min.z-1&&p.z<b.max.z+1)marker.g.visible=false
+   }
+  }
+ }
  window.addEventListener('mousemove',e=>{if(view)e.stopImmediatePropagation()},true);
  window.addEventListener('keydown',e=>{
   if(view){e.stopImmediatePropagation();return}

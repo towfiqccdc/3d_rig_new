@@ -47,12 +47,14 @@ window.huntRig=function(){
   const a=j*.44;block(dial,dark,.004,.012,.002,.071*Math.sin(a),.071*Math.cos(a),.003).rotation.z=-a
  }
  line(dial,0xbd2518,.004,[0,0,.005],[.046,.03,.005]);
+ const cracks=group(V());dial.add(cracks);
  for(let j=0;j<6;j++){
   const a=j*1.047+.15,p=[.035*Math.cos(a),.035*Math.sin(a),.007];
-  line(dial,dark,.0025,[-.02,.012,.007],p);
-  line(dial,dark,.002,p,[.082*Math.cos(a+.28),.082*Math.sin(a+.28),.007])
+  line(cracks,dark,.0025,[-.02,.012,.007],p);
+  line(cracks,dark,.002,p,[.082*Math.cos(a+.28),.082*Math.sin(a+.28),.007])
  }
  add('gauge',dial,[],zone(dial.position,.28,.28,.15));
+ out.gauge.corrected=on=>{cracks.visible=!on};
  function crate(p){
   const g=group(p);
   block(g,0x745038,.74,1.14,.64,0,.57,0);
@@ -69,19 +71,32 @@ window.huntRig=function(){
  for(const g of reg.shaker)g.traverse(o=>{
   if(o.isGroup&&Math.abs(Math.abs(o.position.z)-.445)<.0001&&o.children.some(m=>Math.abs(m.geometry?.parameters?.radiusTop-.172)<.001))covers.push(o)
  });
- const cover=covers.sort((a,b)=>world(b,0,0,0).z-world(a,0,0,0).z)[0];
+ const cover=covers.sort((a,b)=>{
+  const u=world(a,0,0,0),v=world(b,0,0,0);
+  return v.z-u.z||v.y-u.y
+ })[0];
  add('shaker',null,[cover],bounds(cover).expandByScalar(.1));
- const oil=group(V(-1.47,FH+.012,-.3));
- for(let j=0;j<9;j++){
-  const a=j*.76,m=disc(oil,0x342918,j===0?.53:.13+.17*Math.sin(a)**2,.004,j?.58*Math.cos(a):0,.0004*j,j?.32*Math.sin(a):0);
-  m.scale.z=.69;m.material.roughness=.13
- }
+ const oil=group(V(-1.47,FH+.004,-.3));
+ const slick=new T.Shape();
+ slick.moveTo(-.84,.08);
+ slick.bezierCurveTo(-.91,-.29,-.44,-.12,-.3,-.36);
+ slick.bezierCurveTo(-.19,-.55,.04,-.23,.38,-.34);
+ slick.bezierCurveTo(.8,-.48,.55,-.1,.82,.02);
+ slick.bezierCurveTo(1,.19,.55,.16,.43,.35);
+ slick.bezierCurveTo(.29,.59,.02,.21,-.24,.39);
+ slick.bezierCurveTo(-.59,.62,-.39,.11,-.7,.18);
+ slick.quadraticCurveTo(-.82,.2,-.84,.08);
+ const sheen=mesh(oil,new T.ShapeGeometry(slick),0x342918);
+ sheen.rotation.x=-Math.PI/2;sheen.material.roughness=.09;sheen.castShadow=false;
  add('oil',oil,[],bounds(oil).expandByScalar(.055));
  function fray(g,y){
-  for(let i=0;i<12;i++){
-   const a=i*2.4,x=.064*Math.cos(a),z=.058*Math.sin(a),p=[x,y+.08,z];
-   line(g,i%2?steel:dark,.004,[0,y,0],p);
-   line(g,steel,.0035,p,[1.35*x,y+.12+.08*Math.sin(a),1.35*z])
+  for(let i=0;i<11;i++){
+   const a=i*2.4,r=.026+.03*(i%4)/3,h=.065+.023*(i%5);
+   const point=(radius,t,da)=>V(radius*Math.cos(a+da),y+t,radius*Math.sin(a+da));
+   const base=(i%3)*.018;
+   const strand=new T.CatmullRomCurve3([point(.007,base,0),point(.014,base+.032,.18),
+    point(.73*r,h*.76+.014,.37),point(r,h,.46+.24*Math.sin(i))]);
+   mesh(g,new T.TubeGeometry(strand,10,.0024,6,false),i%3?steel:dark)
   }
  }
  const rope=scene.getObjectByName('Tong suspension');
@@ -104,9 +119,11 @@ window.huntRig=function(){
  disc(reel,0xc8321c,.155,.13).rotation.x=Math.PI/2;
  disc(reel,dark,.112,.02,0,0,-.07).rotation.x=Math.PI/2;
  disc(reel,steel,.045,.024,0,0,-.08).rotation.x=Math.PI/2;
- disc(reel,dark,.04,.086,0,-.176,0);disc(reel,steel,.009,.55,0,-.49,0);fray(reel,-.59);
+ disc(reel,dark,.04,.086,0,-.176,0);disc(reel,steel,.009,.55,0,-.49,0);
+ const broken=group(V());reel.add(broken);fray(broken,-.59);
  mesh(reel,new T.TorusGeometry(.048,.009,8,22),steel,0,-.825,0).scale.y=1.4;
  add('srl',reel);
+ out.srl.corrected=on=>{broken.visible=!on};
  const [rx,rz]=siteLayout.pipeStacks[3],rack=reg.rack.find(o=>o.position.x===rx&&o.position.z===rz);
  const stops=rack.children.filter(o=>Math.abs(o.position.x-2.4)<.001&&Math.abs(Math.abs(o.position.z)-4.2)<.001);
  if(stops.length!==4)throw Error('Pipe stops unavailable');
@@ -123,7 +140,20 @@ window.huntRig=function(){
   block(web,dark,.145,.022,.128,.49*s,.011,0);
   for(let i=0;i<5;i++)block(web,0xe6c279,.006,.002,.095,s*(.44+.024*i),.023,0)
  }
- for(let i=0;i<12;i++)line(web,0xf4cb84,.002,[i%2?.064:-.045,.01,-.05],[.026*Math.cos(i),.017,-.07+.006*i]);
+ // Interrupted stitched edges and loose yarns rooted in both sides of the tear.
+ for(const side of [-1,1]){
+  for(let i=0;i<17;i++){
+   const x=side*(.096+i*.019);
+   for(const z of [-.052,.052])block(web,0xffcd72,.013,.0018,.003,x,.013,z)
+  }
+  for(let i=0;i<13;i++){
+   const t=i/13,z=-.064+.09*t,x=side*((side>0?.08:.055)*(1-t)+.007);
+   const color=i%3?0xf5bd67:0xffebad;
+   const bend=[x-side*.016,.015+.008*Math.sin(i*2),z-.013];
+   line(web,color,.0025,[x,.008,z],bend);
+   line(web,color,.002,bend,[x-side*(.023+.016*Math.sin(i*3)),.004,z-.039+.014*Math.cos(i)])
+  }
+ }
  web.rotation.y=.48;add('cut',web,[],bounds(web).expandByScalar(.06));
  // Pads can arrive after the player starts, when the crane mesh finishes loading.
  const foot=group(world(crane,-2.5305,0,3.0345));

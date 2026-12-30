@@ -71,6 +71,20 @@ window.buildHuntModels = function () {
   const chain = removeParts([links,barrier],new T.Box3().setFromCenterAndSize(
     gate.localToWorld(v(0,.58,0)),v(3.6,1.2,.35)));
 
+  // Workbook 026-002. Reuse the rig's sag and link spacing only for the
+  // corrected photograph. The normal walk keeps its original geometry.
+  const lowerChains=[.30,.60].map(drop=>{
+    const row=links.clone();
+    row.position.y-=drop;
+    return row
+  });
+  chain.corrected=on=>{
+    if(on)chain.set(false);
+    for(const row of lowerChains){
+      if(on)gate.add(row);else gate.remove(row)
+    }
+  };
+
   function mesh(group, geo, mat, x=0,y=0,z=0) {
     const m = new T.Mesh(geo,mat);
     m.position.set(x,y,z);
