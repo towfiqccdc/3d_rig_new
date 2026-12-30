@@ -70,6 +70,9 @@ function horizon(){
  col=mix(col,horizonTint,fade*(1.-dusk)*(1.-night));
  vec3 dark=mix(vec3(.17,.225,.29),vec3(.014,.031,.081),1.-exp(-4.*h))+f*.043;
  dark+=step(.9991,hash(floor(d.xz/(h+.25)*600.)))*.45*smoothstep(.1,.5,h);
+ // Keep the horizon and terrain seam intact, soften the blue above it.
+ float neutral=dot(col,vec3(.2126,.7152,.0722));
+ col=mix(col,vec3(neutral),.115*(1.-fade)*(1.-dusk)*(1.-night));
  gl_FragColor=vec4(mix(col,dark,night),1.);
  }`});
  return uniforms
@@ -127,7 +130,60 @@ function desertHills(sun){
  hills.name='Desert hills';hills.raycast=()=>{};gm.add(hills);
  return hills
 }
+// Grade lit surfaces in linear colour before the display conversion.
+// The original light presets retain the standard Three.js ACES curve.
+function desertDaylight(renderer,scene){
+ const T=THREE,original=scene.environment,tone=renderer.toneMapping;
+ const chunks=T.ShaderChunk;
+ const custom='vec3 CustomToneMapping( vec3 color ) { return color; }';
+ const grade=chunks?.tonemapping_pars_fragment?.includes(custom);
+ if(grade)chunks.tonemapping_pars_fragment=chunks.tonemapping_pars_fragment.replace(custom,`
+ vec3 CustomToneMapping(vec3 color){
+   vec3 c=ACESFilmicToneMapping(max(color,vec3(0.0)));
+   float l=dot(c,vec3(.2126,.7152,.0722));
+   // Cool fill in the shade and a restrained warm shoulder in sunlight.
+   float shade=1.0-smoothstep(.035,.32,l);
+   float sunlit=smoothstep(.32,.82,l);
+   c*=vec3(1.0)+shade*vec3(-.029,.003,.035)+sunlit*vec3(.009,.002,-.014);
+   c=mix(vec3(l),c,.943);
+   return clamp(c*(1.0-.048*smoothstep(.68,1.0,l)),0.0,1.0);
+ }`);
+ let probe=null,active;
+ if(window.rigGoegap && T.PMREMGenerator && typeof renderer.getRenderTarget==='function'){
+  let source,filter;
+  const target=renderer.getRenderTarget();
+  try{
+   const raw=atob(window.rigGoegap);
+   if(raw.length!==512*256*4)throw Error('Unexpected HDRI dimensions');
+   const pixels=new Uint8Array(raw.length);
+   for(let i=0;i<raw.length;i++)pixels[i]=raw.charCodeAt(i);
+   source=new T.DataTexture(pixels,512,256,T.RGBAFormat,T.UnsignedByteType);
+   source.encoding=T.RGBEEncoding;
+   source.mapping=T.EquirectangularReflectionMapping;
+   source.needsUpdate=true;
+   filter=new T.PMREMGenerator(renderer);
+   probe=filter.fromEquirectangular(source);
+   probe.texture.name='Goegap daylight';
+  }catch(e){console.warn('Using original environment lighting',e)}
+  finally{
+   renderer.setRenderTarget(target);
+   filter?.dispose();source?.dispose()
+  }
+ }
+ return noon=>{
+  if(active===noon)return;
+  active=noon;
+  scene.environment=noon&&probe?probe.texture:original;
+  renderer.toneMapping=noon&&grade?T.CustomToneMapping:tone;
+  // r128 caches the environment mapping and tone curve per material.
+  scene.traverse(o=>{
+   if(!o.material)return;
+   for(const m of [].concat(o.material))if(m&&(m.toneMapped||m.isMeshStandardMaterial))m.needsUpdate=true
+  })
+ }
+}
 function upgradeSite(){
+ const applyDaylight=desertDaylight(renderer,scene);
  const clearSky=sky.material,u=horizon(),eveningSky=sky.material,hemi=scene.children.find(o=>o.isHemisphereLight);
 
  // Apply the matching fade to distant sand only. Preserve the existing texture shader.
@@ -171,19 +227,20 @@ function upgradeSite(){
  scene.fog.color.setHex([0xd6ccb8,0xf9b582,0x293747][i]).convertLinearToSRGB();
  scene.fog.near=i===2?45:180;scene.fog.far=i===2?238:520;
  const noon=!i&&!classic;
+ applyDaylight(noon);
  hills.visible=noon;
  blendSand.value=noon?1:0;
  hemi.color.setHex(noon?0xc6d9f3:0xe5efff);hemi.groundColor.setHex(noon?0xb5a089:0x8d7356);
  // Keep the daylight shadow attached to the feet of posts and equipment.
  dl.shadow.bias=noon ? -.000095 : -.00025;dl.shadow.normalBias=noon ? .022 : .035;
  if(noon){
- dl.color.setHex(0xfff4e7);dl.intensity=2.16;hemi.intensity=.81;skyFill.intensity=.095;groundBounce.intensity=.035;
+ dl.color.setHex(0xfff6e9);dl.intensity=2.05;hemi.intensity=.93;skyFill.intensity=.12;groundBounce.intensity=.045;
  scene.fog.near=camera.far;scene.fog.far=camera.far+1;
  }
  gm.material.color.setHex(noon?0xf4f3ef:0xffffff);
  scene.traverse(o=>{if(GRAVT&&o.material?.map===GRAVT)o.material.color.setHex(noon?0xd6d6d5:0xffffff)});
  halo.opacity=[.02,.36,.84][i];lamps.forEach(l=>l.intensity=[0,.53,3.9][i]);
- renderer.toneMappingExposure=noon ? .87:[1,.91,.74][i];renderer.shadowMap.needsUpdate=true
+ renderer.toneMappingExposure=noon ? .90:[1,.91,.74][i];renderer.shadowMap.needsUpdate=true
  }
  timeOfDay(0);$('light').onchange=e=>timeOfDay(e.target.value);
  // Fixed-size light pool avoids running every room light on every pixel.
